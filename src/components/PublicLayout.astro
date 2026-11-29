@@ -1,0 +1,75 @@
+---
+import '../../css/common.css';
+import '../../css/public-motion.css';
+import ExhibitionBrand from './ExhibitionBrand.astro';
+import type { CategoryPage } from '../lib/catalog';
+
+const { title, categories, active, previewBack } = Astro.props as {
+  title: string;
+  categories: CategoryPage[];
+  active?: string;
+  previewBack?: string;
+};
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {previewBack && <meta name="robots" content="noindex,nofollow" />}
+  </head>
+  <body>
+    {previewBack && <div class="preview-banner"><strong>ตัวอย่างฉบับร่าง</strong> <a href={previewBack}>กลับไปแก้ไข</a></div>}
+    <header id="site-header">
+      <div class="site-header-wrapper">
+        <div class="header-top">
+          <ExhibitionBrand heading subtitle="งานนิทรรศการศิลปะ ชั้นมัธยมศึกษาปีที่ 6 ปีการศึกษา 2569" />
+          <button type="button" class="hamburger-btn" aria-label="เมนู" aria-expanded="false" aria-controls="mainNavbar">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+        <nav class="navbar" id="mainNavbar" aria-label="เมนูหลัก">
+          <ul class="nav-list">
+            <li><a href="/" class:list={['nav-link', { active: active === 'home' }]} aria-current={active === 'home' ? 'page' : undefined}>About Us</a></li>
+            <li><a href="/room" class:list={['nav-link', { active: active === 'room' }]} aria-current={active === 'room' ? 'page' : undefined}>Main Menu</a></li>
+            {categories.map((category) => (
+              <li><a href={'/gallery/' + category.slug} class:list={['nav-link', { active: active === category.code }]}
+                aria-current={active === category.code ? 'page' : undefined} title={category.enTitle}>
+                {category.code} {category.thTitle}
+              </a></li>
+            ))}
+            <li><a href="/personality" class:list={['nav-link', { active: active === 'personality' }]}
+              aria-current={active === 'personality' ? 'page' : undefined}>Personality Test</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <slot />
+  </body>
+</html>
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('.hamburger-btn');
+  const nav = document.getElementById('mainNavbar');
+  function setExpanded(open: boolean) {
+    menu?.setAttribute('aria-expanded', String(open));
+    menu?.classList.toggle('open', open);
+    nav?.classList.toggle('open', open);
+  }
+  menu?.addEventListener('click', () => setExpanded(menu.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Node && !document.getElementById('site-header')?.contains(event.target)) setExpanded(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
+      setExpanded(false);
+      menu.focus();
+    }
+  });
+</script>
+<style>
+  .preview-banner { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1rem; padding: 0.65rem 1rem; background: var(--accent-dark); color: var(--bg-card); }
+  .preview-banner a { text-decoration: underline; text-underline-offset: 0.2em; }
+  .preview-banner a:focus-visible { outline: 2px solid var(--bg-card); outline-offset: 3px; }
+</style>

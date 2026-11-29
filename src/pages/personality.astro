@@ -1,0 +1,126 @@
+---
+import '../../css/personality.css';
+import PublicLayout from '../components/PublicLayout.astro';
+import { categoryPages } from '../lib/catalog';
+import { questions, actThemes } from '../lib/personality';
+import { publicCategories } from '../lib/server/catalog';
+
+const categories = await publicCategories().catch(() => categoryPages([]));
+const galleryLinks = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gallery/' + slug]));
+---
+
+<PublicLayout title="The Little Museum — Personality Test | Inner Child" categories={categories} active="personality">
+  <main class="museum" id="little-museum" data-gallery-links={JSON.stringify(galleryLinks)}>
+    <section class="museum-panel museum-cover" data-screen="cover" aria-labelledby="museum-title">
+      <div class="museum-cover-copy">
+        <img class="museum-cover-logo" src="/personality/logo.webp" alt="" width="500" height="476" />
+        <p class="museum-kicker">Personality Test</p>
+        <h1 id="museum-title" tabindex="-1" data-screen-heading>The Little Museum</h1>
+        <p class="museum-subtitle">พิพิธภัณฑ์ใบเล็กในกล่องความทรงจำ</p>
+        <p class="museum-copy">
+          คืนก่อนย้ายไปเรียนมหาวิทยาลัย คุณเจอกล่องไม้เก่าใต้เตียง
+          ออกเดินทางไปกับเรื่องราว 3 องก์ เพื่อค้นหาห้องที่ตรงกับคุณในนิทรรศการ
+        </p>
+        <p class="museum-quiet">{questions.length} คำถาม · ประมาณ 3 นาที</p>
+        <div class="museum-actions">
+          <button class="museum-button museum-button-primary" type="button" data-start disabled>
+            เปิดกล่องความทรงจำ <span aria-hidden="true">→</span>
+          </button>
+          <a class="museum-text-link" href="/room">เข้าชมนิทรรศการ</a>
+        </div>
+        <noscript><p class="museum-quiet">เปิดใช้งาน JavaScript เพื่อเล่นแบบทดสอบ</p></noscript>
+      </div>
+      <div class="museum-cover-art">
+        <img src={actThemes[1].image} alt="กล่องไม้ใส่ตุ๊กตาและของเล่นอยู่ข้างเตียง" width="1200" height="896" fetchpriority="high" />
+      </div>
+    </section>
+
+    <section class="museum-panel museum-story" data-screen="story" aria-labelledby="museum-story-heading" hidden>
+      <header class="museum-step-header">
+        <p class="museum-kicker" data-story-act></p>
+        <span class="museum-position" data-story-page></span>
+      </header>
+      <div class="museum-story-art">
+        <img alt="" width="1200" height="896" data-story-image />
+      </div>
+      <div class="museum-step-copy">
+        <h2 id="museum-story-heading" tabindex="-1" data-screen-heading></h2>
+        <p class="museum-copy museum-prose" data-story-text></p>
+        <div class="museum-actions museum-between">
+          <button class="museum-button" type="button" data-story-back>ย้อนกลับ</button>
+          <button class="museum-button museum-button-primary" type="button" data-story-next></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="museum-panel museum-question" data-screen="question" aria-labelledby="museum-question-heading" hidden>
+      <header class="museum-step-header">
+        <div class="museum-question-meta">
+          <p class="museum-kicker" data-question-act></p>
+          <span class="museum-position" data-question-count></span>
+        </div>
+        <progress class="museum-progress" aria-label="ความคืบหน้าแบบทดสอบ" max={questions.length} value="1" data-progress></progress>
+      </header>
+      <div class="museum-question-body">
+        <div class="museum-question-art">
+          <img alt="" width="1200" height="896" data-question-image />
+        </div>
+        <div class="museum-question-copy">
+          <h2 id="museum-question-heading" tabindex="-1" data-screen-heading></h2>
+          <div class="museum-choices" data-choices></div>
+          <button class="museum-text-link museum-question-back" type="button" data-question-back>ย้อนกลับ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="museum-panel museum-result" data-screen="result" aria-labelledby="museum-result-heading" hidden>
+      <div class="museum-result-art">
+        <img alt="" width="1200" height="896" data-result-image />
+      </div>
+      <div class="museum-result-copy">
+        <p class="museum-kicker">ห้องของคุณคือ · <span data-result-zone></span></p>
+        <h2 id="museum-result-heading" tabindex="-1" data-screen-heading></h2>
+        <p class="museum-subtitle" data-result-subtitle></p>
+        <ul class="museum-traits" data-result-traits></ul>
+        <div class="museum-result-description">
+          <div>
+            <h3>ลักษณะของคุณ</h3>
+            <p data-result-personality></p>
+          </div>
+          <div>
+            <h3>เกี่ยวกับห้องนี้</h3>
+            <p data-result-meaning></p>
+          </div>
+        </div>
+        <div class="museum-actions">
+          <a class="museum-button museum-button-primary" href="/room" data-result-link>ชมผลงานห้องนี้ <span aria-hidden="true">→</span></a>
+          <button class="museum-button" type="button" data-export>บันทึกการ์ดลงสตอรี่</button>
+          <button class="museum-text-link" type="button" data-restart>เล่นอีกครั้ง</button>
+        </div>
+        <p class="museum-status" role="status" data-export-status></p>
+      </div>
+    </section>
+
+    <dialog class="museum-dialog" aria-labelledby="museum-card-heading" data-card-dialog>
+      <div class="museum-card-preview">
+        <div class="museum-between museum-actions">
+          <h2 id="museum-card-heading">การ์ดความทรงจำของคุณ</h2>
+          <button class="museum-close" type="button" aria-label="ปิดหน้าต่าง" data-close-card autofocus>×</button>
+        </div>
+        <img class="museum-card-image" alt="การ์ดผลลัพธ์สำหรับลงสตอรี่" width="540" height="960" data-card-image />
+        <div class="museum-actions">
+          <a class="museum-button museum-button-primary" download data-download-card>บันทึกรูปลงเครื่อง</a>
+          <button class="museum-button" type="button" data-share-card hidden>แชร์รูปนี้</button>
+        </div>
+        <p class="museum-status" role="status" data-share-status></p>
+      </div>
+    </dialog>
+  </main>
+</PublicLayout>
+
+<script>
+  import { startLittleMuseum } from '../scripts/personality';
+
+  const museum = document.querySelector<HTMLElement>('#little-museum');
+  if (museum) startLittleMuseum(museum);
+</script>

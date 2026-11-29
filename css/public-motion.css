@@ -1,0 +1,51 @@
+:root {
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ui: 200ms;
+  --motion-enter: 460ms;
+}
+
+@keyframes exhibition-enter {
+  from {
+    opacity: var(--enter-opacity, 0.68);
+    translate: 0 var(--enter-distance, 10px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 260ms;
+  }
+}
+
+@media (max-width: 1024px) {
+  .site-header-wrapper .navbar {
+    min-height: 0;
+    visibility: hidden;
+    transition: none;
+  }
+
+  .site-header-wrapper .navbar.open {
+    visibility: visible;
+  }
+}
+
+@media (max-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .navbar.open {
+    --enter-distance: -6px;
+    animation: exhibition-enter 260ms var(--motion-ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hamburger-btn span {
+    transition: none;
+  }
+}

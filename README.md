@@ -1,89 +1,70 @@
 # Inner Child
 
-Inner Child is a Thai-first interactive prototype for a school art exhibition of approximately 144 student artworks. Visitors enter an illustrated bedroom, choose an object, and browse the collection it opens. The current illustrations, artwork stories, and creator names are fictional examples.
+เว็บนิทรรศการศิลปะและหน้าแอดมินสำหรับจัดการผลงานด้วย Astro, TypeScript, Supabase และ Vercel ผู้ชมเห็นฉบับล่าสุดที่เผยแพร่เมื่อเปิดหน้าเว็บ
 
-## Local development
+## รันในเครื่อง
 
-The app uses Next.js App Router, React, strict TypeScript, Tailwind CSS, Lucide icons, and the native HTML dialog. Content and optimized images live in the project. Next.js statically renders the routes and serves responsive image variants. The development and build scripts use Next.js's Webpack mode because the Turbopack CSS worker failed in the tested Windows environment. Node.js 24 is recommended and the minimum version for Next.js is 20.9.
+ต้องมี Node.js 24, npm และ Docker ที่กำลังทำงาน
 
-```sh
+~~~sh
 npm ci
+npx supabase start -x realtime,imgproxy,edge-runtime,logflare,vector,supavisor
+~~~
+
+คัดลอกไฟล์ .env.example เป็น .env.local แล้วตั้งค่าจาก Supabase ในเครื่อง พอร์ต API ของโครงการนี้คือ 56321
+
+| ตัวแปร | ค่า |
+| --- | --- |
+| SUPABASE_URL | http://127.0.0.1:56321 |
+| SUPABASE_PUBLISHABLE_KEY | Publishable key หรือ anon key ของ Supabase ในเครื่อง |
+| DEMO_SUPABASE_SECRET_KEY | Secret key หรือ service role key ในเครื่องสำหรับสคริปต์ seed |
+| DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASSWORD | อีเมลและรหัสผ่านสำหรับบัญชีทดสอบแอดมิน |
+| DEMO_VIEWER_EMAIL, DEMO_VIEWER_PASSWORD | อีเมลและรหัสผ่านสำหรับบัญชีทดสอบที่ไม่มีสิทธิ์แอดมิน |
+
+ดูค่าของระบบในเครื่องด้วย npx supabase status แล้วเก็บค่าไว้ใน .env.local ซึ่ง Git ข้ามไฟล์นี้ สคริปต์ seed สร้างบัญชีทดสอบและข้อมูลจำลอง 144 ชิ้นบน Supabase ในเครื่องที่พอร์ตของโครงการเท่านั้น เมื่อมีเนื้อหาอยู่แล้ว สคริปต์จะเก็บเนื้อหาเดิมไว้
+
+~~~sh
+npm run seed:demo
 npm run dev
-```
+~~~
 
-Open `http://localhost:3000`. No environment variables are required.
+เปิด [เว็บในเครื่อง](http://127.0.0.1:4321) และ [หน้าแอดมิน](http://127.0.0.1:4321/admin) ใช้บัญชี DEMO_ADMIN ที่ตั้งไว้เพื่อทดสอบแอดมิน
 
-```sh
-npm run validate:content  # Check IDs, category assignments, hotspots, and image paths
-npm run lint
-npm run typecheck
+## จัดการผลงาน
+
+1. เข้า **ผลงาน → เพิ่มผลงาน** ระบุรหัส เช่น IC-001 เลือกหมวด กรอกชื่อ ผู้สร้าง และรายละเอียด แล้วเลือกไฟล์ JPG, PNG หรือ WebP หนึ่งรูป ขนาดไฟล์ต้นทางสูงสุด 30 MB
+2. กด **บันทึกร่าง** แล้วเปิด **ดูตัวอย่างร่าง** เพื่อดูหน้าตาเว็บจริง ร่างของงานที่เผยแพร่แล้วจะแสดงในหน้าตัวอย่าง ผู้ชมจะเห็นฉบับล่าสุดที่เผยแพร่
+3. กด **เผยแพร่ฉบับร่าง** หรือเลือกหลายรายการจากหน้า **ผลงาน** แล้วกด **เผยแพร่รายการที่เลือก** รายการที่เผยแพร่ต้องมีชื่อ ผู้สร้าง หมวด และรูปครบ
+4. กด **เก็บเข้าคลัง** เมื่อต้องการนำผลงานออกจากแกลเลอรี กรองสถานะ **เก็บเข้าคลัง** เพื่อค้นหาและกู้คืนเป็นร่าง ส่วนเมนู **ประวัติ** ใช้คัดลอกฉบับก่อนหน้ามาเป็นร่างเพื่อแก้หรือเผยแพร่อีกครั้ง
+
+แก้สไลด์ เรื่องราว ช่องทางติดต่อ และข้อมูลหมวดผ่านเมนู **เนื้อหาเว็บ** แล้วบันทึกร่าง ดูตัวอย่าง และเผยแพร่ตามลำดับ ใช้ลิงก์ HTTPS หรือ mailto สำหรับช่องทางติดต่อ
+
+## นำเข้าผลงานเป็นชุด
+
+1. ดาวน์โหลด [CSV ตัวอย่าง](examples/artworks-template.csv) หรือใช้ปุ่มดาวน์โหลดในหน้า **นำเข้า** เปิดใน Excel หรือ Google Sheets แล้วส่งออกเป็น CSV UTF-8
+2. ใช้รหัสผลงานคงที่และรหัสหมวด 01–07 ระบุชื่อไฟล์ในคอลัมน์ image_file ให้ตรงกับรูปที่เลือกอัปโหลด ถ้ารายการเดิมจะใช้รูปเดิมให้เว้นช่องนี้ว่าง ข้อความที่มีเครื่องหมายจุลภาคหรือหลายบรรทัดให้ใส่ผ่านช่องของสเปรดชีตตามปกติ
+3. เลือก CSV และรูป กด **ตรวจรายการนำเข้า** แก้รหัสซ้ำ หมวดผิด หรือไฟล์รูปที่ระบบหาไม่เจอ แล้วตรวจใหม่ กด **ยืนยันบันทึกเป็นร่าง** เมื่อตรวจครบ การนำเข้ารหัสเดิมจะอัปเดตฉบับร่างของงานเดิม
+4. หากรูปบางไฟล์อัปโหลดไม่สำเร็จ ให้กดยืนยันอีกครั้งในหน้าเดิมเพื่อใช้ไฟล์ที่ส่งสำเร็จแล้ว เมื่อบันทึกสำเร็จ ตรวจงานในรายการฉบับร่างแล้วเผยแพร่ชุดที่พร้อม
+
+ภาพฉากห้องใช้ images/background.jpg ส่วนตำแหน่งจุดกดใช้คลาส hs-1 ถึง hs-7 ใน css/main_menu.css เมื่อได้ภาพจริงจากฝ่ายศิลป์ ให้เทียบตำแหน่งบนเดสก์ท็อป แท็บเล็ต และมือถือ
+
+## ตรวจสอบโครงการ
+
+~~~sh
+npm run check
+npm test
+npm run test:db
+npm run test:e2e
 npm run build
-npm start                 # Serve the production build locally
-```
+~~~
 
-## Routes and source layout
+ชุดทดสอบฐานข้อมูลใช้ Supabase ในเครื่อง ชุดทดสอบเบราว์เซอร์ใช้บัญชีและข้อมูลจากสคริปต์ demo บน Windows จะใช้ Microsoft Edge ที่ติดตั้งอยู่ บนระบบอื่นให้ติดตั้ง Chromium ด้วย npx playwright install chromium
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Exhibition introduction and entry to the bedroom |
-| `/bedroom` | Illustrated room with configurable objects. Narrow screens can pan the scene or use a list of the objects. |
-| `/gallery/[slug]` | Collection identified by the slug in `categories.json` |
-| `/gallery/[slug]#artwork=ART001` | Example of an artwork opening in the collection dialog. The ID must belong to that collection. |
-| `/personality` | Placeholder for the personality experience |
-| `/rules` | Placeholder for the visit rules |
-| Unknown route | Themed not-found page with a link back to the bedroom |
+## เตรียมระบบจริงเมื่อได้รับอนุมัติ
 
-`src/app` contains the routes and global styles. `src/components` contains the navigation, room, artwork gallery, dialog, and shared visual elements. `src/data` contains the editable content and `src/types/exhibition.ts` defines its schema. `public/images` holds the artwork, portraits, and illustration assets.
+1. สร้าง Supabase สำหรับ Inner Child ในสิงคโปร์ ใช้ migrations ใน repo และปิดการสมัครสมาชิกเองใน Supabase Auth สร้างบัญชีแอดมินผ่าน Dashboard แล้วเพิ่ม User ID ของบัญชีลงใน public.catalog_admins
+2. ตั้ง Vercel เป็น Astro บน Node.js 24 และใช้ SUPABASE_URL กับ SUPABASE_PUBLISHABLE_KEY ของโครงการจริง ค่า DEMO_* ใช้สำหรับสภาพแวดล้อมทดสอบในเครื่อง
+3. สร้าง production deployment แบบยังไม่ผูกโดเมน ใช้หน้าแอดมินนำเข้าข้อมูลจริงเป็นร่าง ตรวจสิทธิ์และภาพจากฝ่ายศิลป์บน URL ทดสอบ แล้วเผยแพร่ชุดที่อนุมัติก่อน promote deployment ไปยังโดเมนจริง
+4. ตรวจหน้าแรก ห้อง แกลเลอรีทั้ง 7 หมวด ลิงก์เก่า และการล็อกอิน สำรองฐานข้อมูลและไฟล์ใน Storage แยกกัน
 
-## Add or edit an artwork
-
-Open `src/data/artworks.json`. To add a record, copy the shape below and supply metadata approved for public display. To edit an existing record, keep its `id` and update the relevant fields. Artwork order within each collection follows the order of its records in this file.
-
-```json
-{
-  "id": "ART013",
-  "title": "Artwork title",
-  "artistName": "Approved display name",
-  "description": "Artwork story",
-  "imageUrl": "/images/artworks/ART013.webp",
-  "imageAlt": "Short visual description of the artwork",
-  "categoryId": "memories",
-  "sample": false
-}
-```
-
-- `id` must be unique and stable. Reuse the published ID when updating an image or title so existing artwork links still work.
-- `categoryId` refers to a category's `id`. Use `null` to leave the record out of all public galleries. Change this field to move an artwork between collections.
-- Set `sample: true` for illustrative content. The gallery and dialog identify sample records.
-- Optional `thumbnailUrl` points to a separate small image for the gallery card. The dialog always uses `imageUrl` and fits the complete image within the viewing area.
-- Optional `artistImageUrl` points to an approved portrait. The dialog uses a generic illustration when the portrait is omitted or cannot load. A missing artwork image receives its own fallback.
-
-Put optimized artwork copies in `public/images/artworks` and approved portraits in `public/images/artists`. Match the filename and letter casing in the JSON. Keep photography masters in the team's archive. See [asset guidelines](ASSET_GUIDELINES.md) for export details.
-
-## Configure categories and room objects
-
-Edit `src/data/categories.json` to rename, add, or remove categories. `id` is referenced by artwork and hotspot records. `slug` determines the URL, so changing a published slug changes its links. `name` is the Thai heading, `englishName` is the display title, `description` is the introduction, and `accent` selects `lavender`, `peach`, `blue`, or `gold`. Set `sample: false` after the category is approved. The grid and room can display different numbers of categories and hotspots.
-
-Edit `src/data/bedroom.json` to set the background path, pixel dimensions, and alternate text for the whole scene. A hotspot references a category ID and uses this coordinate system:
-
-| Field | Meaning |
-| --- | --- |
-| `id` | Stable key for the object |
-| `label` | Object name presented to visitors |
-| `categoryId` | Category opened by the object |
-| `x`, `y` | Left and top of the hit area, as percentages of the full painting |
-| `width`, `height` | Hit area dimensions, in the same percentages |
-| `enabled` | Whether the object has a link |
-| `outlinePath` | Optional SVG path in the object's local `0 0 100 100` view box. The room uses a dashed outline if omitted. |
-| `layerUrl` | Optional transparent image cropped to the same object bounds |
-| `labelAbove` | Optional boolean to place the label above the object |
-
-Keep `x + width` and `y + height` at or below 100. The room scales the painting and hit areas together. Per-object motion can be applied to the transparent layer in CSS, keeping the hit area steady. When removing a category, reassign its artworks or set them to `null`, then update or disable its hotspots. Run `npm run validate:content` after content edits.
-
-## Prototype decisions to confirm
-
-- The bedroom, its four objects, the category scheme, and the twelve illustrations are examples. The content team will decide the collection names, number of collections, and artwork assignments.
-- The hero image, introduction, palette, and typography are provisional. Update the hero and introduction in `src/data/exhibition.json`, and the design tokens in `src/app/globals.css`.
-- The Personality experience and Rules copy await the exhibition team's specification. Each already has its own route.
-- Both social entries show a pending state. Enter official HTTPS page URLs in `src/data/exhibition.json` to activate them. The app checks the URL scheme and platform hostname. Confirm ownership of each page before configuring it.
-- Confirm which names, artwork stories, and optional portraits have approval for public display before importing the media team's photographs.
+[Supabase local development](https://supabase.com/docs/guides/local-development) · [Vercel staged deployment](https://vercel.com/docs/cli/deploy#skip-domain) · [Supabase backups](https://supabase.com/docs/guides/platform/backups)
