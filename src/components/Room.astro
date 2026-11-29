@@ -10,10 +10,12 @@ const panels = [0, 1, 2];
     {panels.map((panel) => <div class="snap-slot" data-page={panel}></div>)}
     <div class="room-stage">
       <img src={roomImage.src} alt="ห้องนิทรรศการ Inner Child" class="room-bg" width={roomImage.width} height={roomImage.height} />
-      {categories.map((category) => (
+      {categories.map((category, index) => (
         <a href={'/gallery/' + category.slug} class={'hotspot hs-' + Number(category.code)}
           aria-label={category.code + ' ' + category.enTitle + ' ' + category.thTitle}>
-          <span class="hotspot-badge">{category.code} {category.code === '07' ? category.thTitle.split('/')[0].trim() : category.thTitle}</span>
+          <span class="hotspot-badge" style={{ '--hotspot-delay': `${index * 36}ms` }}>
+            {category.code} {category.code === '07' ? category.thTitle.split('/')[0].trim() : category.thTitle}
+          </span>
         </a>
       ))}
     </div>

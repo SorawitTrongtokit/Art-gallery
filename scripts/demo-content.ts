@@ -1,4 +1,5 @@
 import { categories, type Draft, type Home } from '../src/lib/catalog.ts';
+import { defaultHome } from '../src/lib/home-defaults.ts';
 
 const categoryText = [
   ['กอดอุ่นในวันเก่า ยังคงเล่าเรื่องวันวาน\nผืนผ้านุ่มที่ผ่านกาล ยังโอบกอดใจไม่เคยจาง',
@@ -42,7 +43,7 @@ export function demoDrafts(imageId: string): Draft[] {
     ],
     contactTitle: 'ติดต่อผู้จัดงาน',
     contactText: 'งานนิทรรศการศิลปะ ชั้นมัธยมศึกษาปีที่ 6 ปีการศึกษา 2569',
-    contacts: [{ label: 'Instagram: @innerchild.exhibition', url: '' }, { label: 'Email: innerchild2569@school.ac.th', url: '' }],
+    contacts: defaultHome.contacts,
     slides: slides.map(([tag, title, text]) => ({ tag, title, text, imageId, imageAlt: 'ภาพประกอบตัวอย่างนิทรรศการ' })),
   };
   const categoryDrafts: Draft[] = categories.map(({ code, enTitle, thTitle, symbol }, index) => ({

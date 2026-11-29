@@ -1,5 +1,7 @@
 ---
 import '../../css/common.css';
+import '../../css/public-motion.css';
+import ExhibitionBrand from './ExhibitionBrand.astro';
 import type { CategoryPage } from '../lib/catalog';
 
 const { title, categories, active, previewBack } = Astro.props as {
@@ -23,10 +25,7 @@ Astro.response.headers.set('Cache-Control', 'no-store');
     <header id="site-header">
       <div class="site-header-wrapper">
         <div class="header-top">
-          <a href="/" class="brand-group">
-            <div class="logo-circle" aria-hidden="true"><span>LOGO</span></div>
-            <div class="brand-text"><h1>inner child</h1><p>งานนิทรรศการศิลปะ ชั้นมัธยมศึกษาปีที่ 6 ปีการศึกษา 2569</p></div>
-          </a>
+          <ExhibitionBrand heading subtitle="งานนิทรรศการศิลปะ ชั้นมัธยมศึกษาปีที่ 6 ปีการศึกษา 2569" />
           <button type="button" class="hamburger-btn" aria-label="เมนู" aria-expanded="false" aria-controls="mainNavbar">
             <span></span><span></span><span></span>
           </button>
@@ -41,7 +40,8 @@ Astro.response.headers.set('Cache-Control', 'no-store');
                 {category.code} {category.thTitle}
               </a></li>
             ))}
-            <li><a class="nav-link" href="#personality" data-personality>Personality Test</a></li>
+            <li><a href="/personality" class:list={['nav-link', { active: active === 'personality' }]}
+              aria-current={active === 'personality' ? 'page' : undefined}>Personality Test</a></li>
           </ul>
         </nav>
       </div>
@@ -67,12 +67,9 @@ Astro.response.headers.set('Cache-Control', 'no-store');
       menu.focus();
     }
   });
-  document.querySelector('[data-personality]')?.addEventListener('click', (event) => {
-    event.preventDefault();
-    alert('หน้า Personality Test กำลังอยู่ระหว่างการพัฒนา!');
-  });
 </script>
 <style>
-  .preview-banner { padding: 0.65rem 1rem; background: #252238; color: white; text-align: center; }
-  .preview-banner a { color: #fbd8ef; margin-inline-start: 1rem; text-decoration: underline; }
+  .preview-banner { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1rem; padding: 0.65rem 1rem; background: var(--accent-dark); color: var(--bg-card); }
+  .preview-banner a { text-decoration: underline; text-underline-offset: 0.2em; }
+  .preview-banner a:focus-visible { outline: 2px solid var(--bg-card); outline-offset: 3px; }
 </style>

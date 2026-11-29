@@ -1,0 +1,15 @@
+---
+const { href = '/', subtitle, heading = false } = Astro.props as {
+  href?: string;
+  subtitle?: string;
+  heading?: boolean;
+};
+const Name = heading ? 'h1' : 'span';
+---
+<a href={href} class="brand-group">
+  <div class="logo-circle" aria-hidden="true"><span>LOGO</span></div>
+  <div class="brand-text">
+    <Name class="brand-name">inner child</Name>
+    {subtitle && <p>{subtitle}</p>}
+  </div>
+</a>

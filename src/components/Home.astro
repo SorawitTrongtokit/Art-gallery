@@ -1,7 +1,9 @@
 ---
 import '../../css/index.css';
-import { imagePath, type Home } from '../lib/catalog';
-const { home, preview = false } = Astro.props as { home: Home; preview?: boolean };
+import instagramGlyph from '../../images/instagram-glyph.png';
+import { imagePath } from '../lib/catalog';
+import type { HomePage } from '../lib/home-defaults';
+const { home, preview = false } = Astro.props as { home: HomePage; preview?: boolean };
 const featuredName = /\binner child\b/i.exec(home.storyIntro);
 ---
 <main class="index-main">
@@ -10,15 +12,16 @@ const featuredName = /\binner child\b/i.exec(home.storyIntro);
       <div class="carousel-stage" data-stage>
         {home.slides.length > 1 && <button type="button" class="carousel-nav prev" data-prev aria-label="ก่อนหน้า">❮</button>}
         <div class="carousel-track">
-          {home.slides.map((slide, index) => (
-            <article class="carousel-card" data-card style={index ? 'opacity:0' : 'opacity:1'}>
-              {slide.imageId && <img src={imagePath(slide.imageId, 'display', preview)} alt={slide.imageAlt || slide.title}
+          {home.slides.map((slide, index) => {
+            const image = slide.imageId ? imagePath(slide.imageId, 'display', preview) : slide.placeholderImage;
+            return <article class="carousel-card" data-card style={index ? 'opacity:0' : 'opacity:1'}>
+              {image && <img src={image} alt={slide.imageAlt || slide.title}
                 loading={index ? 'lazy' : 'eager'} decoding="async" draggable="false" />}
               <div class="carousel-card-body">
                 <span class="carousel-tag">{slide.tag}</span><h3>{slide.title}</h3><p>{slide.text}</p>
               </div>
-            </article>
-          ))}
+            </article>;
+          })}
         </div>
         {home.slides.length > 1 && <button type="button" class="carousel-nav next" data-next aria-label="ถัดไป">❯</button>}
       </div>
@@ -46,9 +49,24 @@ const featuredName = /\binner child\b/i.exec(home.storyIntro);
       {(home.contactTitle || home.contactText || home.contacts.length > 0) && <footer class="contact-card">
         <div><h3>{home.contactTitle}</h3><p>{home.contactText}</p></div>
         <div class="contact-links">
-          {home.contacts.map(({ label, url }) => url
-            ? <a href={url} class="pill-outline">{label || url}</a>
-            : <span class="pill-outline">{label}</span>)}
+          {home.contacts.map(({ label, url }) => {
+            if (/^https:\/\/(?:www\.)?instagram\.com(?:[/?#]|$)/i.test(url)) {
+              return <a href={url} class="instagram-contact">
+                <span class="instagram-contact-icon">
+                  <img src={instagramGlyph.src} alt="" width="48" height="48" loading="lazy" decoding="async" />
+                </span>
+                <span class="instagram-contact-account">
+                  <span>Instagram</span>
+                  <strong>{(label || url).split(/(?=\.)/).map((part, index) => (
+                    <Fragment>{index > 0 && <wbr />}{part}</Fragment>
+                  ))}</strong>
+                </span>
+                <span class="instagram-contact-arrow" aria-hidden="true">↗</span>
+              </a>;
+            }
+
+            return url ? <a href={url} class="pill-outline">{label || url}</a> : <span class="pill-outline">{label}</span>;
+          })}
         </div>
       </footer>}
     </section>
@@ -56,6 +74,18 @@ const featuredName = /\binner child\b/i.exec(home.storyIntro);
 </main>
 <script>
   import '../scripts/carousel';
+
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.setAttribute('data-revealed', '');
+        observer.unobserve(target);
+      }
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.story-step, .contact-card').forEach((card) => observer.observe(card));
+  }
 </script>
 <style>
   .lead, .story-step p, .contact-card p { white-space: pre-line; }

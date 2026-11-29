@@ -40,9 +40,8 @@
   box-shadow: var(--shadow-card);
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.55s ease,
-              filter 0.55s ease;
+  transform: translate(-50%, -50%);
+  transition: transform 550ms var(--motion-ease-out), opacity 550ms ease;
   user-select: none;
   border: 1px solid var(--border-color);
 }
@@ -106,7 +105,7 @@
   font-size: 1.1rem;
   cursor: pointer;
   box-shadow: var(--shadow-soft);
-  transition: all 0.2s ease;
+  transition: background-color var(--motion-ui) ease, color var(--motion-ui) ease;
 }
 
 .carousel-nav:hover {
@@ -157,20 +156,11 @@
   font-weight: 600;
   border-radius: var(--radius-pill);
   box-shadow: 0 10px 24px rgba(17, 17, 17, 0.18);
-  transition: transform 0.25s ease, background 0.25s ease;
+  transition: background-color var(--motion-ui) ease;
 }
 
-.start-btn:hover {
+.start-btn:is(:hover, :focus-visible) {
   background: var(--accent-hover);
-  transform: translateY(-3px);
-}
-
-.start-btn .arrow {
-  transition: transform 0.25s ease;
-}
-
-.start-btn:hover .arrow {
-  transform: translateX(5px);
 }
 
 /* ================= STORY & CONTACT ================= */
@@ -220,11 +210,6 @@
   background: var(--bg-main);
   padding: 24px;
   border-radius: var(--radius-md);
-  transition: transform 0.2s;
-}
-
-.story-step:hover {
-  transform: translateY(-3px);
 }
 
 .step-num {
@@ -266,6 +251,8 @@
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .pill-outline {
@@ -279,6 +266,119 @@
 .pill-outline:hover {
   background: #FFFFFF;
   color: var(--accent-dark);
+}
+
+.instagram-contact {
+  display: inline-grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  max-width: 100%;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.07);
+}
+
+.instagram-contact:is(:hover, :focus-visible) {
+  border-color: rgb(255 255 255 / 0.38);
+  background: rgb(255 255 255 / 0.13);
+}
+
+.instagram-contact:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+.instagram-contact-icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: #CA0064;
+  overflow: hidden;
+}
+
+.instagram-contact-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.7;
+}
+
+.instagram-contact-account {
+  display: grid;
+  gap: 3px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.instagram-contact-account > span {
+  color: #DCD4DA;
+  font-size: 0.75rem;
+}
+
+.instagram-contact-account strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.instagram-contact-arrow { color: #F6DCE8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-section,
+  .cta-section {
+    animation: exhibition-enter var(--motion-enter) var(--motion-ease-out) backwards;
+  }
+
+  .cta-section { animation-delay: 75ms; }
+
+  .start-btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: transform var(--motion-ui) var(--motion-ease-out), background-color var(--motion-ui) ease;
+  }
+
+  .start-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.2) 50%, transparent 70%);
+    translate: -100% 0;
+    pointer-events: none;
+  }
+
+  .start-btn:is(:hover, :focus-visible) { transform: translateY(-3px); }
+  .start-btn:is(:hover, :focus-visible)::before { animation: sweep-highlight 680ms ease-out; }
+  .start-btn:active { transform: scale(0.985); }
+  .start-btn .arrow { transition: transform var(--motion-ui) var(--motion-ease-out); }
+  .start-btn:is(:hover, :focus-visible) .arrow { transform: translateX(5px); }
+
+  .story-step { transition: transform var(--motion-ui) var(--motion-ease-out); }
+  .story-step:hover { transform: translateY(-3px); }
+
+  .instagram-contact { transition: background-color var(--motion-ui) ease, border-color var(--motion-ui) ease; }
+  .instagram-contact-arrow { transition: transform var(--motion-ui) var(--motion-ease-out); }
+  .instagram-contact:is(:hover, :focus-visible) .instagram-contact-arrow { transform: translate(2px, -2px); }
+
+  .story-step[data-revealed],
+  .contact-card[data-revealed] {
+    --enter-distance: 9px;
+    --enter-opacity: 0.94;
+    animation: exhibition-enter var(--motion-enter) var(--motion-ease-out);
+  }
+}
+
+@keyframes sweep-highlight {
+  to { translate: 100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-card,
+  .carousel-dot { transition: none; }
 }
 
 /* ================= RESPONSIVE ================= */
@@ -298,4 +398,12 @@
   .carousel-nav.next { right: 4px; }
   .story-grid { grid-template-columns: 1fr; }
   .story-card, .contact-card { padding: 24px 20px; }
+  .contact-links, .instagram-contact { width: 100%; }
+  .instagram-contact { gap: 9px; }
+  .instagram-contact-account strong { font-size: 0.85rem; }
+}
+
+@media (max-width: 360px) {
+  .instagram-contact { grid-template-columns: 48px minmax(0, 1fr); }
+  .instagram-contact-arrow { display: none; }
 }

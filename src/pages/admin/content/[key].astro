@@ -2,7 +2,8 @@
 import AdminLayout from '../../../components/AdminLayout.astro';
 import HomeFields from '../../../components/HomeFields.astro';
 import StateControls from '../../../components/StateControls.astro';
-import { categories, categorySchema, emptyHome, homeSchema } from '../../../lib/catalog';
+import { categories, categorySchema, homeSchema } from '../../../lib/catalog';
+import { defaultHome } from '../../../lib/home-defaults';
 import { activeRevision, entry, entryStatus, expectedRevision } from '../../../lib/server/catalog';
 const key = Astro.params.key ?? '';
 const base = categories.find(({ code }) => code === key);
@@ -11,10 +12,8 @@ if (kind === 'category' && !base) return Astro.redirect('/admin/content');
 const current = await entry(Astro.locals.admin!.client, kind, key);
 if (!current) return Astro.redirect('/admin/content');
 const content = activeRevision(current)?.content;
-const home = kind === 'home' ? homeSchema.parse(content ?? emptyHome) : undefined;
-const category = base && categorySchema.parse(content ?? {
-  enTitle: base.enTitle, thTitle: base.thTitle, symbol: base.symbol, poem: '', description: '',
-});
+const home = kind === 'home' ? homeSchema.parse(content ?? defaultHome) : undefined;
+const category = base && (content ? categorySchema.parse(content) : base);
 const groups = home ? [
   { key: 'steps' as const, name: 'ตอนย่อยของเรื่องราว', singular: 'ตอน', rows: home.steps, max: 16 },
   { key: 'contacts' as const, name: 'รายการช่องทางติดต่อ', singular: 'ช่องทาง', rows: home.contacts, max: 16 },

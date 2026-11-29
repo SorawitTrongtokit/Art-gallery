@@ -1,5 +1,7 @@
 ---
+import '../../css/common.css';
 import '../styles/admin.css';
+import ExhibitionBrand from './ExhibitionBrand.astro';
 const { title, heading, description, section, signedIn = true } = Astro.props as {
   title: string; heading?: string; description?: string; section?: string; signedIn?: boolean;
 };
@@ -19,19 +21,24 @@ const links = [
     <meta name="robots" content="noindex,nofollow" />
     <title>{title} · Inner Child</title>
   </head>
-  <body class:list={['admin-body', { 'admin-login': !signedIn }]}>
-    {signedIn && <header class="admin-header">
+  <body class="admin-body">
+    <header class="admin-header">
       <div class="admin-shell admin-top">
-        <a class="admin-brand" href="/admin">Inner Child<span>จัดการนิทรรศการ</span></a>
-        <div class="button-group">
-          <a href="/" class="quiet-link">ดูเว็บนิทรรศการ ↗</a>
-          <form method="post" action="/admin/logout"><button class="button secondary compact">ออกจากระบบ</button></form>
-        </div>
+        <ExhibitionBrand href={signedIn ? '/admin' : '/'} subtitle={signedIn ? 'จัดการนิทรรศการ' : undefined} />
+        {signedIn ? <div class="admin-header-actions">
+          <a href="/" class="button secondary compact admin-site-link" aria-label="ดูเว็บนิทรรศการ" title="ดูเว็บนิทรรศการ">
+            <span class="admin-site-label">ดูเว็บนิทรรศการ</span><span aria-hidden="true">↗</span>
+          </a>
+          <form method="post" action="/admin/logout"><button type="submit" class="button secondary compact">ออกจากระบบ</button></form>
+        </div> : <a href="/" class="button secondary compact"><span aria-hidden="true">←</span> กลับเว็บนิทรรศการ</a>}
       </div>
-      <nav class="admin-shell admin-nav" aria-label="เมนูผู้ดูแล">
-        {links.map((link) => <a href={link.href} aria-current={link.section === section ? 'page' : undefined}>{link.label}</a>)}
-      </nav>
-    </header>}
+      {signedIn && <div class="admin-nav-row">
+        <nav class="admin-shell admin-nav" aria-label="เมนูผู้ดูแล">
+          {links.map((link) => <a href={link.href} class:list={['nav-link', { active: link.section === section }]}
+            aria-current={link.section === section ? 'page' : undefined}>{link.label}</a>)}
+        </nav>
+      </div>}
+    </header>
     <main class:list={['admin-shell', 'admin-main', { 'login-main': !signedIn }]}>
       {heading && <div class="section-heading">
         <div><h1>{heading}</h1>{description && <p>{description}</p>}</div>

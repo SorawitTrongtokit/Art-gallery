@@ -37,7 +37,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1.1rem;
-  transition: all 0.2s;
+  transition: background-color var(--motion-ui) ease, color var(--motion-ui) ease;
 }
 
 .back-btn:hover {
@@ -124,11 +124,9 @@
   overflow: hidden;
   cursor: pointer;
   box-shadow: var(--shadow-soft);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.art-card:hover {
-  transform: translateY(-5px);
+.art-card:is(:hover, :focus-within) {
   box-shadow: var(--shadow-card);
 }
 
@@ -144,11 +142,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s ease;
-}
-
-.art-card:hover .art-thumb img {
-  transform: scale(1.05);
 }
 
 .art-card-meta {
@@ -171,26 +164,18 @@
   text-overflow: ellipsis;
 }
 
-/* ================= POPUP MODAL (เบลอฉากหลัง) ================= */
+/* ================= ARTWORK DIALOG ================= */
+.gallery-dialog:not([open]) { pointer-events: none; }
+
 .modal-overlay {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(17, 17, 17, 0.45);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(17, 17, 17, 0.57);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
-}
-
-.modal-overlay.open {
-  opacity: 1;
-  visibility: visible;
 }
 
 .modal-card {
@@ -202,12 +187,39 @@
   border-radius: var(--radius-lg);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
   overflow-y: auto;
-  transform: translateY(16px) scale(0.98);
-  transition: transform 0.25s ease;
 }
 
-.modal-overlay.open .modal-card {
-  transform: translateY(0) scale(1);
+@media (prefers-reduced-motion: no-preference) {
+  .category-info-panel,
+  .gallery-panel {
+    animation: exhibition-enter var(--motion-enter) var(--motion-ease-out) backwards;
+  }
+
+  .gallery-panel { animation-delay: 70ms; }
+
+  .art-card { transition: transform var(--motion-ui) var(--motion-ease-out), box-shadow var(--motion-ui) ease; }
+  .art-thumb img { transition: transform 420ms var(--motion-ease-out); }
+  .art-card:is(:hover, :focus-within) { transform: translateY(-4px); }
+  .art-card:is(:hover, :focus-within) .art-thumb img { transform: scale(1.045); }
+
+  .gallery-dialog {
+    opacity: 0;
+    transition: opacity var(--motion-ui) ease-out, display var(--motion-ui), overlay var(--motion-ui);
+    transition-behavior: allow-discrete;
+  }
+
+  .modal-card {
+    transform: translateY(10px) scale(0.98);
+    transition: transform var(--motion-ui) var(--motion-ease-out);
+  }
+
+  .gallery-dialog[open] { opacity: 1; }
+  .gallery-dialog[open] .modal-card { transform: none; }
+
+  @starting-style {
+    .gallery-dialog[open] { opacity: 0; }
+    .gallery-dialog[open] .modal-card { transform: translateY(10px) scale(0.98); }
+  }
 }
 
 .modal-close {

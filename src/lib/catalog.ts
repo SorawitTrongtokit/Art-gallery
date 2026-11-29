@@ -1,13 +1,41 @@
 import { z } from 'zod';
 
 export const categories = [
-  { code: '01', slug: 'hugs-of-memories', enTitle: 'Hugs of Memories', thTitle: 'น้องเน่า', symbol: '🧸' },
-  { code: '02', slug: 'tiny-treasures', enTitle: 'Tiny Treasures', thTitle: 'ตุ๊กตาโมเดล', symbol: '🤖' },
-  { code: '03', slug: 'adventures-in-childhood', enTitle: 'Adventures in Childhood', thTitle: 'การละเล่น', symbol: '⚽' },
-  { code: '04', slug: 'moods-with-toys', enTitle: 'Moods with Toys', thTitle: 'ของเล่น', symbol: '🧩' },
-  { code: '05', slug: 'enjoy-the-pixels', enTitle: 'Enjoy the Pixels', thTitle: 'เกม', symbol: '🎮' },
-  { code: '06', slug: 'travel-through-tunes', enTitle: 'Travel Through Tunes', thTitle: 'หนัง', symbol: '📺' },
-  { code: '07', slug: 'soon-to-be-yesterday', enTitle: 'Soon to Be Yesterday', thTitle: 'ภาพวัยเด็ก/ ชุดเด็ก', symbol: '👗' },
+  {
+    code: '01', slug: 'hugs-of-memories', enTitle: 'Hugs of Memories', thTitle: 'น้องเน่า', symbol: '🧸',
+    poem: '“กอดอุ่นในวันเก่า ยังคงเล่าเรื่องวันวาน\nผืนผ้านุ่มที่ผ่านกาล ยังโอบกอดใจไม่เคยจาง”',
+    description: 'หมวดหมู่ที่รวบรวมความทรงจำจากตุ๊กตายัดนุ่น น้องเน่า หมอนข้าง ตุ๊กตาการ์ตูน และตุ๊กตารูปสัตว์ ที่เคยเป็นเพื่อนคู่ใจในวัยเด็ก',
+  },
+  {
+    code: '02', slug: 'tiny-treasures', enTitle: 'Tiny Treasures', thTitle: 'ตุ๊กตาโมเดล', symbol: '🤖',
+    poem: '“ร่างจิ๋วในกล่องใส คือโลกใหญ่ในจินตนาการ\nจัดวางทุกเรื่องราว ผ่านมือเราในวันเยาว์”',
+    description: 'เรื่องราวจากตุ๊กตาพลาสติก โมเดล บาร์บี้ บลายธ์ LPS LOL กล่องจุ่ม กันดั้ม และหุ่นยนต์ Humanoid ที่เคยสร้างโลกใบเล็กให้มีชีวิต',
+  },
+  {
+    code: '03', slug: 'adventures-in-childhood', enTitle: 'Adventures in Childhood', thTitle: 'การละเล่น', symbol: '⚽',
+    poem: '“เสียงหัวเราะกลางแดดจ้า กับรอยเท้าบนสนามหญ้า\nวิ่งไล่จับกาลเวลา ใต้ท้องฟ้าสีคราม”',
+    description: 'ความสนุกแบบ Physical นอกห้องสี่เหลี่ยม เช่น สัตว์เลี้ยง สนามเด็กเล่น โดดยาง ดีดลูกแก้ว ไฟเย็น และกีฬาหลังเลิกเรียน',
+  },
+  {
+    code: '04', slug: 'moods-with-toys', enTitle: 'Moods with Toys', thTitle: 'ของเล่น', symbol: '🧩',
+    poem: '“ตัวต่อทีละชิ้น บิดรูบิคให้ลงตัว\nร้อยลูกปัดรอบตัว เติมสีสันให้ทุกวัน”',
+    description: 'รวมสารพัดของเล่นทุกชนิด ทั้งลูกปัด ดอกไม้ รูบิค ตัวต่อ เลโก้ รถบังคับ และโดรน ที่ช่วยฝึกคิดสร้างสรรค์และสร้างรอยยิ้ม',
+  },
+  {
+    code: '05', slug: 'enjoy-the-pixels', enTitle: 'Enjoy the Pixels', thTitle: 'เกม', symbol: '🎮',
+    poem: '“หน้าจอสี่เหลี่ยมเล็ก เปิดประตูสู่โลกกว้าง\nพิกเซลที่เรียงร่าง สร้างตำนานไม่รู้ลืม”',
+    description: 'ความทรงจำหน้าจอคอม เกม เครื่องเล่น Friv, Y8, Minecraft และเกมมือถือที่เคยใช้เวลาสนุกไปกับเพื่อนหลังเลิกเรียน',
+  },
+  {
+    code: '06', slug: 'travel-through-tunes', enTitle: 'Travel Through Tunes', thTitle: 'หนัง', symbol: '📺',
+    poem: '“เสียงเพลงและแผ่นฟิล์ม พาใจลอยไปแสนไกล\nการ์ตูนเช้าวันใหม่ ยังคงฉายในความทรงจำ”',
+    description: 'โลกแห่งจินตนาการจากภาพยนตร์ หนัง เพลง แผ่นซีดี การ์ตูนเช้าวันเสาร์ และตัวละครโปรดที่หล่อหลอมตัวตนของเรา',
+  },
+  {
+    code: '07', slug: 'soon-to-be-yesterday', enTitle: 'Soon to Be Yesterday', thTitle: 'ภาพวัยเด็ก/ ชุดเด็ก', symbol: '👗',
+    poem: '“ชุดตัวเก่งเริ่มคับไป รูปใบเก่าเริ่มสีจาง\nวันพรุ่งนี้กำลังมาถึง แต่วันวานยังงดงาม”',
+    description: 'ร่องรอยการเติบโตผ่านรูปวัยเด็ก การแต่งตัว ตู้เสื้อผ้า เสื้อผ้าวัยเด็ก โต๊ะเครื่องแป้ง ชุดเจ้าหญิง และชุดไทยตอนเด็ก',
+  },
 ] as const;
 
 export const categoryCode = z.enum(['01', '02', '03', '04', '05', '06', '07']);
@@ -75,14 +103,10 @@ export const emptyArtwork: Artwork = {
   categoryCode: '01', title: '', artist: '', technique: '', type: '', concept: '', imageId: null, imageAlt: '',
 };
 
-export const emptyHome: Home = {
-  storyTitle: '', storyIntro: '', steps: [], contactTitle: '', contactText: '', contacts: [], slides: [],
-};
-
 export function categoryPages(overrides: Saved<Category>[]): CategoryPage[] {
   const byCode = new Map(overrides.map((revision) => [revision.key, revision.data]));
-  return categories.map(({ code, slug, enTitle, thTitle, symbol }) => ({
-    ...(byCode.get(code) ?? { enTitle, thTitle, symbol, description: '', poem: '' }),
+  return categories.map(({ code, slug, ...defaults }) => ({
+    ...(byCode.get(code) ?? defaults),
     code,
     slug,
   }));

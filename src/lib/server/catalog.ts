@@ -1,9 +1,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
-  artworkSchema, categorySchema, homeSchema, categoryPages, emptyArtwork, emptyHome,
+  artworkSchema, categorySchema, homeSchema, categoryPages, emptyArtwork,
   type Artwork, type Category, type Content, type Draft, type Home, type Kind, type Saved,
 } from '../catalog';
 import type { ExistingArtwork } from '../csv';
+import { defaultHomePage, type HomePage } from '../home-defaults';
 import { publicClient } from './supabase';
 
 type Revision = { id: string; content: Content };
@@ -122,9 +123,9 @@ export async function publicCategories() {
   return categoryPages(await published<Category>('category', (data) => categorySchema.parse(data)));
 }
 
-export async function publicHome(): Promise<Home> {
+export async function publicHome(): Promise<HomePage> {
   const pages = await published<Home>('home', (data) => homeSchema.parse(data));
-  return pages[0]?.data ?? emptyHome;
+  return pages[0]?.data ?? defaultHomePage;
 }
 
 export async function publicArtworks(code: string): Promise<Saved<Artwork>[]> {

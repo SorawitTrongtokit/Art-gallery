@@ -1,4 +1,5 @@
 {
+  "framework": "astro",
   "regions": ["sin1"],
   "git": {
     "deploymentEnabled": {

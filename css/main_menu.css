@@ -54,7 +54,7 @@
   background: rgba(17, 17, 17, 0.04);
   border: 2px dashed rgba(17, 17, 17, 0.22);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: background-color var(--motion-ui) ease, border-color var(--motion-ui) ease;
   z-index: 10;
 }
 
@@ -62,7 +62,11 @@
 .hotspot:focus-visible {
   background: rgba(17, 17, 17, 0.14);
   border-color: var(--accent-dark);
-  transform: scale(1.03);
+}
+
+.hotspot:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
 }
 
 .hotspot-badge {
@@ -74,12 +78,26 @@
   border-radius: var(--radius-pill);
   white-space: nowrap;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  transition: transform 0.25s ease;
 }
 
-.hotspot:hover .hotspot-badge {
-  transform: scale(1.08);
+.hotspot:is(:hover, :focus-visible) .hotspot-badge {
   background: #000000;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .room-bg { animation: room-scene-in 560ms var(--motion-ease-out); }
+
+  .hotspot-badge {
+    --enter-distance: 5px;
+    animation: exhibition-enter var(--motion-enter) var(--motion-ease-out) var(--hotspot-delay, 0ms) backwards;
+    transition: transform var(--motion-ui) var(--motion-ease-out);
+  }
+
+  .hotspot:is(:hover, :focus-visible) .hotspot-badge { transform: translateY(-3px) scale(1.045); }
+}
+
+@keyframes room-scene-in {
+  from { opacity: 0.76; }
 }
 
 /* พิกัด % อ้างอิงจากตำแหน่งวัตถุสีแดงใน background.jpg (ปรับแก้ได้ง่ายเมื่อเปลี่ยนเป็นภาพสีจริง) */
@@ -204,4 +222,9 @@
     width: 24px;
     background: var(--accent-dark);
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-viewport { scroll-behavior: auto; }
+  .pager-dot { transition: none; }
 }

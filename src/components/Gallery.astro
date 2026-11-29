@@ -43,7 +43,7 @@ const { category, works, draftKey } = Astro.props as {
   </section>
 </main>
 <dialog class="gallery-dialog" id="artModal" aria-labelledby="modalTitle">
-  <div class="modal-overlay open" data-backdrop>
+  <div class="modal-overlay" data-backdrop>
     <div class="modal-card">
       <button type="button" class="modal-close" aria-label="ปิดหน้าต่าง" autofocus>&times;</button>
       <div class="modal-body">
@@ -81,6 +81,7 @@ const { category, works, draftKey } = Astro.props as {
     setText('modalConcept', data.concept || '—');
     image.hidden = !data.image;
     if (data.image) image.src = data.image;
+    else image.removeAttribute('src');
     image.alt = data.alt || '';
     document.body.classList.add('art-dialog-open');
     dialog.showModal();
@@ -94,7 +95,7 @@ const { category, works, draftKey } = Astro.props as {
     if (event.currentTarget === event.target) dialog.close();
   });
   dialog?.addEventListener('close', () => {
-    image?.removeAttribute('src');
+    if (dialog?.open) return;
     document.body.classList.remove('art-dialog-open');
     opener?.focus({ preventScroll: true });
   });

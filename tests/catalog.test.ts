@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { artworkSchema, categories, contactUrl, emptyArtwork, missingArtworkFields, pathForLegacyCategory } from '../src/lib/catalog.ts';
+import { artworkSchema, categories, categoryPages, contactUrl, emptyArtwork, missingArtworkFields, pathForLegacyCategory } from '../src/lib/catalog.ts';
 import { csvColumns, importDrafts, inspectCsv } from '../src/lib/csv.ts';
 
 const header = csvColumns.join(',');
@@ -13,6 +13,16 @@ test('legacy links resolve all seven categories, with the old default for unreco
   for (const invalid of [null, '', '0', '-1', '99', 'free-text']) {
     assert.equal(pathForLegacyCategory(invalid), '/gallery/hugs-of-memories');
   }
+});
+
+test('categories show the original introductions until a published revision exists', () => {
+  const initial = categoryPages([]);
+  assert.equal(initial.filter(({ description, poem }) => description && poem).length, 7);
+
+  const revised = { enTitle: 'Updated title', thTitle: initial[0].thTitle, symbol: initial[0].symbol, description: '', poem: '' };
+  const pages = categoryPages([{ id: oldRevision, key: '01', data: revised }]);
+  assert.deepEqual(pages[0], { ...revised, code: initial[0].code, slug: initial[0].slug });
+  assert.deepEqual(pages.slice(1), initial.slice(1));
 });
 
 test('drafts can be incomplete and unsafe contact URL schemes are rejected', () => {

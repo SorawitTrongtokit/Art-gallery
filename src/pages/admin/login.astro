@@ -27,13 +27,10 @@ if (Astro.request.method === 'POST') {
 }
 ---
 <AdminLayout title="เข้าสู่ระบบ" heading="จัดการนิทรรศการ" description="เข้าสู่ระบบด้วยบัญชีแอดมิน Inner Child" signedIn={false}>
-  <section class="panel">
-    <form method="post">
-      <label class="field">อีเมล<input type="email" name="email" autocomplete="username" required maxlength="320" /></label>
-      <label class="field">รหัสผ่าน<input type="password" name="password" autocomplete="current-password" required maxlength="1024" /></label>
-      {message && <p class="status error" role="alert">{message}</p>}
-      <button class="button" type="submit">เข้าสู่ระบบ</button>
-    </form>
-  </section>
-  <p><a href="/">กลับเว็บนิทรรศการ</a></p>
+  <form class="login-form" method="post">
+    <label class="field">อีเมล<input type="email" name="email" autocomplete="username" required maxlength="320" /></label>
+    <label class="field">รหัสผ่าน<input type="password" name="password" autocomplete="current-password" required maxlength="1024" /></label>
+    {message && <p class="status error" role="alert">{message}</p>}
+    <button class="button" type="submit">เข้าสู่ระบบ</button>
+  </form>
 </AdminLayout>
