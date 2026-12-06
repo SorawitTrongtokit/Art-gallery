@@ -69,18 +69,11 @@
   margin-bottom: 24px;
 }
 
-.element-circle {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: var(--bg-main);
-  border: 1.5px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.5rem;
+.category-icon {
+  display: block;
+  width: clamp(88px, 8vw, 112px);
+  height: auto;
   flex-shrink: 0;
-  overflow: hidden;
 }
 
 .th-label {

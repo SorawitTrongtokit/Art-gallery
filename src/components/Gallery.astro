@@ -1,11 +1,13 @@
 ---
 import '../../css/art_show.css';
 import { imagePath, type Artwork, type CategoryPage, type Saved } from '../lib/catalog';
+import { categoryVisuals } from '../lib/category-visuals';
 const { category, works, draftKey } = Astro.props as {
   category: CategoryPage;
   works: Saved<Artwork>[];
   draftKey?: string;
 };
+const icon = categoryVisuals[category.code].icon;
 ---
 <main class="art-show-layout">
   <aside class="category-info-panel">
@@ -15,7 +17,7 @@ const { category, works, draftKey } = Astro.props as {
     </div>
     <h1 class="en-title">{category.enTitle}</h1>
     <div class="element-row">
-      <div class="element-circle" aria-hidden="true">{category.symbol}</div>
+      <img class="category-icon" src={icon.src} alt="" width={icon.width} height={icon.height} decoding="async" />
       <div class="th-title-wrap"><span class="th-label">หมวดหมู่</span><h2 class="th-title">{category.thTitle}</h2></div>
     </div>
     {category.poem && <blockquote class="poem-box">{category.poem}</blockquote>}

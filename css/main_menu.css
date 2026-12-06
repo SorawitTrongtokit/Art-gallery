@@ -1,230 +1,240 @@
-/* css/main_menu.css */
 .room-wrapper {
-  position: relative;
-  width: 100%;
-  height: calc(100vh - var(--header-pc-height));
-  min-height: 520px;
-  background: var(--bg-main);
+  --room-ratio: 11 / 6;
+  --room-header-height: clamp(112px, var(--header-pc-height), 165px);
+  --room-controls-height: 64px;
+  --room-height: max(280px, calc(100svh - var(--room-header-height) - var(--room-controls-height) - 24px));
+  min-height: calc(100svh - var(--room-header-height));
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  background: #f5eddf;
 }
 
 .room-viewport {
-  position: relative;
+  width: min(100%, calc(var(--room-height) * (var(--room-ratio))), 1920px);
+  box-shadow: 0 6px 24px #55352219;
+}
+
+.room-panorama {
   width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .snap-slot {
   display: none;
 }
 
-/* บน PC: แสดงภาพห้องเต็มสัดส่วน ไม่โดนบีบ */
 .room-stage {
+  grid-area: 1 / 1;
   position: relative;
-  width: 100%;
-  max-width: 1920px;
-  aspect-ratio: 16 / 9;
-  max-height: 100%;
+  aspect-ratio: var(--room-ratio);
+  isolation: isolate;
   overflow: hidden;
-  background: #FFFFFF;
+  background: #e3ceb3;
 }
 
-.room-bg {
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  display: block;
-  user-select: none;
+.room-backdrop {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
 }
 
-/* ================= HOTSPOTS (พื้นที่กดบนวัตถุสีแดงทั้ง 7 จุด) ================= */
+.room-bg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
 .hotspot {
   position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 16px;
-  background: rgba(17, 17, 17, 0.04);
-  border: 2px dashed rgba(17, 17, 17, 0.22);
+  display: block;
   cursor: pointer;
-  transition: background-color var(--motion-ui) ease, border-color var(--motion-ui) ease;
-  z-index: 10;
+  border-radius: 12px;
+  z-index: 1;
 }
 
-.hotspot:hover,
-.hotspot:focus-visible {
-  background: rgba(17, 17, 17, 0.14);
-  border-color: var(--accent-dark);
+.hotspot:is(:hover, :focus-visible) {
+  z-index: 3;
 }
 
-.hotspot:focus-visible {
-  outline: 2px solid var(--accent-dark);
-  outline-offset: 3px;
+.hotspot-object {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(1px 4px 3px #44281645);
 }
 
 .hotspot-badge {
-  background: rgba(17, 17, 17, 0.88);
-  color: #FFFFFF;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 6px 14px;
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(14rem, 82vw);
+  padding: 3px 10px;
+  border: 1px solid #fffc;
   border-radius: var(--radius-pill);
-  white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  background: #32241e;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .hotspot:is(:hover, :focus-visible) .hotspot-badge {
-  background: #000000;
+  background: #fffaf1;
+  color: #32241e;
+  border-color: #32241e;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .room-bg { animation: room-scene-in 560ms var(--motion-ease-out); }
-
-  .hotspot-badge {
-    --enter-distance: 5px;
-    animation: exhibition-enter var(--motion-enter) var(--motion-ease-out) var(--hotspot-delay, 0ms) backwards;
-    transition: transform var(--motion-ui) var(--motion-ease-out);
-  }
-
-  .hotspot:is(:hover, :focus-visible) .hotspot-badge { transform: translateY(-3px) scale(1.045); }
+.room-wrapper :is(a, button):focus-visible {
+  outline: 2px solid #32241e;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fffaf1;
 }
 
-@keyframes room-scene-in {
-  from { opacity: 0.76; }
+/* ตำแหน่งอ้างอิงจากขนาดเต็มของภาพห้อง */
+.hs-1 { left: 68%; top: 27%; width: 11.5%; }
+.hs-2 { left: 55.8%; top: 71.5%; width: 8%; }
+.hs-3 { left: 44%; top: 43%; width: 13.5%; }
+.hs-4 { left: 34.3%; top: 65.5%; width: 18%; }
+.hs-5 { left: 84.2%; top: 35%; width: 13%; }
+.hs-6 { left: 2.6%; top: 29%; width: 21%; }
+.hs-7 { left: 14.1%; top: 7.6%; width: 14.1%; }
+
+.room-controls {
+  min-height: var(--room-controls-height);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-/* พิกัด % อ้างอิงจากตำแหน่งวัตถุสีแดงใน background.jpg (ปรับแก้ได้ง่ายเมื่อเปลี่ยนเป็นภาพสีจริง) */
-.hs-1 { left: 69%; top: 27%; width: 12%; height: 31%; } /* ตุ๊กตาหมี */
-.hs-2 { left: 56%; top: 73%; width: 10%; height: 24%; } /* ตุ๊กตาโมเดล */
-.hs-3 { left: 45%; top: 18%; width: 13%; height: 28%; } /* สุนัข & ลูกบอล */
-.hs-4 { left: 34%; top: 68%; width: 21%; height: 28%; } /* กล่อง Toy */
-.hs-5 { left: 83%; top: 46%; width: 16%; height: 46%; } /* คอมพิวเตอร์ */
-.hs-6 { left: 0%;  top: 32%; width: 20%; height: 46%; } /* ทีวี & วิทยุ */
-.hs-7 { left: 16%; top: 12%; width: 17%; height: 46%; } /* ตู้เสื้อผ้า/กรอบรูป */
-
-/* แถบปัดหน้า ซ่อนบน PC */
 .room-pager {
   display: none;
 }
 
-/* ================= iPad (<=1024px) & Mobile (<=480px): แบ่ง 3 หน้า Snap ================= */
+.room-motion-btn,
+.pager-btn,
+.pager-dot {
+  border: 0;
+  color: #32241e;
+  font: inherit;
+  cursor: pointer;
+}
+
+.room-motion-btn {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d5c1a6;
+  border-radius: var(--radius-pill);
+  background: #fffaf1;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.room-motion-btn:hover {
+  background: #ebdcc7;
+}
+
 @media (max-width: 1024px) {
   .room-wrapper {
-    height: calc(100vh - var(--header-mobile-height));
-    min-height: 480px;
-    display: block;
+    --room-header-height: var(--header-mobile-height);
+    --room-height: max(260px, calc(100svh - var(--room-header-height) - var(--room-controls-height) - 16px));
   }
 
   .room-viewport {
-    display: flex;
-    justify-content: flex-start;
-    align-items: stretch;
-    width: 100vw;
-    height: 100%;
+    width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
+    scroll-snap-type: x mandatory;
   }
 
-  .room-viewport::-webkit-scrollbar {
-    display: none;
+  .room-panorama {
+    width: clamp(100vw, calc(var(--room-height) * (var(--room-ratio))), 300vw);
   }
 
-  /* แผ่นบังคับจุดหยุด 3 หน้า (ทีละ 100vw) */
   .snap-slot {
     display: block;
-    min-width: 100vw;
-    height: 100%;
+    grid-area: 1 / 1;
+    width: 100vw;
     scroll-snap-align: start;
-    scroll-snap-stop: always;
     pointer-events: none;
   }
 
-  /* วางภาพห้องกว้าง 300vw ซ้อนทับ 3 หน้า ทำให้ Hotspots ยึดตำแหน่งตรงเป๊ะ */
-  .room-stage {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 300vw;
-    max-width: none;
-    height: 100%;
-    aspect-ratio: auto;
-  }
+  .snap-slot[data-page="1"] { justify-self: center; }
+  .snap-slot[data-page="2"] { justify-self: end; }
 
-  .hotspot-badge {
-    font-size: 0.78rem;
-    padding: 5px 12px;
-  }
-
-  /* แถบปุ่มและจุดบอกหน้า 1/3, 2/3, 3/3 */
-  .room-pager {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 50;
+  .room-pager:not([hidden]) {
     display: flex;
     align-items: center;
-    gap: 14px;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(10px);
-    padding: 8px 14px;
+    padding: 3px;
+    border: 1px solid #d5c1a6;
     border-radius: var(--radius-pill);
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-card);
+    background: #fffaf1;
   }
 
   .pager-btn {
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    border: none;
-    background: var(--bg-main);
-    color: var(--text-primary);
-    font-size: 1rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: #eee0cf;
   }
 
-  .pager-btn:active {
-    background: var(--accent-dark);
-    color: #FFFFFF;
+  .pager-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
   }
 
   .pager-dots {
     display: flex;
-    gap: 8px;
+    padding-inline: 4px;
   }
 
   .pager-dot {
-    width: 9px;
-    height: 9px;
+    display: grid;
+    width: 27px;
+    height: 40px;
+    place-items: center;
     border-radius: var(--radius-pill);
-    border: none;
-    background: #CCCCCC;
-    cursor: pointer;
-    transition: width 0.25s, background 0.25s;
+    background: transparent;
   }
 
-  .pager-dot.active {
-    width: 24px;
-    background: var(--accent-dark);
+  .pager-dot::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background: #9c806d;
+  }
+
+  .pager-dot[aria-current="true"]::after {
+    width: 18px;
+    background: #32241e;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hotspot-object {
+    transition: translate var(--motion-ui) var(--motion-ease-out), filter var(--motion-ui) ease;
+  }
+
+  .hotspot:is(:hover, :focus-visible) .hotspot-object {
+    translate: 0 -3px;
+    filter: drop-shadow(1px 7px 5px #44281666);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .room-viewport { scroll-behavior: auto; }
-  .pager-dot { transition: none; }
+  .room-motion-btn { display: none; }
 }

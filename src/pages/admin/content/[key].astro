@@ -3,6 +3,7 @@ import AdminLayout from '../../../components/AdminLayout.astro';
 import HomeFields from '../../../components/HomeFields.astro';
 import StateControls from '../../../components/StateControls.astro';
 import { categories, categorySchema, homeSchema } from '../../../lib/catalog';
+import { categoryVisuals } from '../../../lib/category-visuals';
 import { defaultHome } from '../../../lib/home-defaults';
 import { activeRevision, entry, entryStatus, expectedRevision } from '../../../lib/server/catalog';
 const key = Astro.params.key ?? '';
@@ -14,6 +15,7 @@ if (!current) return Astro.redirect('/admin/content');
 const content = activeRevision(current)?.content;
 const home = kind === 'home' ? homeSchema.parse(content ?? defaultHome) : undefined;
 const category = base && (content ? categorySchema.parse(content) : base);
+const icon = base && categoryVisuals[base.code].icon;
 const groups = home ? [
   { key: 'steps' as const, name: 'ตอนย่อยของเรื่องราว', singular: 'ตอน', rows: home.steps, max: 16 },
   { key: 'contacts' as const, name: 'รายการช่องทางติดต่อ', singular: 'ช่องทาง', rows: home.contacts, max: 16 },
@@ -32,7 +34,8 @@ const back = '/admin/content/' + key;
     {category && <div class="field-grid">
       <label class="field">ชื่อหมวดภาษาไทย<input name="thTitle" value={category.thTitle} maxlength="240" /></label>
       <label class="field">ชื่อหมวดภาษาอังกฤษ<input name="enTitle" value={category.enTitle} maxlength="240" /></label>
-      <label class="field">สัญลักษณ์<input name="symbol" value={category.symbol} maxlength="24" /></label>
+      {icon && <div class="field">ไอคอนหมวด <img src={icon.src} alt="" width="72" height="72" /></div>}
+      <input type="hidden" name="symbol" value={category.symbol} />
       <label class="field full">คำอธิบายหมวด<textarea name="description" maxlength="12000">{category.description}</textarea></label>
       <label class="field full">บทกลอน<textarea name="poem" maxlength="12000">{category.poem}</textarea></label>
     </div>}

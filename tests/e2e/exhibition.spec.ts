@@ -72,13 +72,53 @@ test('the three public screens preserve legacy URLs, slides, hotspots and keyboa
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(artwork).toBeFocused();
+});
+
+test('the bedroom uses the final art and opens all seven matching galleries', async ({ page }) => {
+  const assets = ['01-plush', '02-models', '03-play', '04-toys', '05-games', '06-films', '07-memories'];
+  await page.goto('/room');
+  const scene = page.locator('.room-bg');
+  const sceneSource = () => scene.evaluate((image: HTMLImageElement) => image.currentSrc);
+  await expect.poll(sceneSource).toContain('/still.');
+  await expect(page.getByRole('button', { name: 'หยุดภาพเคลื่อนไหว' })).toBeHidden();
+
+  for (const [i, category] of categories.entries()) {
+    const link = page.locator('.room-stage .hs-' + Number(category.code));
+    const object = link.locator('.hotspot-object');
+    await expect(object).toHaveAttribute('src', new RegExp('/' + assets[i] + '\\.'));
+    await expect.poll(() => object.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    await link.click();
+    await expect(page).toHaveURL('/gallery/' + category.slug);
+    await expect(page.getByRole('heading', { level: 1, name: category.enTitle })).toBeVisible();
+    const icon = page.locator('.category-icon');
+    await expect(icon).toHaveAttribute('src', new RegExp('/' + assets[i] + '\\.'));
+    await expect.poll(() => icon.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    await page.getByRole('link', { name: 'กลับหน้าห้อง' }).click();
+    await expect(page).toHaveURL('/room');
+  }
+
   for (const width of [820, 390]) {
     await page.setViewportSize({ width, height: 840 });
     await page.goto('/room');
     await page.getByRole('button', { name: 'ส่วนถัดไป' }).click();
     await expect(page.getByRole('button', { name: 'ส่วนที่ 2', exact: true })).toHaveAttribute('aria-current', 'true');
     await expect.poll(() => page.locator('#roomViewport').evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+    await page.getByRole('button', { name: 'ส่วนที่ 3', exact: true }).click();
+    const computer = page.locator('.room-stage .hs-5');
+    await expect(computer).toBeInViewport({ ratio: 0.9 });
+    await computer.click();
+    await expect(page).toHaveURL('/gallery/enjoy-the-pixels');
   }
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/room');
+  await expect.poll(sceneSource).toContain('/motion.');
+  await page.getByRole('button', { name: 'หยุดภาพเคลื่อนไหว' }).click();
+  await expect.poll(sceneSource).toContain('/still.');
+  await page.getByRole('button', { name: 'เล่นภาพเคลื่อนไหว' }).click();
+  await expect.poll(sceneSource).toContain('/motion.');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(sceneSource).toContain('/still.');
 });
 
 test('an editor can save, preview, publish, revise, archive and restore without leaking drafts', async ({ page, request }) => {

@@ -1,58 +1,98 @@
 ---
 import '../../css/main_menu.css';
-import roomImage from '../../images/background.jpg';
+import still from '../../images/bedroom/still.webp';
+import motion from '../../images/bedroom/motion.webp';
+import { categoryVisuals } from '../lib/category-visuals';
 import type { CategoryPage } from '../lib/catalog';
+
 const { categories } = Astro.props as { categories: CategoryPage[] };
 const panels = [0, 1, 2];
 ---
 <main class="room-wrapper">
   <div class="room-viewport" id="roomViewport">
-    {panels.map((panel) => <div class="snap-slot" data-page={panel}></div>)}
-    <div class="room-stage">
-      <img src={roomImage.src} alt="ห้องนิทรรศการ Inner Child" class="room-bg" width={roomImage.width} height={roomImage.height} />
-      {categories.map((category, index) => (
-        <a href={'/gallery/' + category.slug} class={'hotspot hs-' + Number(category.code)}
-          aria-label={category.code + ' ' + category.enTitle + ' ' + category.thTitle}>
-          <span class="hotspot-badge" style={{ '--hotspot-delay': `${index * 36}ms` }}>
-            {category.code} {category.code === '07' ? category.thTitle.split('/')[0].trim() : category.thTitle}
-          </span>
-        </a>
-      ))}
+    <div class="room-panorama">
+      {panels.map((panel) => <div class="snap-slot" data-page={panel} aria-hidden="true"></div>)}
+      <div class="room-stage">
+        <picture class="room-backdrop">
+          <source id="roomAnimation" srcset={motion.src.replaceAll(' ', '%20')} type="image/webp" media="not all" />
+          <img src={still.src} alt="ห้องนอนที่จัดแสดงของจากวัยเด็ก" class="room-bg"
+            width={still.width} height={still.height} fetchpriority="high" />
+        </picture>
+        {categories.map((category) => {
+          const object = categoryVisuals[category.code].roomObject;
+          return (
+            <a href={'/gallery/' + category.slug} class={'hotspot hs-' + Number(category.code)}
+              aria-label={category.code + ' ' + category.enTitle + ' ' + category.thTitle}>
+              <img class="hotspot-object" src={object.src} alt="" width={object.width}
+                height={object.height} decoding="async" draggable="false" />
+              <span class="hotspot-badge">
+                {category.code} {category.code === '07' ? category.thTitle.split('/')[0].trim() : category.thTitle}
+              </span>
+            </a>
+          );
+        })}
+      </div>
     </div>
   </div>
-  <div class="room-pager">
-    <button type="button" class="pager-btn" id="roomPrev" aria-label="ส่วนก่อนหน้า">←</button>
-    <div class="pager-dots">
-      {panels.map((panel) => <button type="button" class:list={['pager-dot', {active: panel === 0}]}
-        data-index={panel} aria-label={'ส่วนที่ ' + (panel + 1)} />)}
+  <div class="room-controls">
+    <div class="room-pager" id="roomPager" role="group" aria-label="เลื่อนดูห้อง" hidden>
+      <button type="button" class="pager-btn" id="roomPrev" aria-label="ส่วนก่อนหน้า">←</button>
+      <div class="pager-dots">
+        {panels.map((panel) => <button type="button" class="pager-dot" aria-current={panel === 0 ? 'true' : undefined}
+          aria-label={'ส่วนที่ ' + (panel + 1)} />)}
+      </div>
+      <button type="button" class="pager-btn" id="roomNext" aria-label="ส่วนถัดไป">→</button>
     </div>
-    <button type="button" class="pager-btn" id="roomNext" aria-label="ส่วนถัดไป">→</button>
+    <button type="button" class="room-motion-btn" id="roomMotionToggle" hidden>หยุดภาพเคลื่อนไหว</button>
   </div>
 </main>
 <script>
+  const motionPreference = matchMedia('(prefers-reduced-motion: no-preference)');
+  const animation = document.querySelector<HTMLSourceElement>('#roomAnimation');
+  const motionToggle = document.querySelector<HTMLButtonElement>('#roomMotionToggle');
+  if (animation && motionToggle) {
+    let paused = false;
+    motionToggle.hidden = false;
+    animation.media = motionPreference.media;
+    motionToggle.addEventListener('click', () => {
+      paused = !paused;
+      animation.media = paused ? 'not all' : motionPreference.media;
+      motionToggle.textContent = paused ? 'เล่นภาพเคลื่อนไหว' : 'หยุดภาพเคลื่อนไหว';
+    });
+  }
+
   const viewport = document.getElementById('roomViewport');
-  const dots = [...document.querySelectorAll<HTMLButtonElement>('.pager-dot')];
-  let current = 0;
-  function update(index: number) {
-    current = Math.max(0, Math.min(dots.length - 1, index));
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === current);
-      dot.setAttribute('aria-current', String(i === current));
-    });
+  const panorama = viewport?.querySelector('.room-panorama');
+  const pager = document.getElementById('roomPager');
+  const prev = document.querySelector<HTMLButtonElement>('#roomPrev');
+  const next = document.querySelector<HTMLButtonElement>('#roomNext');
+  if (viewport && panorama && pager && prev && next) {
+    const dots = [...pager.querySelectorAll<HTMLButtonElement>('.pager-dot')];
+    const last = dots.length - 1;
+    const travel = () => viewport.scrollWidth - viewport.clientWidth;
+    const currentPanel = () => travel() > 0 ? Math.round(viewport.scrollLeft / travel() * last) : 0;
+    const update = () => {
+      const current = currentPanel();
+      pager.hidden = travel() <= 1;
+      prev.disabled = current <= 0;
+      next.disabled = current >= last;
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+    };
+    const go = (index: number) => {
+      const panel = Math.max(0, Math.min(last, index));
+      viewport.scrollTo({
+        left: travel() * panel / last,
+        behavior: motionPreference.matches ? 'smooth' : 'instant',
+      });
+    };
+
+    viewport.addEventListener('scroll', update, { passive: true });
+    const resize = new ResizeObserver(update);
+    resize.observe(viewport);
+    resize.observe(panorama);
+    prev.addEventListener('click', () => go(currentPanel() - 1));
+    next.addEventListener('click', () => go(currentPanel() + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+    update();
   }
-  function go(index: number) {
-    if (!viewport) return;
-    update(index);
-    viewport.scrollTo({
-      left: current * viewport.clientWidth,
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-    });
-  }
-  viewport?.addEventListener('scroll', () => {
-    if (viewport.clientWidth) update(Math.round(viewport.scrollLeft / viewport.clientWidth));
-  }, { passive: true });
-  document.getElementById('roomPrev')?.addEventListener('click', () => go(current - 1));
-  document.getElementById('roomNext')?.addEventListener('click', () => go(current + 1));
-  dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
-  update(0);
 </script>
