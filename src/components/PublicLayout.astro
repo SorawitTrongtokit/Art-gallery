@@ -50,21 +50,30 @@ Astro.response.headers.set('Cache-Control', 'no-store');
         </nav>
       </div>
     </header>
+    <div class="menu-shade" aria-hidden="true"></div>
     <slot />
   </body>
 </html>
 <script>
   const menu = document.querySelector<HTMLButtonElement>('.hamburger-btn');
   const nav = document.getElementById('mainNavbar');
+  nav?.querySelectorAll('li').forEach((item, index) => {
+    item.style.setProperty('--item-delay', (30 + index * 20) + 'ms');
+  });
   function setExpanded(open: boolean) {
+    if (open && nav) nav.scrollTop = 0;
     menu?.setAttribute('aria-expanded', String(open));
     menu?.classList.toggle('open', open);
     nav?.classList.toggle('open', open);
   }
   menu?.addEventListener('click', () => setExpanded(menu.getAttribute('aria-expanded') !== 'true'));
+  document.querySelector('.menu-shade')?.addEventListener('click', () => {
+    setExpanded(false);
+    menu?.focus({ preventScroll: true });
+  });
   matchMedia('(max-width: 1024px)').addEventListener('change', () => setExpanded(false));
   document.addEventListener('click', (event) => {
-    if (event.target instanceof Node && !document.getElementById('site-header')?.contains(event.target)) setExpanded(false);
+    if (menu?.getAttribute('aria-expanded') === 'true' && event.target instanceof Node && !nav?.contains(event.target) && !menu.contains(event.target)) setExpanded(false);
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
