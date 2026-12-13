@@ -23,27 +23,27 @@ Astro.response.headers.set('Cache-Control', 'no-store');
   </head>
   <body data-category={active}>
     {previewBack && <div class="preview-banner"><strong>ตัวอย่างฉบับร่าง</strong> <a href={previewBack}>กลับไปแก้ไข</a></div>}
-    <header id="site-header">
+    <header id="site-header" lang="en">
       <div class="site-header-wrapper">
         <div class="header-top">
-          <ExhibitionBrand heading subtitle="งานนิทรรศการศิลปะ ชั้นมัธยมศึกษาปีที่ 6 ปีการศึกษา 2569" />
-          <button type="button" class="hamburger-btn" aria-label="เมนู" aria-expanded="false" aria-controls="mainNavbar">
+          <ExhibitionBrand heading subtitle="Grade 12 Art Exhibition · Academic Year 2026" />
+          <button type="button" class="hamburger-btn" aria-label="Menu" aria-expanded="false" aria-controls="mainNavbar">
             <span></span><span></span><span></span>
           </button>
         </div>
-        <nav class="navbar" id="mainNavbar" aria-label="เมนูหลัก">
+        <nav class="navbar" id="mainNavbar" aria-label="Main navigation">
           <ul class="nav-list site-links">
             <li><a href="/" class:list={['nav-link', { active: active === 'home' }]} aria-current={active === 'home' ? 'page' : undefined}>About Us</a></li>
             <li><a href="/room" class:list={['nav-link', { active: active === 'room' }]} aria-current={active === 'room' ? 'page' : undefined}>Main Menu</a></li>
-            <li><a href="/classes" class:list={['nav-link', { active: active === 'classes' }]} aria-current={active === 'classes' ? 'page' : undefined}>ห้องเรียน</a></li>
+            <li><a href="/classes" class:list={['nav-link', { active: active === 'classes' }]} aria-current={active === 'classes' ? 'page' : undefined}>Classrooms</a></li>
             <li><a href="/personality" class:list={['nav-link', { active: active === 'personality' }]}
               aria-current={active === 'personality' ? 'page' : undefined}>Personality Test</a></li>
           </ul>
           <ul class="nav-list category-links">
             {categories.map((category) => (
               <li data-category={category.code}><a href={'/gallery/' + category.slug} class:list={['nav-link', { active: active === category.code }]}
-                aria-current={active === category.code ? 'page' : undefined} title={category.enTitle}>
-                {category.thTitle}
+                aria-current={active === category.code ? 'page' : undefined}>
+                {category.enTitle}
               </a></li>
             ))}
           </ul>
