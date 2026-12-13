@@ -6,3 +6,6 @@ dist/
 playwright-report/
 supabase/
 test-results/
+images/artists/
+public/collection/
+src/lib/server/collection.json

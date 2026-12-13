@@ -25,7 +25,7 @@ export async function serveImage(client: SupabaseClient, id: string | undefined,
   }
   const { data: asset } = await client.from('catalog_media').select('id').eq('id', id).maybeSingle();
   if (!asset) return new Response(null, { status: 404, headers });
-  const { data, error } = await client.storage.from(mediaBucket).createSignedUrl(id + '/' + size + '.webp', 300);
+  const { data, error } = await client.storage.from(mediaBucket).createSignedUrl(id + '/' + size + '.webp', 60);
   if (error) return new Response(null, { status: 404, headers });
   return new Response(null, { status: 302, headers: { ...headers, Location: data.signedUrl } });
 }

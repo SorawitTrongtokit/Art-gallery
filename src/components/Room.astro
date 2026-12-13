@@ -9,6 +9,7 @@ const { categories } = Astro.props as { categories: CategoryPage[] };
 const panels = [0, 1, 2];
 ---
 <main class="room-wrapper">
+  <p class="room-hint">ค้นหาสิ่งของทั้ง 7 ชิ้นในห้อง แล้วคลิกเพื่อชมผลงาน</p>
   <div class="room-viewport" id="roomViewport">
     <div class="room-panorama">
       {panels.map((panel) => <div class="snap-slot" data-page={panel} aria-hidden="true"></div>)}
@@ -22,11 +23,11 @@ const panels = [0, 1, 2];
           const object = categoryVisuals[category.code].roomObject;
           return (
             <a href={'/gallery/' + category.slug} class={'hotspot hs-' + Number(category.code)}
-              aria-label={category.code + ' ' + category.enTitle + ' ' + category.thTitle}>
+              data-category={category.code} aria-label={category.enTitle + ' ' + category.thTitle}>
               <img class="hotspot-object" src={object.src} alt="" width={object.width}
                 height={object.height} decoding="async" draggable="false" />
               <span class="hotspot-badge">
-                {category.code} {category.code === '07' ? category.thTitle.split('/')[0].trim() : category.thTitle}
+                {category.enTitle}
               </span>
             </a>
           );

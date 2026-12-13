@@ -13,6 +13,7 @@ const [current, categories] = await Promise.all([
 ]);
 if (!isNew && !current) return Astro.redirect('/admin/works');
 const artwork = editingArtwork(current);
+const legacySize = artwork.type.match(/^ขนาด\s*(.+)$/)?.[1];
 const missing = missingArtworkFields(artwork);
 const title = isNew ? 'เพิ่มผลงาน' : artwork.title || currentCode;
 ---
@@ -25,7 +26,7 @@ const title = isNew ? 'เพิ่มผลงาน' : artwork.title || curren
     <StateControls entry={current} after={'/admin/works/' + current.key} preview={'/admin/preview/artwork/' + current.key} />
   </section>}
   {!current?.archived_at && <form method="post" class="panel" data-work-editor data-expected={current ? expectedRevision(current) ?? '' : ''}
-    data-image-id={artwork.imageId ?? ''}>
+    data-portrait-id={artwork.portraitId ?? ""} data-image-id={artwork.imageId ?? ''}>
     <div class="field-grid">
       <label class="field">รหัสผลงาน<input name="code" value={current?.key ?? ''} readonly={!!current} placeholder="IC-001"
         required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9\-]*" /></label>
@@ -35,7 +36,8 @@ const title = isNew ? 'เพิ่มผลงาน' : artwork.title || curren
       <label class="field">ชื่อผลงาน<input name="title" value={artwork.title} maxlength="240" /></label>
       <label class="field">ผู้สร้าง<input name="artist" value={artwork.artist} maxlength="240" /></label>
       <label class="field">เทคนิค<input name="technique" value={artwork.technique} maxlength="240" /></label>
-      <label class="field">ประเภท<input name="type" value={artwork.type} maxlength="240" /></label>
+      <label class="field">ประเภท<input name="type" value={legacySize ? "" : artwork.type} maxlength="240" /></label>
+      <label class="field">ขนาด<input name="size" value={artwork.size ?? legacySize ?? ""} maxlength="240" placeholder="30 × 40 ซม." /></label>
       <label class="field full">แนวคิด<textarea name="concept" maxlength="12000" rows="5">{artwork.concept}</textarea></label>
       <div class="full">
         {artwork.imageId && <img class="field-photo" src={imagePath(artwork.imageId, 'thumb', true)} alt={artwork.imageAlt || artwork.title} />}
@@ -43,6 +45,13 @@ const title = isNew ? 'เพิ่มผลงาน' : artwork.title || curren
           <small>เลือก JPG, PNG หรือ WebP หนึ่งไฟล์</small>
         </label>
         {artwork.imageId && <label class="check"><input type="checkbox" name="removePhoto" />ล้างรูปในฉบับร่าง</label>}
+      </div>
+      <div class="full">
+        {artwork.portraitId && <img class="field-photo" src={imagePath(artwork.portraitId, 'thumb', true)} alt="ผู้สร้างผลงาน" />}
+        <label class="field">รูปผู้สร้างผลงาน<input name="portrait" type="file" accept="image/jpeg,image/png,image/webp" />
+          <small>ใช้เฉพาะรูปที่ได้รับอนุญาตให้เผยแพร่</small>
+        </label>
+        {artwork.portraitId && <label class="check"><input type="checkbox" name="removePortrait" />ล้างรูปผู้สร้างในฉบับร่าง</label>}
       </div>
       <label class="field full">คำอธิบายรูปสำหรับโปรแกรมอ่านหน้าจอ<input name="imageAlt" value={artwork.imageAlt} maxlength="240" /></label>
     </div>

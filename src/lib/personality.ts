@@ -37,9 +37,9 @@ export type RoomResult = {
 };
 
 export const actThemes = {
-  1: { color: '#0D47E8', wash: '#EBF1FF', image: '/personality/act1.webp' },
-  2: { color: '#F25C19', wash: '#FFF0E8', image: '/personality/act2.webp' },
-  3: { color: '#D9488C', wash: '#FEEBF4', image: '/personality/act3.webp' }
+  1: { color: '#1D63B8', wash: '#F0E5DA', image: '/personality/act1.webp' },
+  2: { color: '#7B2CBF', wash: '#F0E5DA', image: '/personality/act2.webp' },
+  3: { color: '#E03567', wash: '#F0E5DA', image: '/personality/act3.webp' }
 } as const;
 
 export const storyChapters: Readonly<Record<string, StoryChapter>> = {
@@ -409,8 +409,8 @@ const roomResults: Readonly<Record<RoomCode, RoomResult>> = {
     name: 'Hugs of Memories',
     subtitle: 'ห้องแห่งน้องเน่าและอ้อมกอด',
     image: '/personality/room-H.webp',
-    color: '#E86A17',
-    wash: '#FFF1E6',
+    color: '#D62828',
+    wash: '#F0E5DA',
     traits: ['อบอุ่น', 'รักความสบายใจ'],
     personality: 'คุณให้ความสำคัญกับความสบายใจและความผูกพัน คุณยังคงเก็บมุมอ่อนโยนของตัวเองไว้เสมอ คนใกล้ตัวจึงสบายใจเมื่อได้อยู่กับคุณ',
     meaning: 'ห้องนี้รวมตุ๊กตาคู่ใจและหมอนใบเก่าจากวัยเด็ก ของเหล่านี้ช่วยปลอบใจคุณได้เสมอในวันที่เหนื่อย'
@@ -420,8 +420,8 @@ const roomResults: Readonly<Record<RoomCode, RoomResult>> = {
     name: 'Tiny Treasures',
     subtitle: 'ห้องแห่งตุ๊กตาโมเดลและโลกใบจิ๋ว',
     image: '/personality/room-T.webp',
-    color: '#D9458E',
-    wash: '#FEEBF4',
+    color: '#E67A26',
+    wash: '#F0E5DA',
     traits: ['ช่างสังเกต', 'มีโลกส่วนตัว'],
     personality: 'คุณสังเกตเห็นรายละเอียดเล็ก ๆ ที่คนอื่นมองข้าม คุณมีรสนิยมชัดเจนและชอบจัดพื้นที่ของตัวเองให้เข้าที่',
     meaning: 'ห้องนี้รวมตุ๊กตา โมเดล และของจิ๋วที่เก็บสะสมไว้ ของชิ้นเล็กแต่ละชิ้นมีความหมายในตัวมันเอง'
@@ -431,8 +431,8 @@ const roomResults: Readonly<Record<RoomCode, RoomResult>> = {
     name: 'Adventures in Childhood',
     subtitle: 'ห้องแห่งการละเล่นและการผจญภัย',
     image: '/personality/room-A.webp',
-    color: '#1E9A53',
-    wash: '#E8F7EE',
+    color: '#E5A91E',
+    wash: '#F0E5DA',
     traits: ['รักอิสระ', 'ชอบลงมือทำ'],
     personality: 'คุณอยากลองสิ่งใหม่อยู่เสมอ คุณเรียนรู้ได้ดีเมื่อได้ลงมือทำจริง และมักชวนคนรอบตัวออกมาทำกิจกรรมด้วยกัน',
     meaning: 'ห้องนี้เล่าถึงการละเล่นกลางแจ้งและสนามเด็กเล่นตอนเย็น ช่วงเวลาที่ได้วิ่งเล่นกับเพื่อนอย่างเต็มที่'
@@ -442,8 +442,8 @@ const roomResults: Readonly<Record<RoomCode, RoomResult>> = {
     name: 'Moods with Toys',
     subtitle: 'ห้องแห่งของเล่นและจินตนาการ',
     image: '/personality/room-M.webp',
-    color: '#0D47E8',
-    wash: '#EBF1FF',
+    color: '#2D9B34',
+    wash: '#F0E5DA',
     traits: ['ช่างคิด', 'ชอบลองผิดลองถูก'],
     personality: 'คุณชอบรื้อ ประกอบ และดัดแปลงของรอบตัวในแบบของตัวเอง เวลาเจอปัญหา คุณมักลองวิธีใหม่ที่ต่างจากเดิม',
     meaning: 'ห้องนี้เต็มไปด้วยรูบิค เลโก้ และของเล่นประกอบ ของเล่นเหล่านี้เป็นจุดเริ่มต้นของความคิดสร้างสรรค์ในวันนี้'
@@ -453,8 +453,8 @@ const roomResults: Readonly<Record<RoomCode, RoomResult>> = {
     name: 'Enjoy the Pixels',
     subtitle: 'ห้องแห่งเกมและโลกพิกเซล',
     image: '/personality/room-P.webp',
-    color: '#1A6FE3',
-    wash: '#E8F3FF',
+    color: '#1D63B8',
+    wash: '#F0E5DA',
     traits: ['วางแผนเก่ง', 'โฟกัสดี'],
     personality: 'คุณคิดไวและชอบวางแผนก่อนลงมือทำ เมื่อสนใจเรื่องไหน คุณจะตั้งใจทำจนกว่าจะผ่านไปได้',
     meaning: 'ห้องนี้เก็บความทรงจำจากเครื่องเล่นเกมและหน้าจอคอมพิวเตอร์ ทุกครั้งที่เล่นพลาด คุณกลับมาเริ่มใหม่ให้ดีกว่าเดิมได้'
@@ -464,8 +464,8 @@ const roomResults: Readonly<Record<RoomCode, RoomResult>> = {
     name: 'Travel Through Tunes',
     subtitle: 'ห้องแห่งหนัง เพลง และเรื่องเล่า',
     image: '/personality/room-R.webp',
-    color: '#0E8BC2',
-    wash: '#E6F5FC',
+    color: '#7B2CBF',
+    wash: '#F0E5DA',
     traits: ['ละเอียดอ่อน', 'อินกับเรื่องเล่า'],
     personality: 'ความทรงจำของคุณมักผูกกับเพลงและเรื่องเล่า คุณรับรู้ความรู้สึกของคนอื่นได้ดี และจำรายละเอียดของวันธรรมดาได้แม่น',
     meaning: 'ห้องนี้รวมแผ่นซีดี เพลง และหนังจากวัยเด็ก ทำนองเก่า ๆ มักพาความทรงจำในวันนั้นกลับมาได้ทันที'
@@ -475,8 +475,8 @@ const roomResults: Readonly<Record<RoomCode, RoomResult>> = {
     name: 'Soon to Be Yesterday',
     subtitle: 'ห้องแห่งภาพวัยเด็กและชุดวันวาน',
     image: '/personality/room-Y.webp',
-    color: '#E8531C',
-    wash: '#FFEEE7',
+    color: '#E03567',
+    wash: '#F0E5DA',
     traits: ['ช่างจดจำ', 'เป็นตัวของตัวเอง'],
     personality: 'คุณชอบเก็บบันทึกช่วงเวลาสำคัญและจำเรื่องราวที่ผ่านมาได้ดี คุณมีสไตล์ชัดเจนและยอมรับทุกช่วงวัยที่ผ่านมาของตัวเอง',
     meaning: 'ห้องนี้จัดแสดงรูปถ่ายและเสื้อผ้าในวัยเด็ก เพื่อเก็บช่วงเวลาวันนี้ไว้ก่อนจะกลายเป็นเมื่อวาน'

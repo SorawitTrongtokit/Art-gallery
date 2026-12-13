@@ -17,10 +17,11 @@ Astro.response.headers.set('Cache-Control', 'no-store');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/inner-child.png" />
     <title>{title}</title>
     {previewBack && <meta name="robots" content="noindex,nofollow" />}
   </head>
-  <body>
+  <body data-category={active}>
     {previewBack && <div class="preview-banner"><strong>ตัวอย่างฉบับร่าง</strong> <a href={previewBack}>กลับไปแก้ไข</a></div>}
     <header id="site-header">
       <div class="site-header-wrapper">
@@ -31,17 +32,20 @@ Astro.response.headers.set('Cache-Control', 'no-store');
           </button>
         </div>
         <nav class="navbar" id="mainNavbar" aria-label="เมนูหลัก">
-          <ul class="nav-list">
+          <ul class="nav-list site-links">
             <li><a href="/" class:list={['nav-link', { active: active === 'home' }]} aria-current={active === 'home' ? 'page' : undefined}>About Us</a></li>
             <li><a href="/room" class:list={['nav-link', { active: active === 'room' }]} aria-current={active === 'room' ? 'page' : undefined}>Main Menu</a></li>
-            {categories.map((category) => (
-              <li><a href={'/gallery/' + category.slug} class:list={['nav-link', { active: active === category.code }]}
-                aria-current={active === category.code ? 'page' : undefined} title={category.enTitle}>
-                {category.code} {category.thTitle}
-              </a></li>
-            ))}
+            <li><a href="/classes" class:list={['nav-link', { active: active === 'classes' }]} aria-current={active === 'classes' ? 'page' : undefined}>ห้องเรียน</a></li>
             <li><a href="/personality" class:list={['nav-link', { active: active === 'personality' }]}
               aria-current={active === 'personality' ? 'page' : undefined}>Personality Test</a></li>
+          </ul>
+          <ul class="nav-list category-links">
+            {categories.map((category) => (
+              <li data-category={category.code}><a href={'/gallery/' + category.slug} class:list={['nav-link', { active: active === category.code }]}
+                aria-current={active === category.code ? 'page' : undefined} title={category.enTitle}>
+                {category.thTitle}
+              </a></li>
+            ))}
           </ul>
         </nav>
       </div>
@@ -58,6 +62,7 @@ Astro.response.headers.set('Cache-Control', 'no-store');
     nav?.classList.toggle('open', open);
   }
   menu?.addEventListener('click', () => setExpanded(menu.getAttribute('aria-expanded') !== 'true'));
+  matchMedia('(max-width: 1024px)').addEventListener('change', () => setExpanded(false));
   document.addEventListener('click', (event) => {
     if (event.target instanceof Node && !document.getElementById('site-header')?.contains(event.target)) setExpanded(false);
   });

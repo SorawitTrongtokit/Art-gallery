@@ -95,6 +95,7 @@ export async function existingArtworks(client: SupabaseClient): Promise<Map<stri
   const artworks = await entries(client, 'artwork');
   return new Map(artworks.map((current) => [current.key, {
     revision: expectedRevision(current), archived: !!current.archived_at, imageId: editingArtwork(current).imageId,
+    portraitId: editingArtwork(current).portraitId, size: editingArtwork(current).size,
   }]));
 }
 
@@ -128,6 +129,6 @@ export async function publicHome(): Promise<HomePage> {
   return pages[0]?.data ?? defaultHomePage;
 }
 
-export async function publicArtworks(code: string): Promise<Saved<Artwork>[]> {
-  return published<Artwork>('artwork', (data) => artworkSchema.parse(data), code);
+export async function publicArtworks(code?: string): Promise<Saved<Artwork>[]> {
+  return published<Artwork>('artwork', data => artworkSchema.parse(data), code);
 }

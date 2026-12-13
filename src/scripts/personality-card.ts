@@ -41,7 +41,7 @@ export async function makeStoryCard(room: RoomResult, artwork: HTMLImageElement)
     ctx.fill();
   }
 
-  function write(text: string, x: number, y: number, size: number, weight: number, color = '#141414', width?: number) {
+  function write(text: string, x: number, y: number, size: number, weight: number, color = '#7D6358', width?: number) {
     ctx.font = weight + ' ' + size + 'px ' + fontFamily;
     ctx.fillStyle = color;
     ctx.fillText(text, x, y, width);
@@ -55,7 +55,7 @@ export async function makeStoryCard(room: RoomResult, artwork: HTMLImageElement)
   ctx.textAlign = 'right';
   write('Zone ' + room.zoneNo, 508, 49, 16, 700);
   ctx.textAlign = 'left';
-  box(28, 94, 484, 782, 26, '#ffffff');
+  box(28, 94, 484, 782, 26, '#F3F0DD');
 
   const art = { x: 46, y: 112, width: 448, height: 278 };
   box(art.x, art.y, art.width, art.height, 16, room.wash);
@@ -69,8 +69,8 @@ export async function makeStoryCard(room: RoomResult, artwork: HTMLImageElement)
   ctx.drawImage(artwork, art.x + (art.width - width) / 2, art.y + (art.height - height) / 2, width, height);
   ctx.restore();
 
-  const ink = '#141414';
-  const muted = '#535353';
+  const ink = '#7D6358';
+  const muted = '#624C43';
   write('ห้องของคุณคือ', 52, 412, 16, 700, muted);
   write(room.name, 52, 438, 33, 700, ink, 436);
   write(room.subtitle, 52, 483, 19, 600, muted, 436);
@@ -83,7 +83,7 @@ export async function makeStoryCard(room: RoomResult, artwork: HTMLImageElement)
     write(trait, tagX + 12, 524, 15, 600);
     tagX += tagWidth + 8;
   }
-  ctx.fillStyle = '#e2e2e2';
+  ctx.fillStyle = '#EBDEBE';
   ctx.fillRect(52, 570, 436, 1);
 
   let y = 591;

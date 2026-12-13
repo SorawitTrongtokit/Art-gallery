@@ -1,58 +1,40 @@
-import type { Home } from './catalog';
+import { categories, type Home } from './catalog';
 
 export type HomePage = Omit<Home, 'slides'> & {
-  slides: (Home['slides'][number] & { placeholderImage?: string })[];
+  slides: (Home['slides'][number] & { placeholderImage?: string; href?: string })[];
 };
 
-const slideCopy = [
-  ['Exhibition', 'Inner Child 2569', 'เปิดประตูสู่ห้องแห่งความทรงจำวัยเด็กของนักเรียนชั้น ม.6'],
-  ['Merchandise', 'พวงกุญแจน้องเน่า Limited', 'ของที่ระลึกสุดน่ารัก ออกแบบโดยฝ่ายศิลป์ ม.6'],
-  ['Zone 01', 'Hugs of Memories', 'สัมผัสอบอุ่นจากตุ๊กตาคู่ใจในวันวาน'],
-  ['Merchandise', 'เซตสติกเกอร์ 7 หมวดหมู่', 'ไดคัตกันน้ำลายพิเศษ เฉพาะงานนิทรรศการนี้'],
-  ['Activity', 'Personality Test', 'ค้นหาว่าตัวตนวัยเด็กของคุณตรงกับโซนไหนมากที่สุด'],
-  ['Zone 05', 'Enjoy the Pixels', 'ย้อนยุคเกมเว็บในตำนานและโลกพิกเซล'],
-  ['Merchandise', 'โปสการ์ดรวมผลงานเด่น', 'กระดาษอาร์ตการ์ด 300 แกรม พิมพ์คมชัด'],
-  ['Zone 06', 'Travel Through Tunes', 'การ์ตูนเช้าวันเสาร์และแผ่นเสียงที่คิดถึง'],
-  ['Merchandise', 'กระเป๋าผ้า Inner Child', 'ผ้าแคนวาสหนา สกรีนลายโลโก้งานสุดมินิมอล'],
-  ['Archive', 'สมุดภาพสูจิบัตรดิจิทัล', 'รวมผลงานศิลปะและแนวคิดจากเพื่อนๆ ทุกคน'],
+const highlights = [
+  { title: 'Inner Child 2569', image: '/exhibition-banner.webp', href: '/room' },
+  ...categories.map(({ thTitle, slug }, index) => ({
+    title: thTitle, image: '/personality/room-' + 'HTAMPRY'[index] + '.webp', href: '/gallery/' + slug,
+  })),
+  { title: 'Personality Test', image: '/personality/act3.webp', href: '/personality' },
 ];
 
 export const defaultHome: Home = {
-  storyTitle: 'ความทรงจำแสนเรียบง่าย (และวิธีทำไข่เจียวในวัยเด็ก)',
-  storyIntro: 'หากพูดถึงกลิ่นที่ทำให้เรานึกถึงบ้านและความเป็นเด็กได้เร็วที่สุด คงหนีไม่พ้นกลิ่น “ไข่เจียวทอดร้อนๆ” ที่ส่งกลิ่นหอมฟุ้งจากห้องครัวหลังเลิกเรียน นิทรรศการ inner child จึงอยากชวนทุกคนมาค่อยๆ ละเมียดละไมกับความทรงจำธรรมดาแต่แสนพิเศษ เหมือนกับการทำไข่เจียวสูตรพื้นฐานนี้:',
-  steps: [
-    {
-      title: 'เตรียมวัตถุดิบ',
-      text: 'ตอกไข่ไก่สด 2 ฟองลงในชาม ใส่น้ำปลาแท้ 1 ช้อนชา พริกไทยป่นเล็กน้อย และบีบมะนาวลงไป 2-3 หยดเพื่อให้เนื้อไข่ฟูกรอบ',
-    },
-    {
-      title: 'ตีให้ขึ้นฟอง',
-      text: 'ใช้ส้อมตีไข่ให้ไข่ขาวและไข่แดงเข้ากันจนเกิดฟองอากาศละเอียด ขั้นตอนนี้สำคัญมากต่อความนุ่มฟูของไข่เจียว',
-    },
-    {
-      title: 'ตั้งกระทะให้น้ำมันร้อนจัด',
-      text: 'ใส่น้ำมันพืชพอท่วมก้นกระทะ ใช้ไฟกลางค่อนแรง รอจนน้ำมันเริ่มร้อนมีควันบางๆ แล้วค่อยเทไข่ลงไปจากมุมสูง',
-    },
-    {
-      title: 'ทอดจนเหลืองทอง',
-      text: 'ปล่อยให้ขอบไข่กรอบฟูและเปลี่ยนเป็นสีเหลืองทองจึงพลิกกลับด้าน ทอดต่ออีกสักครู่แล้วตักขึ้นสะเด็ดน้ำมัน เสิร์ฟคู่ข้าวสวยร้อนๆ',
-    },
-  ],
+  storyTitle: 'เกี่ยวกับนิทรรศการ (About the Exhibition)',
+  storyIntro: 'Inner Child เป็นนิทรรศการออนไลน์ในรูปแบบเว็บไซต์ที่รวบรวมผลงานของนักเรียนโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย พิษณุโลก ผ่านสิ่งของ เรื่องราว และความทรงจำในวัยเด็กที่เป็นประสบการณ์ของนักเรียนแต่ละคน ไม่ว่าจะเป็นตุ๊กตา ของเล่น เกม เพลง ภาพยนตร์ หรือภาพถ่ายในอดีต เพื่อชวนผู้เข้าชมย้อนกลับไปสำรวจความทรงจำและสิ่งที่เคยมีความหมายต่อตนเอง พร้อมค้นพบเรื่องราวเบื้องหลังสิ่งของเหล่านั้นที่อาจยังคงมีความหมายมาจนถึงปัจจุบัน',
+  steps: [{
+    title: 'แนวคิดของนิทรรศการ (Concept)',
+    text: 'วัยเด็กเต็มไปด้วยการเรียนรู้ จินตนาการ และประสบการณ์ที่หล่อหลอมให้เราเติบโตเป็นตัวเองในวันนี้ แม้เวลาจะผ่านไปและหลายสิ่งเปลี่ยนแปลงตามการเติบโต แต่สิ่งของบางชิ้นยังคงเก็บเรื่องราว ความรู้สึก และความผูกพันที่มีคุณค่าไว้ Inner Child จึงเกิดขึ้นเพื่อพาทุกคนกลับไปสำรวจตัวตนในวันวาน ผ่านสิ่งของและความทรงจำที่ครั้งหนึ่งเคยเป็นส่วนสำคัญในชีวิต พร้อมชวนให้มองย้อนกลับไปว่า ความสุข ความชอบ และความฝันในวัยเด็กมีส่วนหล่อหลอมให้เราเป็นใครในวันนี้อย่างไร',
+  }],
   contactTitle: 'ติดต่อผู้จัดงาน',
   contactText: 'งานนิทรรศการศิลปะ ชั้นมัธยมศึกษาปีที่ 6 ปีการศึกษา 2569',
   contacts: [
-    {
-      label: '@29twoninebyebyework.official',
-      url: 'https://www.instagram.com/29twoninebyebyework.official/',
-    },
+    { label: '@29twoninebyebyework.official', url: 'https://www.instagram.com/29twoninebyebyework.official/' },
+    { label: 'PCSHSPL’s Art Gallery', url: 'https://www.facebook.com/PCSHSPLartgallery/' },
   ],
-  slides: slideCopy.map(([tag, title, text]) => ({ tag, title, text, imageId: null, imageAlt: title })),
+  slides: highlights.map(({ title }) => ({ tag: '', title, text: '', imageId: null, imageAlt: title })),
 };
 
-export const defaultHomePage: HomePage = {
-  ...defaultHome,
-  slides: defaultHome.slides.map((slide, index) => ({
-    ...slide,
-    placeholderImage: 'https://picsum.photos/seed/slide' + String(index + 1).padStart(2, '0') + '/800/500',
-  })),
-};
+export function withHighlights(home: Home): HomePage {
+  return {
+    ...home,
+    slides: home.slides.map(slide => {
+      const match = highlights.find(item => item.title === slide.title);
+      return match ? { ...slide, placeholderImage: match.image, href: slide.href || match.href } : slide;
+    }),
+  };
+}
+export const defaultHomePage = withHighlights(defaultHome);

@@ -51,7 +51,7 @@ async function readHome(form: HTMLFormElement, fields: FormData) {
     const remove = row.querySelector<HTMLInputElement>('[data-field="removePhoto"]')?.checked;
     const imageId = file ? await uploadImage(file) : remove ? null : row.dataset.imageId || null;
     slides.push({
-      title: field(row, 'title'), tag: field(row, 'tag'), text: field(row, 'text'), imageAlt: field(row, 'imageAlt'), imageId,
+      href: field(row, 'href'), title: field(row, 'title'), tag: field(row, 'tag'), text: field(row, 'text'), imageAlt: field(row, 'imageAlt'), imageId,
     });
   }
   return {

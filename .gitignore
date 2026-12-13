@@ -9,3 +9,6 @@ playwright-report/
 test-results/
 supabase/.branches/
 supabase/.temp/
+images/artists/
+public/collection/
+src/lib/server/collection.json

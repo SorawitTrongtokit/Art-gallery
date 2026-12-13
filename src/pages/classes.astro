@@ -1,0 +1,37 @@
+---
+import PublicLayout from '../components/PublicLayout.astro';
+import Gallery from '../components/Gallery.astro';
+import { publicArtworks, publicCategories } from '../lib/server/catalog';
+import { categoryPages } from '../lib/catalog';
+import Unavailable from '../components/Unavailable.astro';
+const [categories, works] = await Promise.all([
+  publicCategories().catch(() => categoryPages([])), publicArtworks().catch(() => null),
+]);
+const rooms = Array.from({ length: 6 }, (_, index) => ({
+  number: String(index + 1),
+  works: (works ?? []).filter(item => item.key.startsWith('6-' + (index + 1) + '-')),
+}));
+const room = rooms.find(item => item.number === Astro.url.searchParams.get('room'));
+const title = room ? 'ม.6/' + room.number : 'ผลงานตามห้องเรียน';
+---
+{!works ? <Unavailable /> : <PublicLayout title={title + ' — Inner Child'} categories={categories} active="classes">
+  {room ? <Gallery classroom category={{ enTitle: title, thTitle: '', poem: '', description: '' }} works={room.works} /> :
+    <main class="classes">
+      <h1>{title}</h1>
+      <div class="folders">
+        {rooms.map(item => <a href={'/classes?room=' + item.number}>
+          <strong>ม.6/{item.number}</strong><span>{item.works.length} ผลงาน →</span>
+        </a>)}
+      </div>
+    </main>}
+</PublicLayout>}
+<style>
+  .classes { max-width: 1080px; margin: 3rem auto; padding: 0 5%; }
+  .folders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 3rem 1.5rem; margin-top: 3rem; }
+  .folders a { color: var(--accent-hover); padding: 2rem; background: var(--bg-muted); position: relative; border-radius: 0 20px 20px; box-shadow: var(--shadow-soft); }
+  .folders a:nth-child(3n+2) { background: var(--sage); }
+  .folders a:nth-child(3n) { background: var(--rose); }
+  .folders a::before { content: ''; position: absolute; bottom: 99%; left: 0; width: 42%; height: 1rem; border-radius: 14px 22px 0 0; background: inherit; }
+  .folders a:hover { box-shadow: var(--shadow-card); text-decoration: underline; }
+  .folders strong { display: block; font-size: 1.65rem; }
+</style>

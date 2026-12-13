@@ -1,25 +1,26 @@
 ---
 import '../../css/art_show.css';
-import { imagePath, type Artwork, type CategoryPage, type Saved } from '../lib/catalog';
+import { imagePath, type CategoryPage, type Saved, type Artwork } from '../lib/catalog';
 import { categoryVisuals } from '../lib/category-visuals';
-const { category, works, draftKey } = Astro.props as {
-  category: CategoryPage;
+const { category, works, draftKey, classroom } = Astro.props as {
+  category: Pick<CategoryPage, 'enTitle' | 'thTitle' | 'poem' | 'description'> & { code?: CategoryPage['code'] };
   works: Saved<Artwork>[];
   draftKey?: string;
+  classroom?: boolean;
 };
-const icon = categoryVisuals[category.code].icon;
+const icon = category.code && categoryVisuals[category.code].icon;
 ---
 <main class="art-show-layout">
   <aside class="category-info-panel">
     <div class="category-header">
-      <a href="/room" class="back-btn" aria-label="กลับหน้าห้อง">←</a>
-      <span class="cat-code">{category.code}</span>
+      <a href={classroom ? "/classes" : "/room"} class="back-btn" aria-label={classroom ? "กลับไปเลือกห้องเรียน" : "กลับหน้าห้อง"}>←</a>
+      <span class="cat-code">{works.length} ผลงาน</span>
     </div>
     <h1 class="en-title">{category.enTitle}</h1>
-    <div class="element-row">
+    {icon && <div class="element-row">
       <img class="category-icon" src={icon.src} alt="" width={icon.width} height={icon.height} decoding="async" />
       <div class="th-title-wrap"><span class="th-label">หมวดหมู่</span><h2 class="th-title">{category.thTitle}</h2></div>
-    </div>
+    </div>}
     {category.poem && <blockquote class="poem-box">{category.poem}</blockquote>}
     {category.description && <p class="desc-box">{category.description}</p>}
   </aside>
@@ -27,14 +28,18 @@ const icon = categoryVisuals[category.code].icon;
     <div class="gallery-grid">
       {works.map(({ key, data }) => {
         const preview = key === draftKey;
+        const oldSize = data.type.match(/^ขนาด\s*(.+)$/)?.[1];
+        const portrait = data.portraitId ? imagePath(data.portraitId, 'display', preview) : undefined;
+        const thumb = data.imageId && imagePath(data.imageId, 'thumb', preview);
         return <article class="art-card">
           <button type="button" class="art-card-button" aria-haspopup="dialog" aria-controls="artModal" data-artwork={key}
             data-open-preview={preview ? 'true' : undefined} data-title={data.title} data-artist={data.artist}
-            data-technique={data.technique} data-type={data.type} data-concept={data.concept}
+            data-technique={data.technique} data-type={oldSize ? undefined : data.type} data-concept={data.concept}
+            data-size={data.size ?? oldSize} data-portrait={portrait} data-category={data.categoryCode}
             data-image={data.imageId ? imagePath(data.imageId, 'display', preview) : undefined}
             data-alt={data.imageAlt || data.title}>
             <span class="art-thumb">
-              {data.imageId && <img src={imagePath(data.imageId, 'thumb', preview)} alt={data.imageAlt || data.title} loading="lazy" decoding="async" />}
+              {thumb && <img src={thumb} alt={data.imageAlt || data.title} loading="lazy" decoding="async" />}
             </span>
             <span class="art-card-meta"><strong>{data.title || key}</strong><span>{data.artist}</span></span>
           </button>
@@ -51,12 +56,17 @@ const icon = categoryVisuals[category.code].icon;
       <div class="modal-body">
         <div class="modal-image-wrap"><img id="modalImg" alt="" hidden /></div>
         <div class="modal-details">
-          <span class="modal-category-pill">{category.code} {category.enTitle} • {category.thTitle}</span>
-          <h2 id="modalTitle"></h2>
-          <p class="modal-artist" id="modalArtist"></p>
+          <div class="artist-row">
+            <div>
+              <span class="modal-category-pill">{category.enTitle} {category.thTitle}</span>
+              <h2 id="modalTitle"></h2>
+              <p class="modal-artist" id="modalArtist"></p>
+            </div>
+            <img id="modalPortrait" width="150" height="150" hidden alt="ผู้สร้างผลงาน" />
+          </div>
           <div class="modal-meta">
-            <div class="meta-item"><span class="meta-label">เทคนิค</span><span class="meta-value" id="modalTechnique"></span></div>
-            <div class="meta-item"><span class="meta-label">ประเภท</span><span class="meta-value" id="modalType"></span></div>
+            <div class="meta-item"><span class="meta-label">ประเภท / เทคนิค</span><span class="meta-value" id="modalTechnique"></span></div>
+            <div class="meta-item"><span class="meta-label">ขนาด</span><span class="meta-value" id="modalSize"></span></div>
           </div>
           <div class="modal-concept"><h3>แนวคิดผลงาน</h3><p id="modalConcept"></p></div>
         </div>
@@ -67,6 +77,9 @@ const icon = categoryVisuals[category.code].icon;
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('#artModal');
   const image = document.querySelector<HTMLImageElement>('#modalImg');
+  const portrait = dialog?.querySelector<HTMLImageElement>('#modalPortrait');
+  portrait?.addEventListener('load', () => { portrait.hidden = false; });
+  portrait?.addEventListener('error', () => { portrait.hidden = true; });
   let opener: HTMLButtonElement | undefined;
   function setText(id: string, text: string) {
     const element = document.getElementById(id);
@@ -78,8 +91,15 @@ const icon = categoryVisuals[category.code].icon;
     const data = card.dataset;
     setText('modalTitle', data.title || data.artwork || 'ผลงาน');
     setText('modalArtist', data.artist ? 'โดย ' + data.artist : '—');
-    setText('modalTechnique', data.technique || '—');
-    setText('modalType', data.type || '—');
+    setText('modalTechnique', [data.type, data.technique].filter(Boolean).join(' / ') || '—');
+    setText('modalSize', data.size || '—');
+    if (portrait) {
+      portrait.hidden = true;
+      portrait.alt = data.artist ? 'ภาพผู้สร้างผลงาน ' + data.artist : 'ผู้สร้างผลงาน';
+      if (data.portrait) portrait.src = data.portrait;
+      else portrait.removeAttribute('src');
+    }
+    dialog.querySelector('.modal-body')?.scrollTo(0, 0);
     setText('modalConcept', data.concept || '—');
     image.hidden = !data.image;
     if (data.image) image.src = data.image;

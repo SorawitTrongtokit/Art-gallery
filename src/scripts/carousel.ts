@@ -21,6 +21,8 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
       const shift = [0, near, far][distance] ?? far + 150;
       const scale = [1, 0.78, 0.6][distance] ?? 0.5;
       const opacity = [1, 0.85, width <= 600 ? 0 : 0.5][distance] ?? 0;
+      const link = card.querySelector('a');
+      if (link) link.tabIndex = distance ? -1 : 0;
       card.style.transform = 'translate(-50%, -50%) translateX(' + Math.sign(offset) * shift + 'px) scale(' + scale + ')';
       card.style.opacity = String(opacity);
       card.style.zIndex = String([20, 15, 10][distance] ?? 1);
@@ -42,7 +44,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   }
   function restart() {
     window.clearInterval(timer);
-    if (!paused && cards.length > 1 && !document.hidden && startX === undefined) {
+    if (!paused && cards.length > 1 && !root.querySelector('.banner-link:focus') && !document.hidden && startX === undefined) {
       timer = window.setInterval(() => select(active + 1), 4000);
     }
   }
@@ -51,7 +53,10 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   root.querySelector('[data-next]')?.addEventListener('click', () => go(active + 1));
   pause?.addEventListener('click', () => { paused = !paused; render(); restart(); });
   dots.forEach((dot, index) => dot.addEventListener('click', () => go(index)));
-  cards.forEach((card, index) => card.addEventListener('click', () => { if (!swiped) go(index); }));
+  cards.forEach((card, index) => card.addEventListener('click', (event) => {
+    if (swiped || index !== active) event.preventDefault();
+    if (!swiped) go(index);
+  }));
   root.addEventListener('pointerup', (event) => {
     if (event.pointerType === 'touch') root.setAttribute('data-touch-controls', '');
   });
@@ -70,6 +75,8 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
     restart();
   });
   window.addEventListener('pointercancel', () => { startX = undefined; restart(); });
+  root.addEventListener('focusin', restart);
+  root.addEventListener('focusout', () => queueMicrotask(restart));
   window.addEventListener('resize', render);
   document.addEventListener('visibilitychange', restart);
   render();

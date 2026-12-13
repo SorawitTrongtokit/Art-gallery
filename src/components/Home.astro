@@ -2,13 +2,14 @@
 import '../../css/index.css';
 import instagramGlyph from '../../images/instagram-glyph.png';
 import { imagePath } from '../lib/catalog';
-import type { HomePage } from '../lib/home-defaults';
-const { home, preview = false } = Astro.props as { home: HomePage; preview?: boolean };
+import { withHighlights, type HomePage } from '../lib/home-defaults';
+const { home: source, preview = false } = Astro.props as { home: HomePage; preview?: boolean };
+const home = withHighlights(source);
 const featuredName = /\binner child\b/i.exec(home.storyIntro);
 ---
 <main class="index-main">
   {home.slides.length > 0 && (
-    <section class="carousel-section" aria-label="ไฮไลต์และของที่ระลึก" data-carousel>
+    <section class="carousel-section" aria-label="ไฮไลต์นิทรรศการ" data-carousel>
       <div class="carousel-stage" data-stage>
         {home.slides.length > 1 && <button type="button" class="carousel-nav prev" data-prev aria-label="ก่อนหน้า">❮</button>}
         <div class="carousel-track">
@@ -17,9 +18,7 @@ const featuredName = /\binner child\b/i.exec(home.storyIntro);
             return <article class="carousel-card" data-card style={index ? 'opacity:0' : 'opacity:1'}>
               {image && <img src={image} alt={slide.imageAlt || slide.title}
                 loading={index ? 'lazy' : 'eager'} decoding="async" draggable="false" />}
-              <div class="carousel-card-body">
-                <span class="carousel-tag">{slide.tag}</span><h3>{slide.title}</h3><p>{slide.text}</p>
-              </div>
+              {slide.href && <a class="banner-link" href={slide.href} aria-label={slide.title || slide.imageAlt || "เปิดสไลด์"} tabindex={index ? -1 : 0}></a>}
             </article>;
           })}
         </div>
@@ -37,12 +36,15 @@ const featuredName = /\binner child\b/i.exec(home.storyIntro);
   {(home.storyTitle || home.storyIntro || home.steps.length > 0 || home.contactTitle || home.contactText || home.contacts.length > 0) &&
     <section class="story-section">
       {(home.storyTitle || home.storyIntro || home.steps.length > 0) && <div class="story-card">
-        <span class="section-badge">Story &amp; Concept</span>
+        <dl class="definition" lang="en">
+          <dt>inner child <em>(n)</em></dt>
+          <dd>The inner child is a psychological and everyday metaphor for the childlike part of a person that carries early memories, feelings, and reactions into adulthood.</dd>
+        </dl>
         <h2>{home.storyTitle}</h2>
         <p class="lead">{featuredName ? <>{home.storyIntro.slice(0, featuredName.index)}<strong>{featuredName[0]}</strong>{home.storyIntro.slice(featuredName.index + featuredName[0].length)}</> : home.storyIntro}</p>
         <div class="story-grid">
-          {home.steps.map((step, index) => <div class="story-step">
-            <span class="step-num">{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p>
+          {home.steps.map((step) => <div class="story-step">
+            <h3>{step.title}</h3><p>{step.text}</p>
           </div>)}
         </div>
       </div>}
@@ -50,18 +52,23 @@ const featuredName = /\binner child\b/i.exec(home.storyIntro);
         <div><h3>{home.contactTitle}</h3><p>{home.contactText}</p></div>
         <div class="contact-links">
           {home.contacts.map(({ label, url }) => {
-            if (/^https:\/\/(?:www\.)?instagram\.com(?:[/?#]|$)/i.test(url)) {
-              return <a href={url} class="instagram-contact">
-                <span class="instagram-contact-icon">
-                  <img src={instagramGlyph.src} alt="" width="48" height="48" loading="lazy" decoding="async" />
+            const facebook = /^https:\/\/(?:www\.)?facebook\.com(?:[/?#]|$)/i.test(url);
+            if (facebook || /^https:\/\/(?:www\.)?instagram\.com(?:[/?#]|$)/i.test(url)) {
+              return <a href={url} class="social-contact">
+                <span class:list={["social-contact-icon", { facebook }]}>
+                  {facebook ? (
+                    <svg viewBox="0 0 24 24" width="30" height="30" fill="white" aria-hidden="true">
+                      <path d="M14 22v-9h3l.5-3.5H14V7.2c0-1 .3-1.7 1.8-1.7H18V2.3c-.5-.1-1.7-.3-3-.3-3.1 0-5 1.9-5 5.1v2.4H7V13h3v9z" />
+                    </svg>
+                  ) : <img src={instagramGlyph.src} alt="" width="48" height="48" loading="lazy" decoding="async" />}
                 </span>
-                <span class="instagram-contact-account">
-                  <span>Instagram</span>
+                <span class="social-contact-account">
+                  <span>{facebook ? 'Facebook' : 'Instagram'}</span>
                   <strong>{(label || url).split(/(?=\.)/).map((part, index) => (
                     <Fragment>{index > 0 && <wbr />}{part}</Fragment>
                   ))}</strong>
                 </span>
-                <span class="instagram-contact-arrow" aria-hidden="true">↗</span>
+                <span class="social-contact-arrow" aria-hidden="true">↗</span>
               </a>;
             }
 

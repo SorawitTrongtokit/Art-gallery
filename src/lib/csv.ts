@@ -6,7 +6,7 @@ export const csvColumns = [
   'code', 'category_code', 'title', 'artist', 'technique', 'type', 'concept', 'image_file', 'image_alt',
 ] as const;
 
-export type ExistingArtwork = { revision: string | null; archived: boolean; imageId: string | null };
+export type ExistingArtwork = { revision: string | null; archived: boolean; imageId: string | null; portraitId?: string | null; size?: string };
 export type ImportRow = {
   line: number;
   code: string;
@@ -78,6 +78,8 @@ export function inspectCsv(csv: string, filenames: string[], existing: Map<strin
       technique: fields.technique,
       type: fields.type,
       concept: fields.concept,
+      portraitId: previous?.portraitId,
+      size: previous?.size,
       imageId: previous?.imageId ?? null,
       imageAlt: fields.image_alt,
     });

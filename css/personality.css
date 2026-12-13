@@ -1,6 +1,6 @@
 .museum {
-  --museum-accent: #0d47e8;
-  --museum-wash: #ebf1ff;
+  --museum-accent: #1D63B8;
+  --museum-wash: var(--bg-muted);
   max-width: 1280px;
   margin-inline: auto;
   padding: clamp(16px, 3vw, 42px) clamp(14px, 3vw, 36px) 60px;
@@ -119,7 +119,7 @@
 .museum-button:disabled { opacity: 0.7; cursor: wait; }
 
 .museum-button-primary {
-  color: #fff;
+  color: var(--bg-main);
   background: var(--accent-dark);
   border-color: var(--accent-dark);
 }
@@ -253,7 +253,7 @@
   font-size: 0.82rem;
 }
 
-.museum-choice[aria-pressed="true"] .museum-choice-letter { color: #fff; background: var(--accent-dark); }
+.museum-choice[aria-pressed="true"] .museum-choice-letter { color: var(--bg-main); background: var(--accent-dark); }
 
 .museum-result {
   display: grid;

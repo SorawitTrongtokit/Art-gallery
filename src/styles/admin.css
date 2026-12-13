@@ -1,7 +1,7 @@
 /* The exhibition's type, palette, radii, and shadows come from common.css. */
 .admin-body {
   color-scheme: light;
-  --field-border: #8e8e8e;
+  --field-border: var(--accent-dark);
   --danger: #95323d;
   font-size: 0.95rem;
 }
@@ -268,6 +268,11 @@ progress { accent-color: var(--accent-dark); height: 0.65rem; width: 100%; }
 
 @media (max-width: 480px) {
   .admin-top { gap: 0.5rem; }
+  .admin-top > .button.compact { padding-inline: .5rem; font-size: .8rem; }
+  .admin-header-actions .button { white-space: nowrap; padding-inline: .45rem; }
+  .admin-nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .admin-nav .nav-link { grid-column: span 2; padding-inline: .15rem; }
+  .admin-nav .nav-link:nth-last-child(-n+2) { grid-column: span 3; }
   .admin-top .brand-group { gap: 0.55rem; }
   .admin-top .brand-name { font-size: 1.1rem; }
   .admin-header-actions { gap: 0.35rem; }

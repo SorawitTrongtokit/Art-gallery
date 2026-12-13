@@ -53,13 +53,13 @@ test('the three public screens preserve legacy URLs, slides, hotspots and keyboa
   expect((await request.get('/main_menu.html', { maxRedirects: 0 })).headers().location).toBe('/room');
   expect((await request.get('/gallery/unknown')).status()).toBe(404);
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Inner Child 2569', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Inner Child 2569', exact: true })).toBeVisible();
   expect(await page.locator('.carousel-dots').evaluate((element) => element.getBoundingClientRect().height)).toBe(8);
   await page.getByRole('button', { name: 'ถัดไป', exact: true }).click();
   await expect(page.getByRole('button', { name: 'สไลด์ที่ 2', exact: true })).toHaveAttribute('aria-current', 'true');
   await page.getByRole('link', { name: 'Start Exhibition' }).click();
   await expect(page.locator('.room-stage .hotspot')).toHaveCount(7);
-  await expect(page.locator('.room-stage .hs-7 .hotspot-badge')).toHaveText('07 ภาพวัยเด็ก');
+  await expect(page.locator('.room-stage .hs-7 .hotspot-badge')).toHaveText('Soon to Be Yesterday');
   await page.locator('.room-stage .hs-1').click();
   await expect(page).toHaveURL(new RegExp(gallery + '$'));
   const artwork = page.locator('[data-artwork="IC-001"]');
