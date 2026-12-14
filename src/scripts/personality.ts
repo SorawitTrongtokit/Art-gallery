@@ -56,6 +56,7 @@ export function startLittleMuseum(root: HTMLElement) {
     const canResume = pattern.length > 0 && pattern.length < questions.length;
     resume.hidden = !canResume;
     resume.textContent = 'ทำต่อข้อที่ ' + (pattern.length + 1);
+    text('[data-start-label]', canResume ? 'เริ่มใหม่' : 'เปิดกล่องความทรงจำ');
     startButton.classList.toggle('museum-button-primary', !canResume);
     try {
       if (canResume) sessionStorage.setItem(saveKey, pattern);
@@ -70,6 +71,11 @@ export function startLittleMuseum(root: HTMLElement) {
     }
   } catch { /* The quiz also works without persistence. */ }
   resume.addEventListener('click', () => {
+    if (pausedAt !== undefined) {
+      showQuestion(pausedAt);
+      pausedAt = undefined;
+      return;
+    }
     const before = chaptersBeforeQuestion.get(answers.size);
     if (before) openChapter(before);
     else showQuestion(answers.size);
@@ -78,6 +84,7 @@ export function startLittleMuseum(root: HTMLElement) {
   let chapter = storyChapters.act1;
   let slideIndex = 0;
   let questionIndex = 0;
+  let pausedAt: number | undefined;
   let choosing = false;
   let result: RoomResult | undefined;
   let card: { file: File; url: string } | undefined;
@@ -115,7 +122,8 @@ export function startLittleMuseum(root: HTMLElement) {
     const slide = chapter.slides[slideIndex];
     setPalette(actThemes[chapter.actNo]);
     setImage(storyImage, motion.matches ? slide.image : slide.image.replace('.gif', '.webp'));
-    text('[data-story-act]', chapter.actLabel);
+    text('[data-story-act]', 'บทที่ ' + chapter.actNo + ' · ' + chapter.actLabel);
+    element('[data-story-skip]').hidden = slideIndex === chapter.slides.length - 1;
     text('[data-story-page]', (slideIndex + 1) + ' / ' + chapter.slides.length);
     text('#museum-story-heading', slide.caption);
     text('[data-story-text]', slide.text);
@@ -139,7 +147,9 @@ export function startLittleMuseum(root: HTMLElement) {
     const theme = actThemes[question.actNo];
     setPalette(theme);
     setImage(questionImage, question.image);
-    text('[data-question-act]', question.scene);
+    text('[data-question-act]', 'บทที่ ' + question.actNo + ' · ' + question.scene);
+    element('[data-pause]').hidden = index === 0;
+    if (questions[index + 1]) new Image().src = questions[index + 1].image;
     text('[data-question-count]', (index + 1) + ' / ' + questions.length);
     text('#museum-question-heading', question.text);
     progress.value = index + 1;
@@ -166,7 +176,7 @@ export function startLittleMuseum(root: HTMLElement) {
   }
 
   function choose(letter: Choice) {
-    if (screen !== 'question' || choosing) return;
+    if (screen !== 'question' || choosing || screens.question.inert) return;
     choosing = true;
     answers.set(questions[questionIndex].id, letter);
     saveProgress();
@@ -213,6 +223,7 @@ export function startLittleMuseum(root: HTMLElement) {
   }
 
   function reset() {
+    pausedAt = undefined;
     answers.clear();
     saveProgress();
     result = undefined;
@@ -227,6 +238,19 @@ export function startLittleMuseum(root: HTMLElement) {
   startButton.addEventListener('click', () => {
     reset();
     transitionScene('เปิดกล่องความทรงจำ', () => openChapter(storyChapters.act1));
+  });
+  element('[data-story-skip]').addEventListener('click', () => showQuestion(chapter.nextQIdx));
+  element('[data-pause]').addEventListener('click', () => {
+    if (choosing) return;
+    pausedAt = questionIndex;
+    resume.textContent = 'ทำต่อข้อที่ ' + (pausedAt + 1);
+    show('cover');
+  });
+  screens.question.addEventListener('keydown', event => {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+    const key = event.key.toUpperCase();
+    const choice = choices.find((letter, index) => key === letter || key === String(index + 1));
+    if (choice) choose(choice);
   });
   storyNext.addEventListener('click', () => {
     if (slideIndex + 1 === chapter.slides.length) showQuestion(chapter.nextQIdx);
@@ -244,7 +268,10 @@ export function startLittleMuseum(root: HTMLElement) {
   });
   questionBack.addEventListener('click', () => {
     if (choosing) return;
-    if (questionIndex === 0) show('cover');
+    if (questionIndex === 0) {
+      saveProgress();
+      show('cover');
+    }
     else showQuestion(questionIndex - 1);
   });
   element('[data-restart]').addEventListener('click', () => {

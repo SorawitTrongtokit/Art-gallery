@@ -16,51 +16,82 @@
   box-shadow: var(--shadow-soft);
 }
 
+.museum-cover, .museum-question, .museum-story {
+  background: radial-gradient(#b99f7930 .9px, transparent 1px) 0 0/18px 18px, #fff9ed;
+}
 .museum-cover {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: clamp(30px,5vw,74px);
+  gap: 3%;
 }
-
-.museum-cover-copy,
-.museum-result-copy {
-  padding: clamp(24px, 4vw, 56px);
-}
-
-.museum-cover-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 12px;
-}
-
-.museum-cover-logo {
-  display: block;
-  width: 74px;
-  height: auto;
-  margin-bottom: 5px;
-}
-
+.museum-result-copy { padding: clamp(24px, 4vw, 56px); }
+.museum-cover-copy { display: grid; justify-items:start; gap:14px; }
 .museum-kicker {
   color: var(--text-secondary);
-  font-size: 0.82rem;
+  font-size: .86rem;
   font-weight: 700;
   line-height: 1.45;
 }
-
-.museum-cover h1 {
-  max-width: 10ch;
-  font-size: clamp(2.6rem, 5.8vw, 5rem);
-  line-height: 0.99;
-  letter-spacing: -0.068em;
+.museum-cover .museum-kicker {
+  color:#466f65;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-size:.76rem;
 }
-
+.museum-cover h1 {
+  font: bold clamp(3.4rem,7.3vw,6.5rem)/.92 Georgia,serif;
+  letter-spacing:-.055em;
+  color:#604336;
+  margin-bottom:8px;
+}
+.museum-cover em { display:block; color:#46766c; }
+.museum-cover-art {
+  position:relative;
+  width:100%;
+  aspect-ratio:1.2;
+  display:grid;
+  place-items:center;
+}
+.museum-cover-art > img, .museum-cover-art figure {
+  position:absolute;
+  width:73%;
+  height:auto;
+  background:#fffef9;
+  padding:2.2%;
+  box-shadow:0 2px 4px #54310e20,0 10px 26px #54310e29;
+}
+.museum-cover-art > img:first-child { rotate:-17deg; left:2%; top:11%; }
+.museum-cover-art > img:nth-child(2) { rotate:17deg; right:2%; bottom:10%; }
+.museum-cover-art figure { rotate:-4deg; margin:0; }
+.museum-cover-art figure::before {
+  content:"";
+  position:absolute;
+  width:42%; height:11%; left:29%; top:-5%;
+  rotate:7deg;
+  background:repeating-linear-gradient(45deg,#eabd77cc 0 5px,#f3ce94cc 5px 10px);
+}
+.museum-cover-art figure img { display:block; width:100%; height:auto; }
+.museum-cover-art figcaption {
+  text-align:center; color:#735041; padding:4% 0 2%;
+  font:italic clamp(1rem,1.8vw,1.55rem)/1.1 Georgia,serif;
+}
+.museum-cover-art svg { position:absolute; width:16%; top:2%; right:4%; rotate:12deg; }
+.museum-cover .museum-button-primary {
+  background:#426c60;
+  border-color:#324f49;
+  box-shadow:0 4px #324f49;
+  padding:13px 24px;
+  font-size:1rem;
+}
+.museum-cover .museum-button-primary:hover { background:#365a50; }
+.museum-cover .museum-button-primary:active { translate:0 3px; box-shadow:0 1px #324f49; }
 .museum-subtitle { font-size: clamp(1.05rem, 1.75vw, 1.3rem); font-weight: 600; }
 .museum-copy { max-width: 52ch; color: var(--text-secondary); }
 .museum-quiet { color: var(--text-secondary); font-size: 0.85rem; }
 .museum-prose { white-space: pre-line; }
 
-.museum-cover-art,
 .museum-story-art,
 .museum-question-art,
 .museum-result-art {
@@ -68,9 +99,8 @@
   background: var(--museum-wash);
 }
 
-.museum-cover-art { min-height: 100%; }
 
-.museum-cover-art img,
+
 .museum-story-art img,
 .museum-question-art img {
   display: block;
@@ -80,7 +110,7 @@
 }
 
 .museum-story-art img, .museum-question-art img { object-fit: contain; }
-.museum-cover-art img { object-position: 58% 50%; }
+
 
 .museum-actions {
   display: flex;
@@ -171,7 +201,7 @@
 .museum-story-art {
   width: 100%;
   aspect-ratio: 4 / 3;
-  max-height: min(42svh, 420px);
+  max-height: min(34svh, 360px);
 }
 
 .museum-step-copy {
@@ -213,7 +243,9 @@
 }
 
 .museum-question-art {
-  align-self: start;
+  align-self: center;
+  background:transparent;
+  mix-blend-mode:multiply;
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-md);
 }
@@ -232,14 +264,18 @@
   gap: 10px;
   padding: 9px 12px;
   text-align: start;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  font-size: 0.93rem;
+  background:#fffef9;
+  border:1px solid #dac9b4;
+  box-shadow:0 2px #e7dbc9;
+  border-radius:14px;
+  font-size:1rem;
   line-height: 1.5;
 }
 
-.museum-choice:is(:hover, [aria-pressed="true"]) {
+@media (hover:hover) {
+  .museum-choice:hover { border-color:var(--accent-dark); transform:translateX(3px); }
+}
+.museum-choice[aria-pressed="true"] {
   border-color: var(--accent-dark);
   background: var(--museum-wash);
 }
@@ -249,11 +285,14 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: 8px;
-  background: var(--bg-main);
+  border-radius: 50%;
+  background:#fae1ab;
   font-size: 0.82rem;
 }
 
+.museum-choice[data-choice=B] .museum-choice-letter { background:#cde6da; }
+.museum-choice[data-choice=C] .museum-choice-letter { background:#fad8ce; }
+.museum-choice[data-choice=D] .museum-choice-letter { background:#e5def5; }
 .museum-choice[aria-pressed="true"] .museum-choice-letter { color: var(--bg-main); background: var(--accent-dark); }
 
 .museum-result {
@@ -341,6 +380,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .museum-cover-art figure { animation:photo-drop .68s cubic-bezier(.2,.8,.25,1.2) backwards; }
+  .museum-cover-art svg { animation:photo-spark 2s ease-in-out 2; }
+  @keyframes photo-drop { from { opacity:0; transform:translateY(-15%) rotate(9deg); } }
+  @keyframes photo-spark { 50% { transform:scale(1.14) rotate(-12deg); } }
   .museum-panel:not([hidden]),
   .museum-dialog[open] { animation: exhibition-enter 300ms var(--motion-ease-out); }
 
@@ -357,16 +400,29 @@
 
 @media (max-width: 760px) {
   .museum-cover, .museum-result, .museum-question-body { grid-template-columns: minmax(0, 1fr); }
-  .museum-cover-art { order: -1; min-height: 0; aspect-ratio: 16 / 10; }
-  .museum-cover-logo { width: 54px; margin-bottom: 0; }
+  .museum-cover { padding:20px 16px; gap:16px; }
+  .museum-cover-art { order:-1; width:min(90%,36svh,320px); justify-self:center; }
+  .museum-cover-copy { text-align:center; justify-items:center; gap:10px; }
+  .museum-cover h1 { font-size:clamp(1.95rem,9.4vw,3.4rem); }
+  .museum-cover em { display:inline; }
+  .museum-cover .museum-actions { justify-content:center; width:100%; gap:6px 16px; }
+  .museum-cover .museum-button-primary { width:100%; }
+  .museum-cover .museum-copy { font-size:.94rem; }
+  .museum-step-header { padding:10px 14px; gap:6px; }
+  .museum-story .museum-step-header { flex-wrap:wrap; }
+  .museum-story-art { max-height:26svh; }
+  .museum-step-copy { padding:16px; gap:12px; }
+  .museum-question-copy h2 { font-size:1.16rem; line-height:1.45; margin-bottom:12px; }
+  .museum-question-body { padding:0 12px 4px; gap:8px; }
+  .museum-choice { min-height:49px; font-size:.95rem; padding:7px 10px; }
+  .museum-question-back { margin-top:4px; }
   .museum-result-art img { max-height: 320px; object-fit: contain; }
-  .museum-question-art { aspect-ratio: 4 / 3; max-height: 32svh; }
-  .museum-question-body { gap: 14px; }
+  .museum-question-art { aspect-ratio:auto; height:clamp(90px,16svh,145px); }
 }
 
 @media (max-width: 420px) {
-  .museum-cover-copy, .museum-result-copy { padding: 20px 16px; }
-  .museum-cover-copy { gap: 9px; }
+  .museum-result-copy { padding: 20px 16px; }
+
   .museum-button { padding-inline: 12px; }
   .museum-choices { gap: 8px; }
 }

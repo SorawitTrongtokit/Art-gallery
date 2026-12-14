@@ -34,26 +34,31 @@ const galleryLinks = Object.fromEntries(categories.map(({ code, slug }) => [code
     </div>
     <section class="museum-panel museum-cover" data-screen="cover" aria-labelledby="museum-title">
       <div class="museum-cover-copy">
-        <img class="museum-cover-logo" src="/personality/logo.webp" alt="" width="500" height="476" />
-        <p class="museum-kicker">Personality Quiz</p>
-        <h1 id="museum-title" tabindex="-1" data-screen-heading>The Little Museum</h1>
-        <p class="museum-subtitle">พิพิธภัณฑ์ใบเล็กในกล่องความทรงจำ</p>
-        <p class="museum-copy">
-          คืนก่อนย้ายไปเรียนมหาวิทยาลัย คุณเจอกล่องไม้เก่าใต้เตียง
-          ออกเดินทางไปกับเรื่องราว 3 องก์ เพื่อค้นหาห้องที่ตรงกับคุณในนิทรรศการ
-        </p>
-        <p class="museum-quiet">{questions.length} คำถาม · ประมาณ 3 นาที</p>
+        <p class="museum-kicker">Inner Child ✦ Personality Quiz</p>
+        <h1 id="museum-title" tabindex="-1" data-screen-heading>The Little <em>Museum</em></h1>
+        <p class="museum-subtitle">ความทรงจำวัยเด็กของคุณอยู่ห้องไหน?</p>
+        <p class="museum-copy">คืนก่อนย้ายไปเรียนมหาวิทยาลัย คุณเจอกล่องไม้เก่าใต้เตียง ลองเปิดดูสิว่าของข้างในจะพาคุณไปไหน</p>
+        <p class="museum-quiet">{questions.length} คำถาม　·　ประมาณ 3 นาที　·　7 ห้อง</p>
         <div class="museum-actions">
           <button class="museum-button museum-button-primary" type="button" data-resume hidden></button>
           <button class="museum-button museum-button-primary" type="button" data-start disabled>
-            เปิดกล่องความทรงจำ <span aria-hidden="true">→</span>
+            <span data-start-label>เปิดกล่องความทรงจำ</span> <span aria-hidden="true">→</span>
           </button>
           <a class="museum-text-link" href="/room">เข้าชมนิทรรศการ</a>
         </div>
         <noscript><p class="museum-quiet">เปิดใช้งาน JavaScript เพื่อเล่นแบบทดสอบ</p></noscript>
       </div>
-      <div class="museum-cover-art">
-        <img src={actThemes[1].image} alt="กล่องไม้ใส่ตุ๊กตาและของเล่นอยู่ข้างเตียง" width="1200" height="896" fetchpriority="high" />
+      <div class="museum-cover-art" aria-hidden="true">
+        <img src={actThemes[1].image} alt="" width="1200" height="896" />
+        <img src={actThemes[3].image} alt="" width="1200" height="896" />
+        <figure>
+          <img src={actThemes[2].image} alt="" width="1200" height="896" fetchpriority="high" />
+          <figcaption>Once upon a childhood</figcaption>
+        </figure>
+        <svg viewBox="0 0 80 85" fill="#efb54c" stroke="#845337" stroke-width="2" stroke-linejoin="round">
+          <path d="M32 2Q35 33 62 37Q35 41 32 75Q29 41 2 37Q29 33 32 2Z"/>
+          <path fill="#fff9ca" d="M65 50Q66 64 78 66Q66 68 65 83Q63 68 52 66Q63 64 65 50Z"/>
+        </svg>
       </div>
     </section>
 
@@ -61,6 +66,7 @@ const galleryLinks = Object.fromEntries(categories.map(({ code, slug }) => [code
       <header class="museum-step-header">
         <p class="museum-kicker" data-story-act></p>
         <span class="museum-position" data-story-page></span>
+        <button type="button" class="museum-text-link" data-story-skip>ข้ามไปคำถาม</button>
       </header>
       <div class="museum-story-art">
         <img alt="" width="1200" height="896" data-story-image />
@@ -90,7 +96,10 @@ const galleryLinks = Object.fromEntries(categories.map(({ code, slug }) => [code
         <div class="museum-question-copy">
           <h2 id="museum-question-heading" tabindex="-1" data-screen-heading></h2>
           <div class="museum-choices" data-choices></div>
-          <button class="museum-text-link museum-question-back" type="button" data-question-back>ย้อนกลับ</button>
+          <div class="museum-actions museum-between museum-question-back">
+            <button class="museum-text-link" type="button" data-question-back>ย้อนกลับ</button>
+            <button class="museum-text-link" type="button" data-pause>พักไว้ก่อน</button>
+          </div>
         </div>
       </div>
     </section>
