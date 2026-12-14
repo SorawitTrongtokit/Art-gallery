@@ -382,3 +382,27 @@ test('quiz progress survives a refresh in this tab', async ({ page }) => {
   await page.locator('[data-question-back]').click();
   await expect(page.locator('[data-choice="B"]')).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('opening preview is skippable and leaves the lock unchanged', async ({ page, request }) => {
+  const before = await (await request.get('/opening-status')).json();
+  await page.goto('/waiting');
+  await page.locator('#rehearse').click();
+  await expect(page.locator('#ceremony')).toBeVisible();
+  await page.locator('#ceremony button').click();
+  await expect(page.locator('#ceremony')).not.toBeVisible();
+  expect(await (await request.get('/opening-status')).json()).toEqual(before);
+});
+
+test('shared artwork links restore the modal and support fullscreen zoom', async ({ page }) => {
+  await page.goto(gallery + '?work=IC-001');
+  await expect(page.locator('#artModal')).toBeVisible();
+  await page.locator('[data-full]').click();
+  await page.locator('[data-zoom]').click();
+  await expect(page.locator('.art-canvas')).toHaveClass(/zoomed/);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#artModal')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(gallery);
+  await page.goto('/room');
+  await expect(page.locator('.hs-1')).toHaveClass(/seen/);
+});

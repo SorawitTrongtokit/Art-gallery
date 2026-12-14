@@ -56,3 +56,16 @@
     transition-delay: var(--item-delay, 0ms);
   }
 }
+
+[data-to-top], .share-site, #visitor-toast {
+  background:var(--accent-dark); color:#fffaf0; font:inherit; border:1px solid #fff8;
+  border-radius:999px; padding:.65rem 1rem; box-shadow:0 4px 16px #472c2325;
+}
+.share-site, [data-to-top] { cursor:pointer; }
+.share-site:hover, [data-to-top]:hover { background:var(--accent-hover); }
+[data-to-top], #visitor-toast { position:fixed; z-index:900; bottom:calc(18px + env(safe-area-inset-bottom)); }
+[data-to-top] { right:16px; font-size:1.25rem; width:46px; height:46px; padding:0; }
+#visitor-toast { left:50%; transform:translateX(-50%); text-align:center; pointer-events:none; width:max-content; max-width:90vw; }
+@media(prefers-reduced-motion:no-preference) {
+  #visitor-toast, [data-to-top]:not([hidden]) { animation:exhibition-enter .25s ease-out; }
+}

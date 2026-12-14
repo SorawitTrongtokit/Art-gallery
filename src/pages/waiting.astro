@@ -1,5 +1,6 @@
 ---
 import '../../css/common.css';
+import Opening from '../components/Opening.astro';
 Astro.response.headers.set('Cache-Control', 'private, no-store');
 Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 ---
@@ -25,10 +26,24 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
         <h2>อีกนิดเดียวก็ได้พบกัน</h2>
         <p role="status">กรุณารอประธานเปิดนิทรรศการ<br />เมื่อเปิดงานแล้ว หน้านี้จะพาคุณเข้าชมโดยอัตโนมัติ</p>
         <a href="/" data-retry>ตรวจสอบอีกครั้ง ↻</a>
+        <button type="button" id="rehearse" hidden>ดูตัวอย่างพิธีเปิด</button>
         <nav aria-label="ระหว่างรอ"><a href="/">About Us</a> <a href="/personality">Personality Quiz ✦</a></nav>
       </article>
     </main>
+    <Opening />
     <script>
+      const ceremony = document.querySelector<HTMLDialogElement>('#ceremony')!;
+      const preview = document.querySelector<HTMLButtonElement>('#rehearse')!;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      function celebrate(live: boolean) {
+        if (live && reduce.matches) return location.reload();
+        ceremony.showModal();
+        const timer = setTimeout(() => ceremony.close(), reduce.matches ? 2000 : 4900);
+        ceremony.onclose = () => {
+          clearTimeout(timer);
+          if (live) location.reload();
+        };
+      }
       const status = document.querySelector('[role=status]')!;
       const original = status.cloneNode(true) as HTMLElement;
       const link = document.querySelector('[data-retry]')!;
@@ -40,11 +55,7 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
             if (!res.ok) throw new Error();
             if ((await res.json()).open === true) {
               status.textContent = 'นิทรรศการเปิดแล้ว ยินดีต้อนรับ';
-              if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-                document.body.classList.add('opening');
-                await new Promise(resolve => setTimeout(resolve, 620));
-              }
-              return location.reload();
+              return celebrate(true);
             }
             if (status.textContent !== original.textContent) status.replaceChildren(...Array.from(original.childNodes, node => node.cloneNode(true)));
           } catch {
@@ -53,6 +64,9 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
           setTimeout(checkOpening, 6000);
         }
         void checkOpening();
+      } else {
+        preview.hidden = false;
+        preview.onclick = () => celebrate(false);
       }
     </script>
   </body>
@@ -70,6 +84,7 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   .subtitle { font-size:.84rem; }
   a { display:inline-block; margin-top:1.5rem; border:1px solid var(--wood); padding:.6rem 1.4rem; border-radius:2rem; }
   a:hover { background:var(--bg-card); }
+  #rehearse { font:inherit; cursor:pointer; padding:.45rem .9rem; border-radius:2rem; background:var(--bg-muted); color:inherit; border:0; }
   .perforation { border-top:2px dashed #dfc6aa; margin:1.5rem calc(-1 * var(--pad)); position:relative; }
   .perforation::before,.perforation::after {
     content:''; position:absolute; top:-13px; width:12px; height:24px; background:var(--bg-main);
@@ -90,9 +105,7 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
     article { animation:arrive .6s ease-out; }
     .emblem span { animation:glint 2s ease-in-out 2; }
     .emblem span:nth-child(even) { animation-delay:.4s; }
-    .opening article { animation:admit .65s ease-in both; }
     @keyframes glint { 50% { transform:scale(.55) rotate(30deg); opacity:.5; } }
     @keyframes arrive { from { opacity:0; transform:translateY(18px) rotate(-2deg); } }
-    @keyframes admit { 50% { transform:translateY(-8px); } to { transform:translateY(-32px); opacity:0; } }
   }
 </style>

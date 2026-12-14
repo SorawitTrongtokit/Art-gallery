@@ -1,5 +1,6 @@
 ---
 import '../../css/personality.css';
+import { categoryVisuals } from '../lib/category-visuals';
 import PublicLayout from '../components/PublicLayout.astro';
 import { categoryPages } from '../lib/catalog';
 import { questions, actThemes } from '../lib/personality';
@@ -11,6 +12,26 @@ const galleryLinks = Object.fromEntries(categories.map(({ code, slug }) => [code
 
 <PublicLayout title="The Little Museum — Personality Quiz | Inner Child" categories={categories} active="personality">
   <main class="museum" id="little-museum" data-gallery-links={JSON.stringify(galleryLinks)}>
+    <div class="memory-scene" role="status" hidden>
+      <svg viewBox="0 0 260 220" aria-hidden="true" stroke="#69482c" stroke-width="4" stroke-linejoin="round">
+        <ellipse cx="130" cy="189" rx="106" ry="12" fill="#ead5bf" stroke="none" />
+        <path d="M43 97L69 73H191L217 97Z" fill="#a66b40"/>
+        <g class="memory-stars" stroke="none" fill="#df9442">
+          <path d="M127 15Q131 46 159 48Q131 52 127 80Q124 52 95 48Q124 46 127 15"/>
+          <path d="M63 35L68 49L82 54L68 60L63 74L58 60L44 54L58 49Z" fill="#739c92"/>
+          <path d="M184 67Q159 42 175 37Q182 34 185 42Q192 29 201 37Q212 47 184 67Z" fill="#cf7862"/>
+        </g>
+        <rect x="43" y="97" width="174" height="90" rx="9" fill="#e4ae74"/>
+        <path d="M62 98V186M198 98V186" stroke="#ac703f" stroke-width="10"/>
+        <g class="memory-lid">
+          <rect x="34" y="67" width="192" height="37" rx="7" fill="#f3c786"/>
+          <rect x="112" y="89" width="36" height="29" rx="5" fill="#ffdf83"/>
+          <circle cx="130" cy="104" r="3" fill="#69482c"/>
+        </g>
+        <text x="130" y="156" text-anchor="middle" font-size="18" font-style="italic" font-family="Georgia,serif" stroke="none" fill="#593c28">Inner Child</text>
+      </svg>
+      <p></p>
+    </div>
     <section class="museum-panel museum-cover" data-screen="cover" aria-labelledby="museum-title">
       <div class="museum-cover-copy">
         <img class="museum-cover-logo" src="/personality/logo.webp" alt="" width="500" height="476" />
@@ -77,6 +98,7 @@ const galleryLinks = Object.fromEntries(categories.map(({ code, slug }) => [code
     <section class="museum-panel museum-result" data-screen="result" aria-labelledby="museum-result-heading" hidden>
       <div class="museum-result-art">
         <img alt="" width="1200" height="896" data-result-image />
+        {categories.map(({code}) => <img alt="" data-stamp={code} src={categoryVisuals[code].icon.src} width="100" height="100" hidden />)}
       </div>
       <div class="museum-result-copy">
         <p class="museum-kicker">ห้องของคุณคือ · <span data-result-zone></span></p>

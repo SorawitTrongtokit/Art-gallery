@@ -266,3 +266,24 @@
 @media (max-width: 480px) and (prefers-reduced-motion: reduce) {
   .room-wrapper { --room-controls-height: 64px; }
 }
+
+.sunlight, .hs-5::before { pointer-events:none; position:absolute; inset:0; }
+.sunlight { background:linear-gradient(135deg,#fff6b849,transparent 68%); clip-path:polygon(41% 0,60% 0,73% 83%,22% 92%); }
+.sunlight i { position:absolute; width:4px; height:4px; background:#fff9cf; border-radius:50%; box-shadow:0 0 5px white; opacity:.56; }
+.hs-5::before { content:''; background:radial-gradient(ellipse,#adefff64,transparent 68%); z-index:1; inset:3% 16% 39% 10%; }
+.hotspot.seen::after {
+  content:'✓'; display:grid; place-items:center; position:absolute; right:2%; top:5%;
+  width:25px; height:25px; background:#476f61; color:white; border:2px solid #fff9ec;
+  border-radius:50%; box-shadow:0 3px 6px #523f3938; rotate:10deg; font-weight:bold; z-index:2;
+}
+.hotspot:is(:active,:focus,:hover) .hotspot-object { filter:drop-shadow(0 0 8px #fffbc1) drop-shadow(0 0 2px #fff); }
+.hotspot:is(:active,:focus) .hotspot-badge { opacity:1; }
+@media (prefers-reduced-motion:no-preference) {
+  .room-stage:not(.paused) .sunlight { animation:daylight 10s ease-in-out infinite alternate; }
+  .room-stage:not(.paused) .sunlight i { animation:dust 9s ease-in-out infinite alternate; }
+  .room-stage:not(.paused) .hs-1 img { transform-origin:50% 88%; animation:bear 9s ease-in-out infinite; }
+  .room-stage:not(.paused) .hs-5::before { animation:daylight 2s ease-in-out infinite alternate; }
+  @keyframes bear { 0%,68%,100% { rotate:0deg; } 77% { rotate:-4deg; } 89% { rotate:3deg; } }
+  @keyframes daylight { from { opacity:.32; } to { opacity:1; } }
+  @keyframes dust { from { transform:translate(-7px,10px); opacity:.15; } to { transform:translate(24px,-42px); opacity:.9; } }
+}

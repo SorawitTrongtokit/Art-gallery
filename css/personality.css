@@ -378,3 +378,37 @@
   .museum-choice[aria-pressed=true] .museum-choice-letter { background:var(--accent-dark); color:#fffaf0; }
   .museum-result:not([hidden]) .museum-traits li { animation:exhibition-enter .45s .12s backwards; }
 }
+
+.memory-scene:not([hidden]) {
+  position:fixed; inset:0; z-index:3000; background:#fff8eafc;
+  display:grid; place-content:center; text-align:center; font-weight:600;
+}
+.memory-scene svg { width:min(65vw,280px); margin:auto; }
+.museum-result-art { position:relative; background:#f6ecd6; }
+.museum-result-art img[data-result-image] {
+  background:#fffdf6; padding:3% 3% 8%; border-radius:3px; object-fit:contain;
+  rotate:-3deg; width:94%; box-shadow:0 8px 22px #57391d26;
+}
+.museum-result-art::before {
+  content:''; position:absolute; width:34%; height:7%; top:5%; z-index:1;
+  background:#deb680aa; rotate:5deg;
+}
+.museum-result-art img[data-stamp] {
+  position:absolute; width:24%; max-width:122px; right:4%; bottom:6%;
+  rotate:12deg; box-shadow:none; mix-blend-mode:multiply;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .memory-lid { transform-origin:43px 100px; animation:lift-lid 1.16s ease-in-out both; }
+  .memory-stars { transform-origin:center; animation:sparks 1.16s ease both; }
+  @keyframes lift-lid { 0%,16% { transform:none; } 26% { transform:rotate(3deg); } 65%,100% { transform:rotate(-86deg); } }
+  @keyframes sparks { 0%,34% { transform:translateY(80px) scale(.4); opacity:0; } 74% { transform:translateY(-10px); opacity:1; } }
+  .museum-choice[aria-pressed=true] { position:relative; }
+  .museum-choice[aria-pressed=true]::after {
+    position:absolute; content:''; bottom:5px; left:12%; width:80%; height:4px;
+    background:var(--museum-accent); opacity:.68; clip-path:polygon(0 40%,70% 0,100% 60%,45% 80%,1% 100%);
+    transform-origin:left; animation:pencil .14s ease-out;
+  }
+  @keyframes pencil { from { transform:scaleX(0); } }
+  .museum-result:not([hidden]) img[data-stamp]:not([hidden]) { animation:stamp .5s .22s both; }
+  @keyframes stamp { 0% { opacity:0; transform:scale(2.3) rotate(14deg); } 60% { opacity:1; transform:scale(.9); } 80% { transform:scale(1.04); } }
+}

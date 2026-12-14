@@ -1,0 +1,53 @@
+<dialog id="ceremony" aria-label="เปิดนิทรรศการ">
+  <div class="welcome">
+    <img src="/inner-child.png" width="615" height="615" alt="" />
+    <p>Welcome to</p>
+    <strong>Inner Child</strong>
+    <span>ยินดีต้อนรับสู่นิทรรศการ</span>
+  </div>
+  <div class="paper left"></div><div class="paper right"></div>
+  <div class="ribbon" aria-hidden="true">✦</div>
+  <div class="confetti" aria-hidden="true">
+    {Array.from({length:46}, (_,i) => <i style={`left:${i*37%100}%;animation-delay:${1.75 + (i%9)*.1}s;--drift:${(i*47%24)-12}vw;`}></i>)}
+  </div>
+  <form method="dialog"><button autofocus>ข้าม →</button></form>
+</dialog>
+<style>
+  dialog { position:fixed; inset:0; border:none; padding:0; width:100%; height:100dvh; max-width:none; max-height:none;
+    background:radial-gradient(ellipse,#fffdf4 10%,#f5e5be); color:#654d43; overflow:hidden; }
+  dialog::backdrop { background:#fffaf0; }
+  .welcome { display:grid; place-items:center; position:absolute; inset:0; align-content:center; text-align:center; }
+  img { width:min(45vw,36svh,310px); height:auto; }
+  p { font:italic clamp(1.4rem,4vw,2.6rem) Georgia,serif; }
+  strong { font-size:clamp(2.4rem,9vw,6rem); line-height:1.3; letter-spacing:-.06em; }
+  span { margin-top:.8rem; }
+  button { position:absolute; right:20px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:5;
+    background:#fffaf0; padding:10px 22px; color:inherit; border:1px solid var(--wood); border-radius:30px; font:inherit; cursor:pointer; }
+  .paper,.ribbon,.confetti { display:none; }
+  @media(prefers-reduced-motion:no-preference) {
+    dialog[open] .paper { display:block; position:absolute; top:0; bottom:0; width:50.1%;
+      background:repeating-linear-gradient(90deg,#a95342 0,#c9765b 4vw,#dd9472 7vw,#a95342 10vw);
+      box-shadow:inset 0 0 90px #69252544,0 12px 42px #53322140;
+      animation:draw 1.3s 1.65s cubic-bezier(.7,.02,.22,1) forwards; }
+    .paper::before { content:''; position:absolute; inset:0 12px; border-inline:3px dashed #ffdeab; }
+    .left { left:0; --slide:-110%; }
+    .right { right:0; --slide:110%; }
+    dialog[open] img { position:relative; z-index:2; animation:rise 2.7s ease both; }
+    dialog[open] .ribbon { position:absolute; display:grid; place-items:center; inset:50% 0 auto; background:#efc777;
+      color:#a6533a; font-size:1.8rem; animation:untie .42s 1.4s ease-in forwards; }
+    dialog[open] .confetti { display:block; position:absolute; inset:0; pointer-events:none; z-index:3; }
+    i { position:absolute; top:-4%; width:10px; height:17px; background:#d48074; animation:fall 2.6s ease-in both; }
+    i:nth-child(3n) { background:#84aa9d; border-radius:50%; }
+    i:nth-child(3n+1) { background:#e7b450; }
+    dialog[open] :is(p,strong,span) { animation:greet .75s 2.55s both; }
+    @keyframes rise {
+      0% { transform:translateY(80%) scale(.55); opacity:0; }
+      36%,68% { transform:translateY(27%) scale(1.1); opacity:1; }
+      100% { transform:none; }
+    }
+    @keyframes untie { to { transform:scaleY(0); opacity:0; } }
+    @keyframes draw { to { transform:translateX(var(--slide)); } }
+    @keyframes greet { from { opacity:0; transform:translateY(22px); } }
+    @keyframes fall { to { transform:translate(var(--drift),110dvh) rotate(590deg) rotateY(700deg); } }
+  }
+</style>

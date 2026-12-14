@@ -1,3 +1,4 @@
+import { notify } from './visitor';
 import {
   actThemes, chaptersBeforeQuestion, choices, questions, resultForAnswers, storyChapters,
   type Choice, type RoomResult, type StoryChapter,
@@ -81,6 +82,20 @@ export function startLittleMuseum(root: HTMLElement) {
   let result: RoomResult | undefined;
   let card: { file: File; url: string } | undefined;
 
+  const scene = element('.memory-scene');
+  function transitionScene(message: string, after: () => void) {
+    if (!motion.matches) return after();
+    scene.hidden = false;
+    text('.memory-scene p', message);
+    const panel = screens[screen];
+    panel.inert = true;
+    window.setTimeout(() => {
+      scene.hidden = true;
+      panel.inert = false;
+      after();
+    }, 1180);
+  }
+
   function show(next: Screen) {
     if (next !== screen) {
       screens[screen].hidden = true;
@@ -106,6 +121,10 @@ export function startLittleMuseum(root: HTMLElement) {
     text('[data-story-text]', slide.text);
     storyNext.textContent = slideIndex + 1 < chapter.slides.length ? 'อ่านต่อ' : 'ไปยังคำถาม';
     show('story');
+    if (motion.matches) screens.story.animate([
+      { transform: 'perspective(1100px) rotateY(25deg)', opacity:.55, transformOrigin:'left' },
+      { transform: 'perspective(1100px) rotateY(0)', opacity:1, transformOrigin:'left' },
+    ], { duration:440, easing:'ease-out' });
   }
 
   function openChapter(next: StoryChapter) {
@@ -160,7 +179,7 @@ export function startLittleMuseum(root: HTMLElement) {
       choosing = false;
       const next = questionIndex + 1;
       if (next === questions.length) {
-        showResult();
+        transitionScene('กำลังรวบรวมความทรงจำ…', showResult);
         return;
       }
       const interlude = chaptersBeforeQuestion.get(next);
@@ -187,6 +206,9 @@ export function startLittleMuseum(root: HTMLElement) {
       return item;
     }));
     element<HTMLAnchorElement>('[data-result-link]').href = galleryLinks[result.zoneNo] ?? '/room';
+    root.querySelectorAll<HTMLImageElement>('[data-stamp]').forEach(img => {
+      img.hidden = img.dataset.stamp !== result?.zoneNo;
+    });
     show('result');
   }
 
@@ -204,7 +226,7 @@ export function startLittleMuseum(root: HTMLElement) {
 
   startButton.addEventListener('click', () => {
     reset();
-    openChapter(storyChapters.act1);
+    transitionScene('เปิดกล่องความทรงจำ', () => openChapter(storyChapters.act1));
   });
   storyNext.addEventListener('click', () => {
     if (slideIndex + 1 === chapter.slides.length) showQuestion(chapter.nextQIdx);
@@ -257,6 +279,7 @@ export function startLittleMuseum(root: HTMLElement) {
     }
   });
 
+  download.addEventListener('click', () => notify('เริ่มดาวน์โหลดการ์ดแล้ว'));
   shareButton.addEventListener('click', async () => {
     if (!card || !result) return;
     try {

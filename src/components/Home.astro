@@ -49,6 +49,7 @@ const home = withHighlights(source);
       {(home.contactTitle || home.contactText || home.contacts.length > 0) && <footer class="contact-card" id="contact">
         <div><h3>{home.contactTitle}</h3><p>{home.contactText}</p></div>
         <div class="contact-links">
+          {!preview && <button type="button" data-share-site class="share-site">แชร์เว็บไซต์ ↗</button>}
           {home.contacts.map(({ label, url }) => {
             const facebook = /^https:\/\/(?:www\.)?facebook\.com(?:[/?#]|$)/i.test(url);
             if (facebook || /^https:\/\/(?:www\.)?instagram\.com(?:[/?#]|$)/i.test(url)) {

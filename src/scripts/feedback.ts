@@ -1,3 +1,4 @@
+import { notify } from './visitor';
 let current = 0;
 
 export function openFeedback(key: string) {
@@ -44,6 +45,7 @@ export function openFeedback(key: string) {
         return li;
       }));
       if (action === 'comment') {
+        notify('ส่งความคิดเห็นแล้ว');
         form.reset();
         list.scrollTop = 0;
       }

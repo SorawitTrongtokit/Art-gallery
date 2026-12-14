@@ -19,6 +19,9 @@ const panels = [0, 1, 2];
           <img src={still.src} alt="ห้องนอนที่จัดแสดงของจากวัยเด็ก" class="room-bg"
             width={still.width} height={still.height} fetchpriority="high" />
         </picture>
+        <div class="sunlight" aria-hidden="true">
+          {Array.from({length:20}, (_,i) => <i style={`left:${33+i*17%34}%;top:${20+i*29%55}%;animation-delay:-${i*.74}s`}></i>)}
+        </div>
         {categories.map((category) => {
           const object = categoryVisuals[category.code].roomObject;
           return (
@@ -57,11 +60,24 @@ const panels = [0, 1, 2];
     animation.media = motionPreference.media;
     motionToggle.addEventListener('click', () => {
       paused = !paused;
+      document.querySelector('.room-stage')?.classList.toggle('paused', paused);
       animation.media = paused ? 'not all' : motionPreference.media;
       motionToggle.textContent = paused ? 'เล่นภาพเคลื่อนไหว' : 'หยุดภาพเคลื่อนไหว';
     });
   }
 
+  function markVisited() {
+    try {
+      document.querySelectorAll<HTMLAnchorElement>('.hotspot').forEach(link => {
+        if (localStorage.getItem('visited:' + link.pathname)) {
+          link.classList.add('seen');
+          link.setAttribute('aria-description', 'เข้าชมแล้ว');
+        }
+      });
+    } catch {}
+  }
+  markVisited();
+  addEventListener('pageshow', markVisited);
   const viewport = document.getElementById('roomViewport');
   const panorama = viewport?.querySelector('.room-panorama');
   const pager = document.getElementById('roomPager');
@@ -87,6 +103,13 @@ const panels = [0, 1, 2];
       });
     };
 
+    try {
+      const saved = Number(sessionStorage.getItem('room-panel'));
+      if (saved) viewport.scrollLeft = travel() * saved / last;
+    } catch {}
+    addEventListener('pagehide', () => {
+      try { sessionStorage.setItem('room-panel', String(currentPanel())); } catch {}
+    });
     viewport.addEventListener('scroll', update, { passive: true });
     const resize = new ResizeObserver(update);
     resize.observe(viewport);

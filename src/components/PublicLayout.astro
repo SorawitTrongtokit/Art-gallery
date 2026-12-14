@@ -52,9 +52,12 @@ Astro.response.headers.set('Cache-Control', 'no-store');
     </header>
     <div class="menu-shade" aria-hidden="true"></div>
     <slot />
+    {!previewBack && <button data-to-top type="button" hidden aria-label="กลับด้านบน">↑</button>}
   </body>
 </html>
 <script>
+  import { setupVisitorTools } from '../scripts/visitor';
+  setupVisitorTools();
   import { availableBeforeOpening } from '../lib/access';
   if (!availableBeforeOpening(location.pathname) && !location.pathname.startsWith('/admin/')) {
     async function checkAccess() {
