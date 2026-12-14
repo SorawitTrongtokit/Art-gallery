@@ -15,7 +15,7 @@ const featuredName = /\binner child\b/i.exec(home.storyIntro);
         <div class="carousel-track">
           {home.slides.map((slide, index) => {
             const image = slide.imageId ? imagePath(slide.imageId, 'display', preview) : slide.placeholderImage;
-            return <article class="carousel-card" data-card style={index ? 'opacity:0' : 'opacity:1'}>
+            return <article class="carousel-card" data-card data-title={slide.title || slide.imageAlt} style={index ? 'opacity:0' : 'opacity:1'}>
               {image && <img src={image} alt={slide.imageAlt || slide.title}
                 loading={index ? 'lazy' : 'eager'} decoding="async" draggable="false" />}
               {slide.href && <a class="banner-link" href={slide.href} aria-label={slide.title || slide.imageAlt || "เปิดสไลด์"} tabindex={index ? -1 : 0}></a>}
@@ -24,22 +24,33 @@ const featuredName = /\binner child\b/i.exec(home.storyIntro);
         </div>
         {home.slides.length > 1 && <button type="button" class="carousel-nav next" data-next aria-label="ถัดไป">❯</button>}
       </div>
+      <p class="slide-caption" data-caption>{home.slides[0].title || home.slides[0].imageAlt}</p>
       {home.slides.length > 1 && <div class="carousel-dots">
         {home.slides.map((_, index) => <button type="button" data-dot class:list={['carousel-dot', {active: index === 0}]} aria-label={'สไลด์ที่ ' + (index + 1)} />)}
-        <button type="button" class="carousel-pause" data-pause aria-label="หยุดสไลด์อัตโนมัติ" aria-pressed="false">Ⅱ</button>
+        <button type="button" class="carousel-pause" data-pause aria-label="หยุดสไลด์อัตโนมัติ" aria-pressed="false"></button>
       </div>}
     </section>
   )}
   <section class="cta-section">
     <a href="/room" class="start-btn"><span>Start Exhibition</span><span class="arrow" aria-hidden="true">→</span></a>
+    <a href="/personality" class="quiz-link">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3Z M19 1L20 5L23 6L20 7L19 11L18 7L15 6L18 5Z"/>
+      </svg>Personality Quiz
+    </a>
   </section>
   {(home.storyTitle || home.storyIntro || home.steps.length > 0 || home.contactTitle || home.contactText || home.contacts.length > 0) &&
     <section class="story-section">
       {(home.storyTitle || home.storyIntro || home.steps.length > 0) && <div class="story-card">
+        <div class="memory-intro">
         <dl class="definition" lang="en">
           <dt>inner child <em>(n)</em></dt>
           <dd>The inner child is a psychological and everyday metaphor for the childlike part of a person that carries early memories, feelings, and reactions into adulthood.</dd>
         </dl>
+        <div class="snapshots" aria-hidden="true">
+          {['H','A','Y'].map(code => <span><img src={'/personality/room-' + code + '.webp'} width="180" height="180" alt="" loading="lazy" /></span>)}
+        </div>
+        </div>
         <h2>{home.storyTitle}</h2>
         <p class="lead">{featuredName ? <>{home.storyIntro.slice(0, featuredName.index)}<strong>{featuredName[0]}</strong>{home.storyIntro.slice(featuredName.index + featuredName[0].length)}</> : home.storyIntro}</p>
         <div class="story-grid">
@@ -96,25 +107,4 @@ const featuredName = /\binner child\b/i.exec(home.storyIntro);
 </script>
 <style>
   .lead, .story-step p, .contact-card p { white-space: pre-line; }
-  .carousel-dots { position: relative; }
-  .carousel-pause {
-    position: absolute;
-    inset-block-start: 50%;
-    inset-inline-end: 0;
-    transform: translateY(-50%);
-    border: 1px solid var(--border-color);
-    border-radius: 50%;
-    color: var(--text-primary);
-    background: var(--bg-card);
-    min-width: 26px;
-    min-height: 26px;
-    cursor: pointer;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .carousel-section:is(:hover, :focus-within, [data-touch-controls]) .carousel-pause {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  [data-stage] { touch-action: pan-y; }
 </style>

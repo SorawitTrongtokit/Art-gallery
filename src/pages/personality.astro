@@ -23,6 +23,7 @@ const galleryLinks = Object.fromEntries(categories.map(({ code, slug }) => [code
         </p>
         <p class="museum-quiet">{questions.length} คำถาม · ประมาณ 3 นาที</p>
         <div class="museum-actions">
+          <button class="museum-button museum-button-primary" type="button" data-resume hidden></button>
           <button class="museum-button museum-button-primary" type="button" data-start disabled>
             เปิดกล่องความทรงจำ <span aria-hidden="true">→</span>
           </button>

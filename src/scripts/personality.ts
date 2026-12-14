@@ -19,6 +19,10 @@ export function startLittleMuseum(root: HTMLElement) {
   function setImage(image: HTMLImageElement, src: string, position = '50% 50%') {
     if (image.getAttribute('src') !== src) image.src = src;
     image.style.objectPosition = position;
+    if (motion.matches) {
+      image.animate([{ opacity: .5, transform: 'scale(1.025)' }, { opacity: 1, transform: 'scale(1)' }],
+        { duration: 360, easing: 'ease-out' });
+    }
   }
 
   const screens: Record<Screen, HTMLElement> = {
@@ -44,6 +48,31 @@ export function startLittleMuseum(root: HTMLElement) {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
   const answers = new Map<number, Choice>();
+  const resume = element<HTMLButtonElement>('[data-resume]');
+  const saveKey = 'little-museum:d744bad';
+  function saveProgress() {
+    const pattern = Array.from(answers.values()).join('');
+    const canResume = pattern.length > 0 && pattern.length < questions.length;
+    resume.hidden = !canResume;
+    resume.textContent = 'ทำต่อข้อที่ ' + (pattern.length + 1);
+    startButton.classList.toggle('museum-button-primary', !canResume);
+    try {
+      if (canResume) sessionStorage.setItem(saveKey, pattern);
+      else sessionStorage.removeItem(saveKey);
+    } catch { /* Private browsing may disable storage. */ }
+  }
+  try {
+    const saved = sessionStorage.getItem(saveKey);
+    if (saved && saved.length < questions.length && /^[ABCD]+$/.test(saved)) {
+      [...saved].forEach((letter, index) => answers.set(questions[index].id, letter as Choice));
+      saveProgress();
+    }
+  } catch { /* The quiz also works without persistence. */ }
+  resume.addEventListener('click', () => {
+    const before = chaptersBeforeQuestion.get(answers.size);
+    if (before) openChapter(before);
+    else showQuestion(answers.size);
+  });
   let screen: Screen = 'cover';
   let chapter = storyChapters.act1;
   let slideIndex = 0;
@@ -121,6 +150,7 @@ export function startLittleMuseum(root: HTMLElement) {
     if (screen !== 'question' || choosing) return;
     choosing = true;
     answers.set(questions[questionIndex].id, letter);
+    saveProgress();
     choicesList.querySelectorAll<HTMLButtonElement>('button').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.choice === letter));
       button.setAttribute('aria-disabled', 'true');
@@ -162,6 +192,7 @@ export function startLittleMuseum(root: HTMLElement) {
 
   function reset() {
     answers.clear();
+    saveProgress();
     result = undefined;
     if (card) URL.revokeObjectURL(card.url);
     card = undefined;

@@ -370,3 +370,11 @@
   .museum-button { padding-inline: 12px; }
   .museum-choices { gap: 8px; }
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .museum-progress::-webkit-progress-value { transition:width .35s ease; }
+  .museum-choice { transition:background-color .18s, border-color .18s, transform .2s; }
+  .museum-choice:active { transform:scale(.985); }
+  .museum-choice[aria-pressed=true] .museum-choice-letter { background:var(--accent-dark); color:#fffaf0; }
+  .museum-result:not([hidden]) .museum-traits li { animation:exhibition-enter .45s .12s backwards; }
+}

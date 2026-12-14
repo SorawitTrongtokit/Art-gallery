@@ -29,4 +29,8 @@
   p:not(:empty) { margin-top:.6rem; }
   ul { padding:0; list-style:none; max-height:14rem; overflow:auto; margin-top:.5rem; font-size:.92rem; white-space:pre-wrap; }
   ul :global(li) { padding:.65rem 0; border-top:1px solid #0001; }
+  @media (prefers-reduced-motion:no-preference) {
+    [data-heart][aria-pressed=true] { animation:heart-pop .35s ease-out; }
+    @keyframes heart-pop { 45% { transform:scale(1.1) rotate(-3deg); } }
+  }
 </style>

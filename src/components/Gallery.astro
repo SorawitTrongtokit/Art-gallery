@@ -54,6 +54,11 @@ const icon = category.code && categoryVisuals[category.code].icon;
   <div class="modal-overlay" data-backdrop>
     <div class="modal-card">
       <button type="button" class="modal-close" aria-label="ปิดหน้าต่าง" autofocus>&times;</button>
+      {works.length > 1 && <nav class="work-nav" aria-label="เลื่อนชมผลงาน">
+        <button type="button" data-prev-work aria-label="ผลงานก่อนหน้า">←</button>
+        <span id="workPosition" aria-live="polite"></span>
+        <button type="button" data-next-work aria-label="ผลงานถัดไป">→</button>
+      </nav>}
       <div class="modal-body">
         <div class="modal-image-wrap"><img id="modalImg" alt="" hidden /></div>
         <div class="modal-details">
@@ -88,8 +93,10 @@ const icon = category.code && categoryVisuals[category.code].icon;
     const element = document.getElementById(id);
     if (element) element.textContent = text;
   }
+  const cards = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-artwork]'));
   function open(card: HTMLButtonElement) {
-    if (!dialog || dialog.open || !image) return;
+    if (!dialog || !image) return;
+    setText('workPosition', (cards.indexOf(card) + 1) + ' / ' + cards.length);
     opener = card;
     const data = card.dataset;
     setText('modalTitle', data.title || data.artwork || 'ผลงาน');
@@ -109,14 +116,27 @@ const icon = category.code && categoryVisuals[category.code].icon;
     else image.removeAttribute('src');
     image.alt = data.alt || '';
     document.body.classList.add('art-dialog-open');
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     if (data.artwork) openFeedback(data.artwork);
   }
-  document.querySelectorAll<HTMLButtonElement>('[data-artwork]').forEach((card) => {
+  function step(direction: number) {
+    if (!opener || cards.length < 2) return;
+    const draft = dialog?.querySelector('textarea')?.value.trim();
+    if (draft && !confirm('ความคิดเห็นยังไม่ได้ส่ง ต้องการเปลี่ยนผลงานและทิ้งข้อความไหม')) return;
+    open(cards[(cards.indexOf(opener) + direction + cards.length) % cards.length]);
+  }
+  dialog?.querySelector('[data-prev-work]')?.addEventListener('click', () => step(-1));
+  dialog?.querySelector('[data-next-work]')?.addEventListener('click', () => step(1));
+  dialog?.addEventListener('keydown', event => {
+    if (event.target instanceof HTMLTextAreaElement || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+    if (event.key === 'ArrowLeft') step(-1);
+    if (event.key === 'ArrowRight') step(1);
+  });
+  cards.forEach((card) => {
     card.addEventListener('click', () => open(card));
     if (card.dataset.openPreview) open(card);
   });
-  dialog?.querySelector('button')?.addEventListener('click', () => dialog.close());
+  dialog?.querySelector('.modal-close')?.addEventListener('click', () => dialog.close());
   dialog?.querySelector('[data-backdrop]')?.addEventListener('click', (event) => {
     if (event.currentTarget === event.target) dialog.close();
   });
@@ -124,6 +144,7 @@ const icon = category.code && categoryVisuals[category.code].icon;
     if (dialog?.open) return;
     document.body.classList.remove('art-dialog-open');
     opener?.focus({ preventScroll: true });
+    opener?.scrollIntoView({ block: 'nearest' });
   });
 </script>
 <style>
@@ -139,4 +160,17 @@ const icon = category.code && categoryVisuals[category.code].icon;
   #modalImg[hidden] { display: none; }
   .modal-concept p { white-space: pre-line; }
   .gallery-empty { padding: 1rem; color: var(--text-secondary); }
+  .work-nav {
+    position:absolute; top:12px; left:12px; z-index:3; display:flex; gap:6px;
+    align-items:center; border-radius:100px; background:#fffaf0f5; border:1px solid var(--wood);
+    font-size:.85rem; font-variant-numeric:tabular-nums; box-shadow:var(--shadow-soft);
+  }
+  .work-nav button { border:none; background:transparent; color:var(--text-secondary); font-size:1.3rem; width:44px; height:44px; cursor:pointer; border-radius:50%; }
+  .work-nav button:hover { background:var(--bg-muted); }
+  @media (min-width:761px) {
+    .work-nav + .modal-body .modal-image-wrap { padding-top:68px; }
+  }
+  @media (max-width:760px) {
+    .work-nav + .modal-body { margin-top:70px; max-height:calc(90dvh - 70px); }
+  }
 </style>

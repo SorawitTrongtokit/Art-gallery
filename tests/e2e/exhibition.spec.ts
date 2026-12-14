@@ -369,3 +369,16 @@ test('admin can lock the exhibition and keep the quiz public and release visitor
     if (await reopen.isVisible()) await reopen.click();
   }
 });
+
+test('quiz progress survives a refresh in this tab', async ({ page }) => {
+  await page.goto('/personality');
+  await page.locator('[data-start]').click();
+  for (let i = 0; i < 3; i++) await page.locator('[data-story-next]').click();
+  await page.locator('[data-choice="B"]').click();
+  await expect(page.locator('[data-question-count]')).toHaveText('2 / 21');
+  await page.reload();
+  await page.locator('[data-resume]').click();
+  await expect(page.locator('[data-question-count]')).toHaveText('2 / 21');
+  await page.locator('[data-question-back]').click();
+  await expect(page.locator('[data-choice="B"]')).toHaveAttribute('aria-pressed', 'true');
+});

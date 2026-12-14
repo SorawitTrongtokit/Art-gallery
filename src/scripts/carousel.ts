@@ -3,6 +3,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dot]'));
   const stage = root.querySelector<HTMLElement>('[data-stage]');
   const pause = root.querySelector<HTMLButtonElement>('[data-pause]');
+  const caption = root.querySelector('[data-caption]');
   let active = 0;
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer: number | undefined;
@@ -10,6 +11,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   let swiped = false;
 
   function render() {
+    if (caption) caption.textContent = cards[active].dataset.title || '';
     const width = window.innerWidth;
     const near = width <= 600 ? 195 : width <= 1024 ? 310 : 390;
     const far = width <= 600 ? 330 : width <= 1024 ? 540 : 690;
@@ -35,7 +37,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
     });
     pause?.setAttribute('aria-pressed', String(paused));
     pause?.setAttribute('aria-label', paused ? 'เล่นสไลด์อัตโนมัติ' : 'หยุดสไลด์อัตโนมัติ');
-    if (pause) pause.textContent = paused ? '▶' : 'Ⅱ';
+
   }
 
   function select(index: number) {
@@ -44,7 +46,9 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   }
   function restart() {
     window.clearInterval(timer);
+    root.removeAttribute('data-playing');
     if (!paused && cards.length > 1 && !root.querySelector('.banner-link:focus') && !document.hidden && startX === undefined) {
+      root.setAttribute('data-playing', '');
       timer = window.setInterval(() => select(active + 1), 4000);
     }
   }
@@ -57,8 +61,12 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
     if (swiped || index !== active) event.preventDefault();
     if (!swiped) go(index);
   }));
-  root.addEventListener('pointerup', (event) => {
-    if (event.pointerType === 'touch') root.setAttribute('data-touch-controls', '');
+  root.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.metaKey) return;
+    event.preventDefault();
+    const target = event.target as HTMLElement;
+    go(active + (event.key === 'ArrowRight' ? 1 : -1));
+    if (target.matches('[data-dot], .banner-link')) dots[active]?.focus({ preventScroll: true });
   });
   stage?.addEventListener('pointerdown', (event) => {
     if (!event.isPrimary || event.button !== 0 || (event.target as Element).closest('button')) return;

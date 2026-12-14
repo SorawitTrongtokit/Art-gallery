@@ -14,14 +14,18 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   <body>
     <main>
       <article>
-        <img src="/inner-child.png" width="615" height="615" alt="" />
+        <div class="emblem">
+          <span aria-hidden="true">✦</span><span aria-hidden="true">✧</span>
+          <span aria-hidden="true">✦</span><span aria-hidden="true">✧</span>
+          <img src="/inner-child.png" width="615" height="615" alt="" />
+        </div>
         <h1>Inner Child</h1>
         <p class="subtitle">นิทรรศการศิลปะ ม.6 · ปีการศึกษา 2569</p>
-        <hr />
+        <div class="perforation" aria-hidden="true"></div>
         <h2>อีกนิดเดียวก็ได้พบกัน</h2>
         <p role="status">กรุณารอประธานเปิดนิทรรศการ<br />เมื่อเปิดงานแล้ว หน้านี้จะพาคุณเข้าชมโดยอัตโนมัติ</p>
-        <a href="/" data-retry>ตรวจสอบอีกครั้ง</a>
-        <nav aria-label="ระหว่างรอ"><a href="/">About Us</a> <a href="/personality">Personality Quiz</a></nav>
+        <a href="/" data-retry>ตรวจสอบอีกครั้ง ↻</a>
+        <nav aria-label="ระหว่างรอ"><a href="/">About Us</a> <a href="/personality">Personality Quiz ✦</a></nav>
       </article>
     </main>
     <script>
@@ -34,7 +38,14 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
           try {
             const res = await fetch('/opening-status', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
             if (!res.ok) throw new Error();
-            if ((await res.json()).open === true) return location.reload();
+            if ((await res.json()).open === true) {
+              status.textContent = 'นิทรรศการเปิดแล้ว ยินดีต้อนรับ';
+              if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+                document.body.classList.add('opening');
+                await new Promise(resolve => setTimeout(resolve, 620));
+              }
+              return location.reload();
+            }
             if (status.textContent !== original.textContent) status.replaceChildren(...Array.from(original.childNodes, node => node.cloneNode(true)));
           } catch {
             status.textContent = 'กำลังเชื่อมต่ออีกครั้ง กรุณารอสักครู่';
@@ -49,14 +60,39 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 <style>
   main { min-height:100svh; display:grid; place-items:center; padding:1.3rem;
     background:radial-gradient(ellipse at 10% 10%, #b7c5be80, transparent 54%), radial-gradient(ellipse at 90% 95%, #d1b4a788, transparent 52%); }
-  article { background:#fffaf0; text-align:center; border:1px solid var(--wood); border-radius:36px;
-    width:min(100%, 36rem); padding:clamp(1.4rem,5vw,3.5rem); box-shadow:var(--shadow-card); }
+  article { --pad:clamp(1.4rem,5vw,3.5rem); background:#fffaf0; text-align:center; border:1px solid var(--wood); border-radius:36px;
+    width:min(100%, 36rem); padding:var(--pad); box-shadow:var(--shadow-card); }
   img { width:min(40vw, 160px); height:auto; }
   h1 { font-size:clamp(2rem, 7vw, 3.5rem); letter-spacing:-.05em; }
   h2 { font-size:clamp(1.2rem,4vw,1.55rem); margin-bottom:.6rem; }
-  hr { border:none; width:4rem; border-top:2px solid var(--rose); margin:1.5rem auto; }
+
   p { color:var(--text-secondary); font-size:.95rem; }
   .subtitle { font-size:.84rem; }
   a { display:inline-block; margin-top:1.5rem; border:1px solid var(--wood); padding:.6rem 1.4rem; border-radius:2rem; }
   a:hover { background:var(--bg-card); }
+  .perforation { border-top:2px dashed #dfc6aa; margin:1.5rem calc(-1 * var(--pad)); position:relative; }
+  .perforation::before,.perforation::after {
+    content:''; position:absolute; top:-13px; width:12px; height:24px; background:var(--bg-main);
+    border:1px solid var(--wood); border-left:none; border-radius:0 24px 24px 0; left:-1px;
+  }
+  .perforation::after { left:auto; right:-1px; rotate:180deg; }
+  .emblem { width:fit-content; margin:auto; position:relative; }
+  .emblem span { position:absolute; color:#c68b2c; font-size:1.8rem; top:8%; left:-20%; }
+  .emblem span:nth-child(2) { top:65%; left:-12%; font-size:1.25rem; color:#a25d53; }
+  .emblem span:nth-child(3) { top:55%; left:108%; color:#66998c; }
+  .emblem span:nth-child(4) { top:0; left:99%; font-size:1.4rem; }
+  [data-retry] { padding:.6rem; font-size:.9rem; margin-top:.4rem; border:0; text-decoration:underline; text-underline-offset:4px; }
+  nav { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:.8rem; }
+  nav a { margin:0; padding:.7rem 1rem; font-weight:600; font-size:.9rem; }
+  nav a:last-child { color:#fffaf0; background:var(--accent-dark); }
+  nav a:last-child:hover { background:var(--accent-hover); }
+  @media (prefers-reduced-motion:no-preference) {
+    article { animation:arrive .6s ease-out; }
+    .emblem span { animation:glint 2s ease-in-out 2; }
+    .emblem span:nth-child(even) { animation-delay:.4s; }
+    .opening article { animation:admit .65s ease-in both; }
+    @keyframes glint { 50% { transform:scale(.55) rotate(30deg); opacity:.5; } }
+    @keyframes arrive { from { opacity:0; transform:translateY(18px) rotate(-2deg); } }
+    @keyframes admit { 50% { transform:translateY(-8px); } to { transform:translateY(-32px); opacity:0; } }
+  }
 </style>
