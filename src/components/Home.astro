@@ -1,11 +1,11 @@
 ---
 import '../../css/index.css';
+import StoryBook from './StoryBook.astro';
 import instagramGlyph from '../../images/instagram-glyph.png';
 import { imagePath } from '../lib/catalog';
 import { withHighlights, type HomePage } from '../lib/home-defaults';
 const { home: source, preview = false } = Astro.props as { home: HomePage; preview?: boolean };
 const home = withHighlights(source);
-const featuredName = /\binner child\b/i.exec(home.storyIntro);
 ---
 <main class="index-main">
   {home.slides.length > 0 && (
@@ -41,24 +41,7 @@ const featuredName = /\binner child\b/i.exec(home.storyIntro);
   </section>
   {(home.storyTitle || home.storyIntro || home.steps.length > 0 || home.contactTitle || home.contactText || home.contacts.length > 0) &&
     <section class="story-section">
-      {(home.storyTitle || home.storyIntro || home.steps.length > 0) && <div class="story-card">
-        <div class="memory-intro">
-        <dl class="definition" lang="en">
-          <dt>inner child <em>(n)</em></dt>
-          <dd>The inner child is a psychological and everyday metaphor for the childlike part of a person that carries early memories, feelings, and reactions into adulthood.</dd>
-        </dl>
-        <div class="snapshots" aria-hidden="true">
-          {['H','A','Y'].map(code => <span><img src={'/personality/room-' + code + '.webp'} width="180" height="180" alt="" loading="lazy" /></span>)}
-        </div>
-        </div>
-        <h2>{home.storyTitle}</h2>
-        <p class="lead">{featuredName ? <>{home.storyIntro.slice(0, featuredName.index)}<strong>{featuredName[0]}</strong>{home.storyIntro.slice(featuredName.index + featuredName[0].length)}</> : home.storyIntro}</p>
-        <div class="story-grid">
-          {home.steps.map((step) => <div class="story-step">
-            <h3>{step.title}</h3><p>{step.text}</p>
-          </div>)}
-        </div>
-      </div>}
+      {(home.storyTitle || home.storyIntro || home.steps.length > 0) && <StoryBook home={home} />}
       {(home.contactTitle || home.contactText || home.contacts.length > 0) && <footer class="contact-card">
         <div><h3>{home.contactTitle}</h3><p>{home.contactText}</p></div>
         <div class="contact-links">
@@ -102,9 +85,9 @@ const featuredName = /\binner child\b/i.exec(home.storyIntro);
       }
     }, { threshold: 0.15 });
 
-    document.querySelectorAll('.story-step, .contact-card').forEach((card) => observer.observe(card));
+    document.querySelectorAll('.story-beat, .contact-card').forEach((card) => observer.observe(card));
   }
 </script>
 <style>
-  .lead, .story-step p, .contact-card p { white-space: pre-line; }
+  .contact-card p { white-space: pre-line; }
 </style>

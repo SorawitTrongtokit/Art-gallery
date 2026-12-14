@@ -142,14 +142,6 @@
   gap: 24px;
 }
 
-.story-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 40px;
-  box-shadow: var(--shadow-soft);
-}
-
 .definition {
   border-left: 5px solid var(--wood);
   padding: 0 1.6rem;
@@ -159,45 +151,7 @@
 }
 .definition dt { font-size: 2rem; font-weight: bold; }
 .definition em { font-size: 1.2rem; font-weight: normal; }
-.story-step:only-child { grid-column: 1 / -1; }
-.story-card .lead, .story-step p { max-width: 74ch; }
 .contact-links { align-items: center; }
-
-.story-card h2 {
-  font-size: clamp(1.4rem, 2.2vw, 2rem);
-  margin-bottom: 14px;
-  letter-spacing: -0.02em;
-}
-
-.story-card .lead {
-  color: var(--text-secondary);
-  max-width: 820px;
-  margin-bottom: 28px;
-}
-
-.story-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-
-.story-step {
-  background: var(--bg-main);
-  padding: 24px;
-  border-radius: var(--radius-md);
-}
-
-
-
-.story-step h3 {
-  font-size: 1.02rem;
-  margin-bottom: 8px;
-}
-
-.story-step p {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-}
 
 .contact-card {
   background: var(--accent-dark);
@@ -332,14 +286,11 @@
   .start-btn .arrow { transition: transform var(--motion-ui) var(--motion-ease-out); }
   .start-btn:is(:hover, :focus-visible) .arrow { transform: translateX(5px); }
 
-  .story-step { transition: transform var(--motion-ui) var(--motion-ease-out); }
-  .story-step:hover { transform: translateY(-3px); }
 
   .social-contact { transition: background-color var(--motion-ui) ease, border-color var(--motion-ui) ease; }
   .social-contact-arrow { transition: transform var(--motion-ui) var(--motion-ease-out); }
   .social-contact:is(:hover, :focus-visible) .social-contact-arrow { transform: translate(2px, -2px); }
 
-  .story-step[data-revealed],
   .contact-card[data-revealed] {
     --enter-distance: 9px;
     --enter-opacity: 0.94;
@@ -359,8 +310,6 @@
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1024px) {
   .carousel-stage { height: clamp(175px, 33vw, 265px); }
-  .story-grid { grid-template-columns: repeat(2, 1fr); }
-  .story-card { padding: 28px; }
 }
 
 @media (max-width: 600px) {
@@ -370,8 +319,7 @@
   .carousel-nav { width: 36px; height: 36px; font-size: 0.9rem; }
   .carousel-nav.prev { left: 4px; }
   .carousel-nav.next { right: 4px; }
-  .story-grid { grid-template-columns: 1fr; }
-  .story-card, .contact-card { padding: 24px 20px; }
+  .contact-card { padding: 24px 20px; }
   .contact-links, .social-contact { width: 100%; }
   .social-contact { gap: 9px; }
   .social-contact-account strong { font-size: 0.85rem; }
