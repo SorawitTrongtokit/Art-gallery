@@ -35,6 +35,7 @@ export function openFeedback(key: string) {
       }
       const data: { liked: boolean; count: number; comments: string[] } = await response.json();
       if (current !== session) return;
+      root!.hidden = false;
       heart.setAttribute('aria-pressed', String(data.liked));
       heart.textContent = (data.liked ? '♥ ส่งแล้ว' : '♡ ส่งหัวใจ') + ' · ' + data.count;
       list.replaceChildren(...data.comments.map(text => {
