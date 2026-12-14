@@ -16,7 +16,7 @@ const highlights = [
   { title: 'บูธ 1 · Toon Tone', image: '/highlights/toon-tone.webp' },
   { title: 'บูธ 2 · เสกสีสัน ปั้นจินตนาการ', image: '/highlights/color.webp' },
   { title: 'บูธ 3 · สาดทรายสร้างสรรค์', image: '/highlights/sand.webp' },
-  { title: 'บูธ 4', image: '/highlights/booth-4.svg' },
+  { title: 'บูธ 4', image: '/highlights/booth-4.webp' },
   { title: 'Personality Quiz', image: '/highlights/quiz.webp', href: '/personality' },
 ];
 

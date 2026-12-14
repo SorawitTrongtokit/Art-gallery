@@ -7,7 +7,7 @@ test('the exhibition slideshow preserves the programme order and links', () => {
   const slides = defaultHomePage.slides;
   assert.deepEqual(slides.map(s => s.placeholderImage?.split('/').pop()), [
     'exhibition-banner.webp', 'details.webp', 'artworks.webp', 'social.webp',
-    'souvenirs.webp', 'toon-tone.webp', 'color.webp', 'sand.webp', 'booth-4.svg', 'quiz.webp',
+    'souvenirs.webp', 'toon-tone.webp', 'color.webp', 'sand.webp', 'booth-4.webp', 'quiz.webp',
   ]);
   for (const slide of slides) assert.ok(existsSync('public' + slide.placeholderImage));
   assert.equal(slides[3].href, '#contact');
