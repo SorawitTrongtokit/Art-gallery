@@ -1,15 +1,19 @@
 import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { chaptersBeforeQuestion, choices, questions, resultForAnswers, type Choice } from '../src/lib/personality';
+import { storyChapters, questions, resultForAnswers } from '../public/personality/quiz.mjs';
+
+const choices = ['A', 'B', 'C', 'D'] as const;
+const chaptersBeforeQuestion = new Map(Object.values(storyChapters).map(chapter => [chapter.nextQIdx, chapter]));
+const asset = (path: string) => 'public' + path.split('?')[0];
 
 function resultZone(pattern: string) {
   assert.equal(pattern.length, questions.length);
-  const answers = new Map([...pattern].map((letter, index) => [questions[index].id, letter as Choice] as const));
+  const answers = Object.fromEntries([...pattern].map((letter, index) => [questions[index].id, letter]));
   return resultForAnswers(answers).zoneNo;
 }
 
-test('the museum keeps the 21 questions, four answers and updated story interludes', () => {
+test('the original quiz keeps the 21 questions, four answers and updated story interludes', () => {
   assert.deepEqual(questions.map(question => question.id), Array.from({ length: 21 }, (_, index) => index + 1));
   assert.ok(questions.every(question => choices.every(letter => question.choices[letter].length > 0)));
   assert.deepEqual([...chaptersBeforeQuestion].map(([index, chapter]) => [index, chapter.slides.length]), [
@@ -37,11 +41,11 @@ test('the source scoring leads to all seven exhibition zones and resolves ties w
 
 test('all question illustrations and animated and reduced motion stories exist', () => {
   assert.equal(new Set(questions.map(q => q.image)).size, 21);
-  for (const q of questions) assert.ok(existsSync('public' + q.image), q.image);
+  for (const q of questions) assert.ok(existsSync(asset(q.image)), q.image);
   for (const chapter of chaptersBeforeQuestion.values()) {
     for (const { image } of chapter.slides) {
-      assert.ok(existsSync('public' + image));
-      assert.ok(existsSync('public' + image.replace('.gif', '.webp')));
+      assert.ok(existsSync(asset(image)));
+      assert.ok(existsSync(asset(image).replace('.gif', '.webp')));
     }
   }
 });

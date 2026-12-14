@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3f0dd" />
+  <title>Personality Quiz คุณคือความทรงจำวัยเด็กแบบไหน — INNER CHILD 29</title>
+
+  <!-- ฟอนต์ลายมือเด็กตัวกลม: Fredoka + Mali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <script src="/personality/html2canvas.min.js"></script>
+
+  <style>
+    /* =====================================================
+       INNER CHILD 29 — MOBILE-FIRST EXHIBITION ZINE
+       ออกแบบให้เรียบ จริงใจ สัมผัสกระดาษ และตรงโทนสีโลโก้จริง
+    ===================================================== */
+    :root {
+      /* ธีมสีตรงกับเว็บหลัก art-gallery-pcshspl.vercel.app */
+      --wood: #bd9c7a;
+      --sage: #b7c5be;
+      --rose: #d1b4a7;
+      --bg-main: #f3f0dd;
+      --bg-card: #f0e5da;
+      --bg-muted: #ebdebe;
+      --text-primary: #7d6358;
+      --text-secondary: #654d43;
+      --border-color: #bd9c7a;
+      --accent-dark: #7d6358;
+      --accent-hover: #513b32;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 9999px;
+      --shadow-soft: 0 8px 24px rgba(83, 56, 43, 0.06);
+      --shadow-card: 0 12px 32px rgba(83, 56, 43, 0.1);
+
+      /* Semantic aliases */
+      --paper: var(--bg-main);
+      --paper-desk: var(--bg-muted);
+      --paper-card: var(--bg-card);
+      --paper-soft: var(--bg-muted);
+
+      --ink: var(--accent-hover);
+      --ink-soft: var(--text-secondary);
+      --ink-muted: #8f776c;
+      --hairline: rgba(189, 156, 122, 0.42);
+      --hairline-strong: rgba(189, 156, 122, 0.72);
+
+      /* โทนสีเน้นจากเว็บหลักและหมวดหมู่ 01-07 */
+      --cobalt: var(--accent-dark);
+      --cobalt-dark: var(--accent-hover);
+      --cobalt-soft: rgba(125, 99, 88, 0.12);
+
+      --sky: #1d63b8;
+      --orange: #e67a26;
+      --orange-soft: rgba(230, 122, 38, 0.14);
+      --yellow: #e5a91e;
+      --pink: #e03567;
+      --pink-soft: rgba(224, 53, 103, 0.14);
+
+      /* สีประจำองก์ (ปรับตามองก์ 1 -> 2 -> 3) */
+      --act-color: #1d63b8;
+      --act-wash: rgba(29, 99, 184, 0.14);
+
+      /* สีประจำห้องผลลัพธ์ */
+      --room-color: #d62828;
+      --room-wash: rgba(214, 40, 40, 0.14);
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: 'Fredoka', 'Mali', cursive, sans-serif;
+      --font-sans: 'Mali', cursive, sans-serif;
+      --font-hand: 'Mali', cursive, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background: var(--paper);
+      scroll-behavior: smooth;
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--paper);
+      color: var(--ink);
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* เนื้อกระดาษบาง ๆ แบบสมุดวาดเขียน (แทบไม่รบกวนสายตา) */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ================= LAYOUT FRAME (MOBILE FULL-BLEED / DESKTOP ZINE SHEET) ================= */
+    .app-viewport {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .zine-sheet {
+      width: 100%;
+      min-height: 100svh;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 600px) {
+      html {
+        background: var(--bg-muted);
+      }
+
+      body {
+        background-color: var(--bg-muted);
+        background-image:
+          radial-gradient(circle at 14% 16%, rgba(183, 197, 190, 0.28) 0%, transparent 42%),
+          radial-gradient(circle at 86% 84%, rgba(209, 180, 167, 0.28) 0%, transparent 44%);
+      }
+
+      .app-viewport {
+        justify-content: flex-start;
+        padding: 28px 18px 40px;
+      }
+
+      .zine-sheet {
+        max-width: 468px;
+        min-height: 820px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+      }
+    }
+
+    /* ================= MINIMAL HEADER (ตรงกับแถบบนเว็บหลัก) ================= */
+    .site-header {
+      position: relative;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      padding-top: max(12px, env(safe-area-inset-top));
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(243, 240, 221, 0.94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-name span {
+      color: var(--orange);
+      margin-left: 2px;
+    }
+
+    .header-menu-btn {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      padding: 6px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-menu-btn:active {
+      background: var(--accent-dark);
+      color: var(--bg-main);
+      border-color: var(--accent-dark);
+    }
+
+    .nav-drawer {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--bg-main);
+      border-bottom: 1px solid var(--border-color);
+      border-radius: 0 0 24px 24px;
+      padding: 12px 18px 18px;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-card);
+      z-index: 60;
+    }
+
+    .nav-drawer.open {
+      display: flex;
+      animation: pageIn 0.2s var(--ease-out) both;
+    }
+
+    .nav-drawer a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-drawer a.active {
+      background: var(--accent-dark);
+      color: var(--bg-main);
+      font-weight: 600;
+    }
+
+    /* ================= SCREENS & TRANSITIONS ================= */
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: pageIn 0.38s var(--ease-out) both;
+    }
+
+    .screen.is-leaving {
+      display: flex;
+      animation: pageOut 0.16s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pageOut {
+      from {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+    }
+
+    /* =====================================================
+       1. COVER SCREEN — โปสการ์ดเชิญชมนิทรรศการ (พอดีจอมือถือ 1 หน้า)
+    ===================================================== */
+    .cover-screen {
+      padding: 24px 24px max(32px, env(safe-area-inset-bottom));
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .cover-meta-top {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      background: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    .cover-hero {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0;
+    }
+
+    /* วงฮาล์ฟโทนโทนอบอุ่นด้านหลังโลโก้ */
+    .cover-halftone {
+      position: absolute;
+      width: min(82vw, 326px);
+      height: min(82vw, 326px);
+      border-radius: 50%;
+      background-image: radial-gradient(rgba(189, 156, 122, 0.38) 1.6px, transparent 1.6px);
+      background-size: 8px 8px;
+      -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 74%);
+      mask-image: radial-gradient(circle, #000 52%, transparent 74%);
+      pointer-events: none;
+    }
+
+    .cover-logo {
+      position: relative;
+      z-index: 1;
+      width: min(76vw, 300px);
+      max-height: 36svh;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 10px 22px rgba(83, 56, 43, 0.14));
+    }
+
+    .cover-copy {
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cover-title-en {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 9.2vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .cover-title-en .accent-word {
+      color: #1d63b8;
+      position: relative;
+      display: inline-block;
+    }
+
+    .cover-title-en .accent-word::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 6px;
+      background: rgba(229, 169, 30, 0.48);
+      border-radius: 99px;
+      z-index: -1;
+    }
+
+    .cover-title-th {
+      font-size: clamp(1.16rem, 4.6vw, 1.32rem);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--orange);
+      margin-bottom: 18px;
+    }
+
+    .cover-palette-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cover-palette-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .cover-bottom {
+      width: 100%;
+      max-width: 356px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding-top: 4px;
+    }
+
+    .cover-sublink {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 4px 6px;
+      border-bottom: 1px solid var(--border-color);
+      transition: color 0.18s ease, opacity 0.18s ease;
+    }
+
+    /* =====================================================
+       2. STORY SCREEN — หน้าสมุดภาพทำมือ (แตะตรงไหนก็ได้เพื่อพลิกหน้า)
+    ===================================================== */
+    .story-screen {
+      padding: 18px 22px max(24px, env(safe-area-inset-bottom));
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      gap: 16px;
+    }
+
+    .story-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .story-act-label {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--act-color);
+    }
+
+    .story-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      transition: opacity 0.18s ease;
+    }
+
+    .story-plate {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: transparent;
+      border: none;
+    }
+
+    .story-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .story-plate.fade-in img {
+      animation: softFade 0.4s ease both;
+    }
+
+    @keyframes softFade {
+      from {
+        opacity: 0.4;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .story-caption {
+      font-family: var(--font-hand);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: -8px;
+    }
+
+    .story-prose {
+      font-size: 1.02rem;
+      line-height: 1.92;
+      color: var(--ink);
+      text-align: center;
+      white-space: pre-line;
+      font-weight: 400;
+      padding: 0 4px;
+    }
+
+    .story-cue {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding-top: 12px;
+      border-top: 1px dashed var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .story-cue .cue-arrow {
+      color: var(--act-color);
+      display: inline-block;
+      animation: nudge 1.9s ease-in-out infinite;
+    }
+
+    @keyframes nudge {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      50% {
+        transform: translateX(4px);
+      }
+    }
+
+    /* =====================================================
+       3. QUIZ SCREEN — พอดีมือบนมือถือทุกข้อ ไม่ต้องเลื่อน
+    ===================================================== */
+    .quiz-screen {
+      position: relative;
+    }
+
+    /* แถบความคืบหน้าบางเฉียบแนบขอบบนสุด */
+    .quiz-progress-rail {
+      width: 100%;
+      height: 3.5px;
+      background: var(--bg-muted);
+      flex-shrink: 0;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--act-color);
+      transition: width 0.4s var(--ease-out), background-color 0.35s ease;
+    }
+
+    .quiz-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 20px max(22px, env(safe-area-inset-bottom));
+    }
+
+    .quiz-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      padding: 6px 8px 6px 0;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      touch-action: manipulation;
+    }
+
+    .quiz-act-tag {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--act-color);
+      text-align: right;
+    }
+
+    .q-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .q-stage.anim-next {
+      animation: qNext 0.3s var(--ease-out) both;
+    }
+
+    .q-stage.anim-prev {
+      animation: qPrev 0.3s var(--ease-out) both;
+    }
+
+    .q-stage.anim-out {
+      animation: qOut 0.12s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes qNext {
+      from {
+        opacity: 0;
+        transform: translateX(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes qPrev {
+      from {
+        opacity: 0;
+        transform: translateX(-12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes qOut {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+      }
+    }
+
+    /* กรอบภาพประกอบคำถาม (สัดส่วน 4:3 เท่ากับหน้าเนื้อเรื่องและหน้าผลลัพธ์) */
+    .q-scene-peek {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: none;
+      background: transparent;
+      margin-bottom: 16px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .q-scene-peek img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: 50% 50%;
+      display: block;
+    }
+
+    .q-question {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.54;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 400;
+      line-height: 1.52;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      opacity: 0;
+      box-shadow: var(--shadow-soft);
+      animation: choiceIn 0.28s var(--ease-out) forwards;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .choice-btn:focus {
+      outline: none;
+    }
+
+    .choice-btn:focus-visible {
+      outline: 2px solid var(--act-color);
+      outline-offset: 2px;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.985);
+    }
+
+    .choice-btn.selected,
+    .choice-btn.just-picked {
+      background: var(--act-wash);
+      border-color: var(--act-color);
+    }
+
+    .choice-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--paper-soft);
+      color: var(--ink-soft);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .choice-btn.selected .choice-letter,
+    .choice-btn.just-picked .choice-letter {
+      background: var(--act-color);
+      color: #FFFFFF;
+    }
+
+    @keyframes choiceIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================================================
+       4. LOADING SCREEN — เงียบ อบอุ่น ไม่รก
+    ===================================================== */
+    .loading-screen {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 36px 28px;
+      gap: 16px;
+    }
+
+    .loading-logo {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      animation: breathe 2s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+
+      0%,
+      100% {
+        transform: scale(0.97);
+        opacity: 0.92;
+      }
+
+      50% {
+        transform: scale(1.03);
+        opacity: 1;
+      }
+    }
+
+    .loading-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .loading-sub {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .loading-bar {
+      width: 108px;
+      height: 3px;
+      background: var(--bg-muted);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .loading-bar::after {
+      content: '';
+      display: block;
+      width: 45%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent-dark), var(--orange));
+      animation: slideBar 1.1s ease-in-out infinite;
+    }
+
+    @keyframes slideBar {
+      0% {
+        transform: translateX(-110%);
+      }
+
+      100% {
+        transform: translateX(240%);
+      }
+    }
+
+    /* =====================================================
+       5. RESULT SCREEN — โปสการ์ดที่ระลึกจากนิทรรศการ (เหมาะกับมือถือมาก)
+    ===================================================== */
+    .result-screen {
+      padding: 18px 20px max(28px, env(safe-area-inset-bottom));
+      gap: 18px;
+    }
+
+    .keepsake-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--room-color);
+      border-radius: 24px;
+      padding: 20px 18px 20px;
+      position: relative;
+      box-shadow: var(--shadow-card);
+    }
+
+    .keepsake-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--hairline-strong);
+    }
+
+    .keepsake-brand {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .keepsake-zone {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--room-color);
+      background: var(--room-wash);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    /* ภาพวาดมือประจำห้องที่กลืนเข้ากับเนื้อกระดาษอย่างไร้รอยต่อ */
+    .result-art {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 10px;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .result-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .result-intro {
+      font-family: var(--font-hand);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .result-name-en {
+      font-family: var(--font-display);
+      font-size: 1.92rem;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .result-name-th {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--room-color);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .result-traits {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .trait-pill {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--room-color);
+      background: var(--room-wash);
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    .keepsake-divider {
+      border-top: 1px dashed var(--hairline-strong);
+      margin: 16px -18px;
+    }
+
+    .result-block {
+      margin-bottom: 16px;
+    }
+
+    .result-block:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .result-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--room-color);
+      margin-bottom: 6px;
+    }
+
+    .result-block p {
+      font-size: 0.88rem;
+      line-height: 1.82;
+      color: var(--ink-soft);
+      font-weight: 400;
+    }
+
+    .keepsake-signoff {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .keepsake-signoff-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .keepsake-signoff img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+    }
+
+    .keepsake-signoff span {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--cobalt);
+    }
+
+    .keepsake-signoff small {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    /* ================= BUTTONS (ปุ่มทรงแคปซูลโทนโกโก้ตรงกับเว็บหลัก) ================= */
+    .btn-primary {
+      width: 100%;
+      min-height: 52px;
+      background: var(--accent-dark);
+      color: var(--bg-main);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 14px 22px;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(83, 56, 43, 0.2);
+      transition: transform 0.16s var(--ease-out), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .btn-room {
+      background: var(--room-color);
+      color: #FFFFFF;
+    }
+
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 46px;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      padding: 11px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.985);
+      background: var(--bg-muted);
+    }
+
+    .btn-secondary--accent {
+      color: var(--bg-main);
+      border-color: var(--accent-dark);
+      background: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    /* Desktop hover (ไม่ค้างบนหน้าจอสัมผัส) */
+    @media (hover: hover) and (pointer: fine) {
+      .header-menu-btn:hover {
+        background: var(--accent-dark);
+        color: var(--bg-main);
+        border-color: var(--accent-dark);
+      }
+
+      .nav-drawer a:hover {
+        background: var(--bg-muted);
+        color: var(--accent-hover);
+      }
+
+      .nav-drawer a.active:hover {
+        background: var(--accent-hover);
+        color: var(--bg-main);
+      }
+
+      .cover-sublink:hover {
+        color: var(--accent-hover);
+        opacity: 0.85;
+      }
+
+      .btn-back:hover {
+        color: var(--accent-hover);
+      }
+
+      .choice-btn:hover {
+        border-color: var(--act-color);
+        background: #f5ece2;
+        transform: translateY(-1px);
+      }
+
+      .choice-btn:hover .choice-letter {
+        background: var(--act-color);
+        color: #FFFFFF;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        background: var(--accent-hover);
+      }
+
+      .btn-primary.btn-room:hover {
+        background: var(--room-color);
+        filter: brightness(0.92);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent-dark);
+        background: var(--bg-muted);
+        color: var(--accent-hover);
+      }
+
+      .btn-secondary--accent:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+        color: var(--bg-main);
+      }
+    }
+
+    /* =====================================================
+       IG STORY EXPORT CARD (540x960 @ scale 2 = 1080x1920)
+       โปสเตอร์ตั๋วพิพิธภัณฑ์สะสม อ่านง่ายเต็มตา ลงสตอรี่แล้วเด่นทันที
+    ===================================================== */
+    .story-export-stage {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 540px;
+      height: 960px;
+      background-color: var(--room-color);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 2px, transparent 2px);
+      background-size: 13px 13px;
+      color: #513b32;
+      padding: 22px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      overflow: hidden;
+    }
+
+    .st-topbar {
+      position: relative;
+      z-index: 2;
+      height: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px;
+    }
+
+    .st-museum {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+    }
+
+    .st-zone {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: #513b32;
+      background: #f3f0dd;
+      border: 2px solid #513b32;
+      padding: 5px 16px;
+      border-radius: 99px;
+    }
+
+    .st-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 794px;
+      background: #f3f0dd;
+      border: 2px solid #bd9c7a;
+      border-radius: 28px;
+      box-shadow: 0 12px 32px rgba(83, 56, 43, 0.24);
+      padding: 18px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .st-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #7d6358;
+    }
+
+    .st-art-box {
+      width: 100%;
+      height: 264px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #f3f0dd;
+    }
+
+    .st-photo {
+      width: 100%;
+      height: 100%;
+      background-color: #f3f0dd;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .st-title-block {
+      text-align: center;
+    }
+
+    .st-kicker {
+      font-family: var(--font-hand);
+      font-size: 16px;
+      font-weight: 600;
+      color: #7d6358;
+      margin-bottom: 2px;
+    }
+
+    .st-title-en {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #513b32;
+      margin-bottom: 5px;
+    }
+
+    .st-title-th {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--room-color);
+      margin-bottom: 12px;
+    }
+
+    .st-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .st-tag {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--room-color);
+      background: var(--room-wash);
+      border: 1.8px solid var(--room-color);
+      padding: 5px 18px;
+      border-radius: 99px;
+    }
+
+    .st-perf {
+      position: relative;
+      border-top: 2px dashed rgba(189, 156, 122, 0.7);
+      margin: 4px -24px;
+      height: 2px;
+    }
+
+    .st-perf::before,
+    .st-perf::after {
+      content: '';
+      position: absolute;
+      top: -14px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--room-color);
+      border: 2px solid #bd9c7a;
+    }
+
+    .st-perf::before {
+      left: -15px;
+    }
+
+    .st-perf::after {
+      right: -15px;
+    }
+
+    .st-copy-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .st-section {
+      background: #f0e5da;
+      border: 1px solid #bd9c7a;
+      border-left: 5px solid var(--room-color);
+      border-radius: 16px;
+      padding: 13px 16px;
+    }
+
+    .st-section--meaning {
+      background: var(--room-wash);
+      border-color: rgba(189, 156, 122, 0.5);
+      border-left: 5px solid var(--room-color);
+    }
+
+    .st-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--room-color);
+      margin-bottom: 5px;
+    }
+
+    .st-body {
+      font-size: 17.5px;
+      line-height: 1.56;
+      color: #513b32;
+      font-weight: 400;
+    }
+
+    .st-meaning-body {
+      font-size: 16.5px;
+      line-height: 1.54;
+      color: #654d43;
+      font-weight: 400;
+    }
+
+    .st-footer {
+      position: relative;
+      z-index: 2;
+      height: 58px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px;
+    }
+
+    .st-footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .st-footer-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #f3f0dd;
+      border: 2px solid #513b32;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .st-footer-logo {
+      width: 42px;
+      height: 40px;
+      display: block;
+    }
+
+    .st-footer-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .st-footer-brand {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .st-footer-tag {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .st-footer-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      text-align: right;
+      line-height: 1.45;
+    }
+
+    /* ================= PREVIEW MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(81, 59, 50, 0.42);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 368px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 92svh;
+      box-shadow: var(--shadow-card);
+      transform: translateY(12px);
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      background: var(--paper-soft);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-preview-wrap {
+      width: 100%;
+      background: var(--paper-soft);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-preview-wrap img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 52svh;
+      aspect-ratio: 9 / 16;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(28, 27, 34, 0.16);
+    }
+
+    .modal-hint {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .soon-modal-box {
+      max-width: 320px;
+      text-align: center;
+      align-items: center;
+      padding: 24px 22px 20px;
+      gap: 10px;
+    }
+
+    .soon-modal-logo {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .soon-modal-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .soon-modal-desc {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app-viewport">
+    <div class="zine-sheet">
+
+      <!-- ================= HEADER ================= -->
+      <header class="site-header">
+        <a href="#" class="brand" id="brandHome" aria-label="กลับหน้าแรก">
+          <img src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.src='/personality/logo.jpg';" />
+          <span class="brand-name">INNER CHILD<span>29</span></span>
+        </a>
+
+        <button class="header-menu-btn" id="menuToggle" type="button" aria-label="เปิดเมนูนิทรรศการ">
+          <span>เมนู</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+
+        <nav class="nav-drawer" id="navLinks">
+          <a href="/">นิทรรศการ</a>
+          <a href="#" class="active" id="navCurrentQuiz">แบบทดสอบบุคลิกภาพ</a>
+        </nav>
+      </header>
+
+      <!-- ================= 1. หน้าเริ่มต้น ================= -->
+      <section class="screen cover-screen active" id="screen-cover">
+        <div class="cover-meta-top">นิทรรศการศิลปะ ม.6 รุ่น 29</div>
+
+        <div class="cover-hero">
+          <div class="cover-halftone" aria-hidden="true"></div>
+          <img class="cover-logo" src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.src='/personality/logo.jpg';" />
+        </div>
+
+        <div class="cover-copy">
+          <h1 class="cover-title-en">Personality <span class="accent-word">Quiz</span></h1>
+          <p class="cover-title-th">คุณคือความทรงจำวัยเด็กแบบไหน</p>
+          <div class="cover-palette-dots" aria-hidden="true">
+            <span style="background:#d62828"></span>
+            <span style="background:#e67a26"></span>
+            <span style="background:#e5a91e"></span>
+            <span style="background:#2d9b34"></span>
+            <span style="background:#1d63b8"></span>
+            <span style="background:#7b2cbf"></span>
+            <span style="background:#e03567"></span>
+          </div>
+        </div>
+
+        <div class="cover-bottom">
+          <button class="btn-secondary" id="resume" data-resume style="display:none" type="button"></button>
+          <button class="btn-primary" id="btnStart" data-start type="button">เปิดกล่องความทรงจำ</button>
+          <a href="/room" class="cover-sublink">
+            เข้าชมผลงานนิทรรศการ INNER CHILD 29
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= 2. หน้าเนื้อเรื่องคั่นองก์ ================= -->
+      <section class="screen story-screen" id="screen-story" role="button" tabindex="0">
+        <div class="story-top">
+          <span class="story-act-label" id="storyAct">The Discovery</span>
+        </div>
+
+        <div class="story-body" id="storyContent">
+          <div class="story-plate" id="storyFrame">
+            <img id="storyImg" src="/personality/story/story-1-1.gif?v=4" alt="ภาพประกอบเนื้อเรื่อง" />
+          </div>
+          <div class="story-caption" id="storyCaption"></div>
+          <p class="story-prose" id="storyText"></p>
+        </div>
+
+        <div class="story-cue">
+          <span id="storyTapHint">แตะหน้าจอเพื่ออ่านต่อ</span>
+        </div>
+      </section>
+
+      <!-- ================= 3. หน้าแบบทดสอบ 21 ข้อ ================= -->
+      <section class="screen quiz-screen" id="screen-quiz">
+        <div class="quiz-progress-rail">
+          <div class="quiz-progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="quiz-inner">
+          <div class="quiz-bar">
+            <button class="btn-back" id="btnBack" type="button">ย้อนกลับ</button>
+            <span class="quiz-act-tag" id="questionScene">The Discovery</span>
+          </div>
+
+          <div class="q-stage" id="qStage">
+            <div class="q-scene-peek" id="questionFrame">
+              <img id="questionImg" src="/personality/questions/q-1.png?v=2" alt="ฉากประกอบคำถาม" />
+            </div>
+
+            <h2 class="q-question" id="questionText"></h2>
+            <div class="choices-list" id="choicesList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. หน้ากำลังเปิดประตูห้อง ================= -->
+      <section class="screen loading-screen" id="screen-loading">
+        <img class="loading-logo" src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.src='/personality/logo.jpg';" />
+        <h2 class="loading-title">กำลังหาห้องของคุณ</h2>
+        <p class="loading-sub">กำลังรวมคำตอบทั้ง 21 ข้อ</p>
+        <div class="loading-bar" aria-hidden="true"></div>
+      </section>
+
+      <!-- ================= 5. หน้าผลลัพธ์ (โปสการ์ดสะสม) ================= -->
+      <section class="screen result-screen" id="screen-result">
+        <div class="keepsake-card">
+          <div class="keepsake-head">
+            <span class="keepsake-brand">Personality Quiz</span>
+            <span class="keepsake-zone" id="resZoneText">Zone 01</span>
+          </div>
+
+          <div class="result-art">
+            <img id="resImg" src="/personality/room-H.png" alt="ภาพประจำห้องของคุณ" />
+          </div>
+
+          <div class="result-intro">ห้องของคุณคือ</div>
+          <h2 class="result-name-en" id="resRoomName">Hugs of Memories</h2>
+          <p class="result-name-th" id="resRoomSub">อ้อมกอดแห่งความทรงจำ</p>
+          <div class="result-traits" id="resTraits"></div>
+
+          <div class="keepsake-divider" aria-hidden="true"></div>
+
+          <div class="result-block">
+            <span class="result-label">ลักษณะของคุณ</span>
+            <p id="resPersonality"></p>
+          </div>
+
+          <div class="result-block">
+            <span class="result-label">เกี่ยวกับห้องนี้</span>
+            <p id="resMeaning"></p>
+          </div>
+
+          <div class="keepsake-signoff">
+            <div class="keepsake-signoff-left">
+              <img src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.src='/personality/logo.jpg';" />
+              <span>INNER CHILD 29</span>
+            </div>
+            <small>นิทรรศการศิลปะ ม.6/2569</small>
+          </div>
+        </div>
+
+        <div class="actions-stack">
+          <button class="btn-primary btn-room" id="btnGenerateStory" type="button">บันทึกการ์ดลงสตอรี่</button>
+          <div class="actions-row">
+            <a href="/room" id="galleryLink" class="btn-secondary btn-secondary--accent">ชมนิทรรศการ</a>
+            <button class="btn-secondary" id="btnRestart" type="button">เล่นอีกครั้ง</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ================= การ์ดส่งออกลง IG STORY 9:16 (ซ่อนนอกจอ) ================= -->
+  <div class="story-export-stage" id="storyExportNode" aria-hidden="true">
+    <div class="st-topbar">
+      <span class="st-museum">Personality Quiz</span>
+      <span class="st-zone" id="stZoneText">Zone 01</span>
+    </div>
+
+    <div class="st-card">
+      <div class="st-card-meta">
+        <span>EXHIBITION KEEPSAKE</span>
+        <span id="stCardNo">NO. 01 / 07</span>
+      </div>
+
+      <div class="st-art-box">
+        <div class="st-photo" id="stPhoto"></div>
+      </div>
+
+      <div class="st-title-block">
+        <div class="st-kicker">ห้องของคุณคือ</div>
+        <div class="st-title-en" id="stTitleEn">Hugs of Memories</div>
+        <div class="st-title-th" id="stTitleTh">อ้อมกอดแห่งความทรงจำ</div>
+        <div class="st-tags" id="stTags"></div>
+      </div>
+
+      <div class="st-perf"></div>
+
+      <div class="st-copy-stack">
+        <div class="st-section">
+          <div class="st-label">ลักษณะของคุณ</div>
+          <p class="st-body" id="stPersonality"></p>
+        </div>
+
+        <div class="st-section st-section--meaning">
+          <div class="st-label">เกี่ยวกับห้องนี้</div>
+          <p class="st-meaning-body" id="stMeaning"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="st-footer">
+      <div class="st-footer-left">
+        <div class="st-footer-badge">
+          <img class="st-footer-logo" src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.style.display='none';" />
+        </div>
+        <div class="st-footer-text">
+          <span class="st-footer-brand">INNER CHILD 29</span>
+          <span class="st-footer-tag">แบบทดสอบบุคลิกภาพ</span>
+        </div>
+      </div>
+      <span class="st-footer-sub">นิทรรศการศิลปะ ม.6/2569<br />เร็ว ๆ นี้</span>
+    </div>
+  </div>
+
+  <!-- ================= หน้าต่างพรีวิวการ์ดสตอรี่ ================= -->
+  <div class="modal-backdrop" id="storyModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span class="modal-title">การ์ดความทรงจำของคุณ</span>
+        <button class="modal-close" id="btnCloseModal" type="button" aria-label="ปิดหน้าต่าง">×</button>
+      </div>
+
+      <div class="modal-preview-wrap">
+        <img id="storyPreviewImg" src="" alt="การ์ดผลลัพธ์สำหรับลงสตอรี่" />
+      </div>
+
+      <p class="modal-hint">กดค้างที่รูปเพื่อบันทึกลงคลังภาพ หรือกดปุ่มด้านล่าง</p>
+
+      <button class="btn-primary btn-room" id="btnDownloadStory" type="button">บันทึกรูปลงเครื่อง</button>
+      <button class="btn-secondary" id="btnShareStory" type="button" style="display: none;">แชร์รูปนี้</button>
+    </div>
+  </div>
+
+  <!-- ================= หน้าต่างแจ้งเตือนนิทรรศการยังไม่เปิด ================= -->
+  <div class="modal-backdrop" id="exhibitionModal">
+    <div class="modal-box soon-modal-box">
+      <img class="soon-modal-logo" src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.src='/personality/logo.jpg';" />
+      <p class="soon-modal-title">นิทรรศการยังไม่เปิด</p>
+      <p class="soon-modal-desc">อดใจรอก่อนนะ</p>
+      <button class="btn-primary" id="btnCloseSoonModal" type="button">ตกลง</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { questions, storyChapters, interludeBeforeQIdx, resultForAnswers } from '/personality/quiz.mjs';
+    /* =====================================================
+       HEADER MENU DRAWER
+    ===================================================== */
+    const galleryLinks = __GALLERY_LINKS__;
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navLinks.classList.toggle('open');
+    });
+
+    document.getElementById('navCurrentQuiz').addEventListener('click', (e) => {
+      e.preventDefault();
+      navLinks.classList.remove('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && e.target !== menuToggle) {
+        navLinks.classList.remove('open');
+      }
+    });
+
+    function replayAnim(el, cls) {
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+    }
+
+    function clearFocus() {
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+    }
+
+    // ภาพสำรองสะอาด ๆ กรณีไฟล์ภาพในโฟลเดอร์ /personality/ ยังไม่ได้อัปโหลดขึ้นเซิร์ฟเวอร์
+    function makePaperPlaceholder(title, subtitle, accentColor = '#0D47E8') {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <defs>
+            <pattern id="p" width="12" height="12" patternUnits="userSpaceOnUse">
+              <circle cx="2.5" cy="2.5" r="1.4" fill="${accentColor}" fill-opacity="0.16"/>
+            </pattern>
+          </defs>
+          <rect width="800" height="500" fill="#f3f0dd"/>
+          <circle cx="400" cy="250" r="180" fill="url(#p)"/>
+          <text x="400" y="242" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="26" fill="#513b32">${title}</text>
+          <text x="400" y="280" text-anchor="middle" font-family="sans-serif" font-weight="500" font-size="16" fill="${accentColor}">${subtitle}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+    }
+
+    function setSafeImage(imgEl, src, title, subtitle, color) {
+      if (imgEl.dataset.currentSrc === src && imgEl.complete && imgEl.naturalWidth > 0) {
+        return;
+      }
+      imgEl.dataset.currentSrc = src;
+      imgEl.onerror = null;
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = makePaperPlaceholder(title, subtitle, color);
+      };
+      imgEl.src = src;
+    }
+
+    // โหลดไฟล์ GIF เนื้อเรื่องไว้ล่วงหน้าเพื่อไม่ให้สะดุดตอนเปิดหน้า
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) [
+      '/personality/story/story-1-1.gif?v=4',
+      '/personality/story/story-1-2.gif?v=4',
+      '/personality/story/story-1-3.gif?v=4',
+      '/personality/story/story-2-1.gif?v=4',
+      '/personality/story/Wave.gif?v=4',
+      '/personality/story/story-3-1.gif?v=4',
+      '/personality/story/story-3-2.gif?v=4',
+      '/personality/story/Bed.gif?v=4'
+    ].forEach(src => {
+      const pre = new Image();
+      pre.src = src;
+    });
+
+    /* =====================================================
+       ธีมสีประจำ 3 องก์ (อ้างอิงโทนสีจริงของโลโก้ INNER CHILD 29)
+    ===================================================== */
+    const actThemes = {
+      1: { color: '#1d63b8', wash: 'rgba(29, 99, 184, 0.14)' },
+      2: { color: '#e67a26', wash: 'rgba(230, 122, 38, 0.15)' },
+      3: { color: '#e03567', wash: 'rgba(224, 53, 103, 0.14)' }
+    };
+
+    function applyActTheme(actNo) {
+      const t = actThemes[actNo] || actThemes[1];
+      document.documentElement.style.setProperty('--act-color', t.color);
+      document.documentElement.style.setProperty('--act-wash', t.wash);
+    }
+
+    /* =====================================================
+       1. เนื้อเรื่องคั่นแต่ละองก์ (Story Chapters — ใช้ไฟล์ GIF ทั้งหมด)
+    ===================================================== */
+    /* =====================================================
+       5. STATE & FLOW CONTROLLER
+    ===================================================== */
+    let currentScreenName = 'cover';
+    let activeStoryChapter = storyChapters.act1;
+    let currentStoryIdx = 0;
+    let currentQIdx = 0;
+    let userAnswers = {};
+    let currentResult = null;
+    function setTransitioning(busy) {
+      document.body.setAttribute('aria-busy', String(busy));
+    }
+    let resultTimerId = null;
+    let generatedStoryDataUrl = null;
+    let generatedStoryBlob = null;
+
+    const screens = {
+      cover: document.getElementById('screen-cover'),
+      story: document.getElementById('screen-story'),
+      quiz: document.getElementById('screen-quiz'),
+      loading: document.getElementById('screen-loading'),
+      result: document.getElementById('screen-result')
+    };
+
+    function switchScreen(nextName, onBeforeEnter) {
+      if (document.body.getAttribute('aria-busy') === 'true' || currentScreenName === nextName) return;
+      setTransitioning(true);
+      navLinks.classList.remove('open');
+      clearFocus();
+
+      const prevEl = screens[currentScreenName];
+      const nextEl = screens[nextName];
+
+      prevEl.classList.remove('active');
+      prevEl.classList.add('is-leaving');
+
+      setTimeout(() => {
+        prevEl.classList.remove('is-leaving');
+        if (typeof onBeforeEnter === 'function') onBeforeEnter();
+        currentScreenName = nextName;
+        nextEl.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        setTimeout(() => { setTransitioning(false); }, 190);
+      }, 160);
+    }
+
+    function openStoryChapter(chapterKey) {
+      activeStoryChapter = storyChapters[chapterKey];
+      currentStoryIdx = 0;
+      applyActTheme(activeStoryChapter.actNo);
+      const content = document.getElementById('storyContent');
+      content.style.opacity = '1';
+      switchScreen('story', () => renderStorySlide());
+    }
+
+    const resume = document.getElementById('resume');
+    const saveKey = 'little-museum:d744bad';
+    function updateProgress(pattern) {
+      const pending = pattern.length > 0 && pattern.length < questions.length;
+      resume.style.display = pending ? '' : 'none';
+      resume.textContent = 'ทำต่อข้อที่ ' + (pattern.length + 1);
+      try {
+        if (pending) sessionStorage.setItem(saveKey, pattern);
+        else sessionStorage.removeItem(saveKey);
+      } catch {}
+    }
+    try {
+      const saved = sessionStorage.getItem(saveKey);
+      if (saved && saved.length < questions.length && /^[ABCD]+$/.test(saved)) {
+        [...saved].forEach((letter, i) => userAnswers[i + 1] = letter);
+        updateProgress(saved);
+      }
+    } catch {}
+    resume.addEventListener('click', () => {
+      if (document.body.getAttribute('aria-busy') === 'true') return;
+      currentQIdx = Object.keys(userAnswers).length;
+      const interlude = interludeBeforeQIdx[currentQIdx];
+      if (interlude) openStoryChapter(interlude);
+      else switchScreen('quiz', () => renderQuestion());
+    });
+
+    document.getElementById('btnStart').addEventListener('click', () => {
+      openStoryChapter('act1');
+    });
+
+    function renderStorySlide() {
+      const slides = activeStoryChapter.slides;
+      const slide = slides[currentStoryIdx];
+      applyActTheme(activeStoryChapter.actNo);
+
+      document.getElementById('storyAct').textContent = activeStoryChapter.actLabel;
+      document.getElementById('storyCaption').textContent = slide.caption;
+      document.getElementById('storyText').textContent = slide.text;
+
+      const isLast = currentStoryIdx === slides.length - 1;
+      document.getElementById('storyTapHint').textContent = isLast
+        ? 'แตะหน้าจอเพื่อเข้าสู่คำถาม'
+        : 'แตะหน้าจอเพื่ออ่านต่อ';
+
+      const storyFrame = document.getElementById('storyFrame');
+      const storyImg = document.getElementById('storyImg');
+      const actTheme = actThemes[activeStoryChapter.actNo] || actThemes[1];
+      if (slide.image) {
+        storyFrame.style.display = '';
+        setSafeImage(storyImg, reduced ? slide.image.replace('.gif', '.webp') : slide.image, activeStoryChapter.actLabel, slide.caption, actTheme.color);
+      } else {
+        storyFrame.style.display = 'none';
+      }
+
+      replayAnim(document.getElementById('storyFrame'), 'fade-in');
+    }
+
+    screens.story.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        screens.story.click();
+      }
+    });
+    screens.story.addEventListener('click', () => {
+      if (document.body.getAttribute('aria-busy') === 'true') return;
+      currentStoryIdx++;
+
+      if (currentStoryIdx < activeStoryChapter.slides.length) {
+        setTransitioning(true);
+        const content = document.getElementById('storyContent');
+        content.style.opacity = '0';
+
+        setTimeout(() => {
+          renderStorySlide();
+          content.style.opacity = '1';
+          setTimeout(() => { setTransitioning(false); }, 160);
+        }, 160);
+      } else {
+        currentQIdx = activeStoryChapter.nextQIdx;
+        if (currentQIdx === 0) {
+          userAnswers = {};
+          updateProgress('');
+        }
+        switchScreen('quiz', () => renderQuestion('next'));
+      }
+    });
+
+    function renderQuestion(direction = 'next') {
+      clearFocus();
+
+      if (currentQIdx < 0) currentQIdx = 0;
+      if (currentQIdx >= questions.length) {
+        processResult();
+        return;
+      }
+
+      const q = questions[currentQIdx];
+      const total = questions.length;
+      const theme = actThemes[q.actNo] || actThemes[1];
+      applyActTheme(q.actNo);
+
+      document.getElementById('progressFill').style.width = `${((currentQIdx + 1) / total) * 100}%`;
+      document.getElementById('btnBack').textContent = currentQIdx === 0 ? 'หน้าแรก' : 'ย้อนกลับ';
+      document.getElementById('questionScene').textContent = q.scene;
+      document.getElementById('questionText').textContent = q.text;
+
+      const qFrame = document.getElementById('questionFrame');
+      const qImg = document.getElementById('questionImg');
+      if (q.image) {
+        qFrame.style.display = '';
+        setSafeImage(qImg, q.image, q.scene, `คำถามข้อที่ ${q.id}`, theme.color);
+      } else {
+        qFrame.style.display = 'none';
+      }
+
+      const choicesList = document.getElementById('choicesList');
+      choicesList.style.pointerEvents = 'auto';
+      choicesList.innerHTML = '';
+
+      ['A', 'B', 'C', 'D'].forEach((letter, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.style.animationDelay = `${0.02 + idx * 0.035}s`;
+
+        if (userAnswers[q.id] === letter) {
+          btn.classList.add('selected');
+        }
+
+        btn.innerHTML = `<span class="choice-letter">${letter}</span><span>${q.choices[letter]}</span>`;
+        btn.addEventListener('click', () => handleSelectAnswer(q.id, letter, btn));
+        choicesList.appendChild(btn);
+      });
+
+      const qStage = document.getElementById('qStage');
+      qStage.classList.remove('anim-out', 'anim-next', 'anim-prev');
+      void qStage.offsetWidth;
+      qStage.classList.add(direction === 'prev' ? 'anim-prev' : 'anim-next');
+    }
+
+    function handleSelectAnswer(questionId, letter, clickedBtn) {
+      if (document.body.getAttribute('aria-busy') === 'true') return;
+      setTransitioning(true);
+
+      const choicesList = document.getElementById('choicesList');
+      choicesList.style.pointerEvents = 'none';
+      clickedBtn.blur();
+      clearFocus();
+
+      userAnswers[questionId] = letter;
+      updateProgress(Object.values(userAnswers).join(''));
+
+      choicesList.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected', 'just-picked'));
+      clickedBtn.classList.add('just-picked');
+
+      setTimeout(() => {
+        currentQIdx++;
+        if (currentQIdx < questions.length) {
+          const interludeKey = interludeBeforeQIdx[currentQIdx];
+          if (interludeKey) {
+            setTransitioning(false);
+            openStoryChapter(interludeKey);
+          } else {
+            const qStage = document.getElementById('qStage');
+            qStage.classList.add('anim-out');
+            setTimeout(() => {
+              renderQuestion('next');
+              setTimeout(() => { setTransitioning(false); }, 140);
+            }, 125);
+          }
+        } else {
+          setTransitioning(false);
+          processResult();
+        }
+      }, 130);
+    }
+
+    document.getElementById('btnBack').addEventListener('click', () => {
+      if (document.body.getAttribute('aria-busy') === 'true') return;
+      clearFocus();
+
+      if (currentQIdx > 0) {
+        setTransitioning(true);
+        const qStage = document.getElementById('qStage');
+        qStage.classList.add('anim-out');
+        setTimeout(() => {
+          currentQIdx--;
+          renderQuestion('prev');
+          setTimeout(() => { setTransitioning(false); }, 140);
+        }, 125);
+      } else {
+        switchScreen('cover');
+      }
+    });
+
+    // ประมวลผลคะแนน 7 ห้อง -> แสดงห้องที่ชนะ 1 ห้อง (กรณีคะแนนเท่ากัน ตัดสินด้วย hash คำตอบทั้ง 21 ข้อแบบยุติธรรมทุกหมวด)
+    function processResult() {
+      if (resultTimerId) {
+        clearTimeout(resultTimerId);
+        resultTimerId = null;
+      }
+
+      currentResult = resultForAnswers(userAnswers);
+      generatedStoryDataUrl = null;
+      generatedStoryBlob = null;
+
+      switchScreen('loading');
+
+      resultTimerId = setTimeout(() => {
+        resultTimerId = null;
+        if (currentScreenName !== 'loading' || !currentResult) return;
+        document.documentElement.style.setProperty('--room-color', currentResult.color);
+        document.documentElement.style.setProperty('--room-wash', currentResult.wash);
+
+        switchScreen('result', () => {
+          document.getElementById('resZoneText').textContent = `Zone ${currentResult.zoneNo}`;
+          document.getElementById('resRoomName').textContent = currentResult.name;
+          document.getElementById('resRoomSub').textContent = currentResult.subtitle;
+          document.getElementById('resPersonality').textContent = currentResult.personality;
+          document.getElementById('resMeaning').textContent = currentResult.meaning;
+          setSafeImage(
+            document.getElementById('resImg'),
+            currentResult.image,
+            currentResult.name,
+            currentResult.subtitle,
+            currentResult.color
+          );
+
+          document.getElementById('resTraits').innerHTML = currentResult.traits
+            .map(t => `<span class="trait-pill">${t}</span>`)
+            .join('');
+
+          document.getElementById('galleryLink').href = galleryLinks[currentResult.zoneNo] || '/room';
+          populateStoryTemplate(currentResult);
+        });
+      }, 1150);
+    }
+
+      function populateStoryTemplate(res) {
+        const exportNode = document.getElementById('storyExportNode');
+        exportNode.style.setProperty('--room-color', res.color);
+        exportNode.style.setProperty('--room-wash', res.wash);
+
+        document.getElementById('stZoneText').textContent = `Zone ${res.zoneNo}`;
+        document.getElementById('stCardNo').textContent = `NO. ${res.zoneNo} / 07`;
+        document.getElementById('stTitleEn').textContent = res.name;
+        document.getElementById('stTitleTh').textContent = res.subtitle;
+        document.getElementById('stPersonality').textContent = res.personality;
+        document.getElementById('stMeaning').textContent = res.meaning;
+        document.getElementById('stTags').innerHTML = res.traits
+          .map(t => `<span class="st-tag">${t}</span>`)
+          .join('');
+
+        document.getElementById('stPhoto').style.backgroundImage = `url("${res.image}")`;
+      }
+
+      /* =====================================================
+         6. EXPORT การ์ดสตอรี่ 9:16
+      ===================================================== */
+      const storyModal = document.getElementById('storyModal');
+      const storyPreviewImg = document.getElementById('storyPreviewImg');
+      const btnShareStory = document.getElementById('btnShareStory');
+
+      document.getElementById('btnGenerateStory').addEventListener('click', async () => {
+        if (!currentResult) return;
+        if (typeof html2canvas !== 'function') {
+          alert('ไม่สามารถโหลดตัวสร้างรูปได้ในขณะนี้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง');
+          return;
+        }
+        const btn = document.getElementById('btnGenerateStory');
+        btn.textContent = 'กำลังจัดทำการ์ด...';
+        btn.disabled = true;
+
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+
+          // รอให้รูปประจำห้องโหลดเสร็จก่อนแคปภาพ
+          await new Promise(resolve => {
+            const preload = new Image();
+            preload.onload = resolve;
+            preload.onerror = resolve;
+            preload.src = currentResult.image;
+          });
+
+          const node = document.getElementById('storyExportNode');
+          const canvas = await html2canvas(node, {
+            scale: 2,
+            width: 540,
+            height: 960,
+            backgroundColor: currentResult.color,
+            useCORS: true,
+            logging: false
+          });
+
+          generatedStoryDataUrl = canvas.toDataURL('image/png');
+          storyPreviewImg.src = generatedStoryDataUrl;
+
+          generatedStoryBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+          const fileName = `inner-child-29-zone-${currentResult.zoneNo}.png`;
+          const shareFile = generatedStoryBlob ? new File([generatedStoryBlob], fileName, { type: 'image/png' }) : null;
+
+          if (shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) {
+            btnShareStory.style.display = 'inline-flex';
+          } else {
+            btnShareStory.style.display = 'none';
+          }
+
+          storyModal.classList.add('open');
+        } catch (err) {
+          alert('ยังสร้างรูปไม่สำเร็จ ลองกดใหม่อีกครั้งนะครับ');
+          console.error(err);
+        } finally {
+          btn.textContent = 'บันทึกการ์ดลงสตอรี่';
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('btnDownloadStory').addEventListener('click', () => {
+        if (!generatedStoryDataUrl || !currentResult) return;
+        const link = document.createElement('a');
+        link.download = `inner-child-29-zone-${currentResult.zoneNo}.png`;
+        link.href = generatedStoryDataUrl;
+        link.click();
+      });
+
+      btnShareStory.addEventListener('click', async () => {
+        if (!generatedStoryBlob || !currentResult) return;
+        const file = new File(
+          [generatedStoryBlob],
+          `inner-child-29-zone-${currentResult.zoneNo}.png`,
+          { type: 'image/png' }
+        );
+        try {
+          await navigator.share({
+            files: [file],
+            title: `INNER CHILD 29, ${currentResult.name}`,
+            text: `ห้องของคุณคือ ${currentResult.name} จากนิทรรศการ INNER CHILD 29`
+          });
+        } catch (e) { }
+      });
+
+      document.getElementById('btnCloseModal').addEventListener('click', () => {
+        storyModal.classList.remove('open');
+      });
+      storyModal.addEventListener('click', (e) => {
+        if (e.target === storyModal) storyModal.classList.remove('open');
+      });
+
+      const exhibitionModal = document.getElementById('exhibitionModal');
+      document.querySelectorAll('[data-exhibition-soon]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          navLinks.classList.remove('open');
+          exhibitionModal.classList.add('open');
+        });
+      });
+      document.getElementById('btnCloseSoonModal').addEventListener('click', () => {
+        exhibitionModal.classList.remove('open');
+      });
+      exhibitionModal.addEventListener('click', (e) => {
+        if (e.target === exhibitionModal) exhibitionModal.classList.remove('open');
+      });
+
+      document.getElementById('brandHome').addEventListener('click', (e) => {
+        e.preventDefault();
+        if (resultTimerId) {
+          clearTimeout(resultTimerId);
+          resultTimerId = null;
+        }
+        navLinks.classList.remove('open');
+        storyModal.classList.remove('open');
+        exhibitionModal.classList.remove('open');
+        applyActTheme(1);
+        if (currentScreenName === 'cover') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          switchScreen('cover');
+        }
+      });
+
+      document.getElementById('btnRestart').addEventListener('click', () => {
+        if (resultTimerId) {
+          clearTimeout(resultTimerId);
+          resultTimerId = null;
+        }
+        activeStoryChapter = storyChapters.act1;
+        currentStoryIdx = 0;
+        currentQIdx = 0;
+        userAnswers = {};
+        currentResult = null;
+        applyActTheme(1);
+        switchScreen('cover');
+      });
+  </script>
+</body>
+
+</html>

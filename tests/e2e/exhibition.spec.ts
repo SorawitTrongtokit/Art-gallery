@@ -373,14 +373,23 @@ test('admin can lock the exhibition and keep the quiz public and release visitor
 test('quiz progress survives a refresh in this tab', async ({ page }) => {
   await page.goto('/personality');
   await page.locator('[data-start]').click();
-  for (let i = 0; i < 3; i++) await page.locator('[data-story-next]').click();
-  await page.locator('[data-choice="B"]').click();
-  await expect(page.locator('[data-question-count]')).toHaveText('2 / 21');
+  const ready = () => expect(page.locator('body')).toHaveAttribute('aria-busy', 'false');
+  const next = page.locator('#storyContent');
+  for (let i = 0; i < 3; i++) {
+    await ready();
+    await next.click();
+    if (i < 2) await expect(page.locator('#storyImg')).toHaveAttribute('src', new RegExp('story-1-' + (i + 2)));
+  }
+  await ready();
+  await page.locator('.choice-btn').nth(1).click();
+  const second = page.locator('#questionImg');
+  await expect(second).toHaveAttribute('src', /q-2\.png/);
   await page.reload();
   await page.locator('[data-resume]').click();
-  await expect(page.locator('[data-question-count]')).toHaveText('2 / 21');
-  await page.locator('[data-question-back]').click();
-  await expect(page.locator('[data-choice="B"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(second).toHaveAttribute('src', /q-2\.png/);
+  await ready();
+  await page.locator('#btnBack').click();
+  await expect(page.locator('.choice-btn').nth(1)).toHaveClass(/selected/);
 });
 
 test('opening preview is skippable and leaves the lock unchanged', async ({ page, request }) => {
