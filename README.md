@@ -70,3 +70,13 @@ npm run build
 4. ตรวจหน้าแรก ห้อง แกลเลอรีทั้ง 7 หมวด ลิงก์เก่า และการล็อกอิน สำรองฐานข้อมูลและไฟล์ใน Storage แยกกัน
 
 [Supabase local development](https://supabase.com/docs/guides/local-development) · [Vercel staged deployment](https://vercel.com/docs/cli/deploy#skip-domain) · [Supabase backups](https://supabase.com/docs/guides/platform/backups)
+
+## วันเปิดนิทรรศการ
+
+หลังใช้ migration exhibition_access ค่าเริ่มต้นคือเปิด ที่หน้า /admin แอดมินเลือก “ล็อกเว็บไซต์” และยืนยันได้ ผู้ชมที่เข้ามาใหม่จะเห็นหน้ารอ ส่วนหน้าที่เปิดค้างจะตรวจทุก 30 วินาทีเมื่อแท็บทำงานอยู่ เมื่อแอดมินกด “เปิดเว็บไซต์” หน้ารอจะกลับไปยังลิงก์เดิมโดยอัตโนมัติ (ตรวจทุก 6 วินาที) ไม่มีการเปิดตามเวลา ดูตัวอย่างได้ที่ /waiting
+
+การล็อกครอบคลุมเส้นทางเว็บสำหรับผู้ชม รวมถึง /media และ /feedback ส่วนไฟล์ static ที่เผยแพร่แล้ว ข้อมูลที่ดาวน์โหลดไป และสิทธิ์เข้าถึง Supabase โดยตรงยังคงเดิม
+
+## Personality Quiz
+
+หน้า /personality ใช้เนื้อหา ภาพคำถาม ภาพเคลื่อนไหว และวิธีคิดคะแนนจาก [worakeaw/personal](https://github.com/worakeaw/personal/tree/d744badff439900615a53f551edc7dec63ee5c1e) พร้อมภาพนิ่งสำหรับผู้ที่ตั้งค่าลดการเคลื่อนไหว

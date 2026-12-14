@@ -2,8 +2,26 @@
 import AdminLayout from '../../components/AdminLayout.astro';
 import { missingArtworkFields } from '../../lib/catalog';
 import { editingArtwork, entries, publicCategories } from '../../lib/server/catalog';
+import { sameOrigin } from '../../lib/server/auth';
+import { z } from 'zod';
 const admin = Astro.locals.admin!;
-const [records, categories] = await Promise.all([entries(admin.client, 'artwork'), publicCategories()]);
+let accessError = '';
+if (Astro.request.method === 'POST') {
+  if (!sameOrigin(Astro.request, Astro.url)) return new Response(null, { status: 403 });
+  const form = await Astro.request.formData();
+  const revision = z.uuid().safeParse(form.get('revision'));
+  const action = form.get('action');
+  if (!revision.success || (action !== 'open' && action !== 'lock')) return new Response(null, { status: 400 });
+  const { data, error } = await admin.client.from('exhibition_access')
+    .update({ is_open: action === 'open', revision: crypto.randomUUID() })
+    .eq('revision', revision.data).select('is_open').maybeSingle();
+  if (data && !error) return Astro.redirect('/admin', 303);
+  accessError = error ? 'บันทึกไม่สำเร็จ กรุณาลองใหม่' : 'สถานะเปลี่ยนไปแล้ว โปรดตรวจสอบอีกครั้ง';
+}
+const [records, categories, { data: access }] = await Promise.all([
+  entries(admin.client, 'artwork'), publicCategories(),
+  admin.client.from('exhibition_access').select('is_open,revision').single(),
+]);
 const active = records.filter((record) => !record.archived_at).map((record) => ({
   record, artwork: editingArtwork(record),
 }));
@@ -18,6 +36,21 @@ const stats = [
   <div class="button-group" slot="actions">
     <a href="/admin/import" class="button secondary">นำเข้าเป็นชุด</a><a href="/admin/works/new" class="button">เพิ่มผลงาน</a>
   </div>
+  <section class="panel opening-panel">
+    <div>
+      <h2>การเข้าชมเว็บไซต์</h2>
+      <p role="status">{!access ? 'อ่านสถานะไม่ได้' : access.is_open ? 'เปิดให้เข้าชมอยู่' : 'ล็อกอยู่ · ผู้ชมจะเห็นหน้ารอจนกว่าจะกดเปิด'}</p>
+      {accessError && <p role="alert">{accessError}</p>}
+    </div>
+    <div class="button-group">
+      <a class="button secondary" target="_blank" href="/waiting">ดูตัวอย่างหน้ารอ</a>
+      {access && <form method="post" id="opening-form">
+        <input type="hidden" name="revision" value={access.revision} />
+        <input type="hidden" name="action" value={access.is_open ? 'lock' : 'open'} />
+        <button class="button" type="submit">{access.is_open ? 'ล็อกเว็บไซต์' : 'เปิดเว็บไซต์'}</button>
+      </form>}
+    </div>
+  </section>
   <div class="card-grid">
     {stats.map(({ label, count }) => <section class="panel"><span class="muted">{label}</span><strong class="stat-value">{count}</strong></section>)}
   </div>
@@ -42,3 +75,16 @@ const stats = [
     </div>
   </section>
 </AdminLayout>
+
+<style>
+  .opening-panel { display:flex; align-items:center; gap:1rem; justify-content:space-between; flex-wrap:wrap; }
+</style>
+<script>
+  document.querySelector<HTMLFormElement>('#opening-form')?.addEventListener('submit', event => {
+    const form = event.currentTarget as HTMLFormElement;
+    const lock = new FormData(form).get('action') === 'lock';
+    if (!confirm(lock ? 'ล็อกเว็บไซต์และแสดงหน้ารอให้ผู้ชมทุกคนใช่ไหม' : 'เปิดนิทรรศการให้ทุกคนเข้าชมตอนนี้ใช่ไหม')) {
+      event.preventDefault();
+    }
+  });
+</script>

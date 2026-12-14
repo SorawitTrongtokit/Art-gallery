@@ -9,12 +9,12 @@ const categories = await publicCategories().catch(() => categoryPages([]));
 const galleryLinks = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gallery/' + slug]));
 ---
 
-<PublicLayout title="The Little Museum — Personality Test | Inner Child" categories={categories} active="personality">
+<PublicLayout title="The Little Museum — Personality Quiz | Inner Child" categories={categories} active="personality">
   <main class="museum" id="little-museum" data-gallery-links={JSON.stringify(galleryLinks)}>
     <section class="museum-panel museum-cover" data-screen="cover" aria-labelledby="museum-title">
       <div class="museum-cover-copy">
         <img class="museum-cover-logo" src="/personality/logo.webp" alt="" width="500" height="476" />
-        <p class="museum-kicker">Personality Test</p>
+        <p class="museum-kicker">Personality Quiz</p>
         <h1 id="museum-title" tabindex="-1" data-screen-heading>The Little Museum</h1>
         <p class="museum-subtitle">พิพิธภัณฑ์ใบเล็กในกล่องความทรงจำ</p>
         <p class="museum-copy">

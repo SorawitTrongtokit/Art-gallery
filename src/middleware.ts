@@ -1,4 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
+import { exhibitionOpen } from './lib/server/opening';
 import { readAdmin } from './lib/server/auth';
 
 const privateHeaders = {
@@ -9,7 +10,17 @@ const privateHeaders = {
 export const onRequest = defineMiddleware(async (context, next) => {
   const path = context.url.pathname.replace(/\/$/, '');
   const adminPath = path === '/admin' || path.startsWith('/admin/');
-  if (!adminPath) return next();
+  if (!adminPath) {
+    if (path === '/opening-status' || path === '/waiting') return next();
+    const open = await exhibitionOpen();
+    if (open) return next();
+    const status = open === null ? 503 : 423;
+    if (!['GET', 'HEAD'].includes(context.request.method) || path.startsWith('/media/') || path === '/feedback') {
+      return Response.json({ open }, { status, headers: privateHeaders });
+    }
+    // Keep the requested address so a refresh after opening restores deep links.
+    return next('/waiting');
+  }
 
   if (path !== '/admin/login') {
     try {

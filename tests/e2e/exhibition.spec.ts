@@ -340,3 +340,28 @@ test('an exhibition-sized CSV uploads and publishes 144 individually matched ima
   await confirmAction(page, 'เก็บรายการที่เลือกเข้าคลัง');
   await expect(page.getByText('ยังไม่มีผลงานตรงกับตัวกรอง')).toBeVisible();
 });
+
+test('admin can lock the exhibition and release visitors back to their quiz', async ({ page, browser, baseURL }) => {
+  await signIn(page);
+  await page.goto('/admin');
+  page.on('dialog', dialog => dialog.accept());
+  const visitor = await browser.newPage({ baseURL, reducedMotion: 'reduce' });
+  await visitor.route(/^https:\/\/fonts\./, route => route.abort());
+  try {
+    await page.getByRole('button', { name: 'ล็อกเว็บไซต์' }).click();
+    await expect(page.getByRole('button', { name: 'เปิดเว็บไซต์' })).toBeVisible();
+    await visitor.goto('/personality');
+    await expect(visitor.getByText('อีกนิดเดียวก็ได้พบกัน')).toBeVisible();
+    await expect(visitor.locator('[data-start]')).toHaveCount(0);
+    expect((await visitor.request.get('/media/anything/display')).status()).toBe(423);
+    expect((await visitor.request.post('/feedback', { data: {} })).status()).toBe(423);
+    await page.getByRole('button', { name: 'เปิดเว็บไซต์' }).click();
+    await expect(visitor.locator('[data-start]')).toBeEnabled({ timeout: 16000 });
+    await expect(visitor).toHaveURL(/\/personality$/);
+  } finally {
+    await visitor.close();
+    await page.goto('/admin');
+    const reopen = page.getByRole('button', { name: 'เปิดเว็บไซต์' });
+    if (await reopen.isVisible()) await reopen.click();
+  }
+});

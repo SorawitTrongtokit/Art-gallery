@@ -37,7 +37,7 @@ Astro.response.headers.set('Cache-Control', 'no-store');
             <li><a href="/room" class:list={['nav-link', { active: active === 'room' }]} aria-current={active === 'room' ? 'page' : undefined}>Main Menu</a></li>
             <li><a href="/classes" class:list={['nav-link', { active: active === 'classes' }]} aria-current={active === 'classes' ? 'page' : undefined}>Classrooms</a></li>
             <li><a href="/personality" class:list={['nav-link', { active: active === 'personality' }]}
-              aria-current={active === 'personality' ? 'page' : undefined}>Personality Test</a></li>
+              aria-current={active === 'personality' ? 'page' : undefined}>Personality Quiz</a></li>
           </ul>
           <ul class="nav-list category-links">
             {categories.map((category) => (
@@ -55,6 +55,21 @@ Astro.response.headers.set('Cache-Control', 'no-store');
   </body>
 </html>
 <script>
+  if (!location.pathname.startsWith('/admin/')) {
+    async function checkAccess() {
+      if (document.hidden) return;
+      try {
+        const response = await fetch('/opening-status', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+        if (response.ok && (await response.json()).open === false) location.reload();
+      } catch {
+        // Leave the current page in place during a temporary network outage.
+      }
+    }
+    window.setInterval(checkAccess, 30000);
+    document.addEventListener('visibilitychange', checkAccess);
+    window.addEventListener('pageshow', event => { if (event.persisted) void checkAccess(); });
+  }
+
   const menu = document.querySelector<HTMLButtonElement>('.hamburger-btn');
   const nav = document.getElementById('mainNavbar');
   nav?.querySelectorAll('li').forEach((item, index) => {

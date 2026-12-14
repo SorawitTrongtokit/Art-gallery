@@ -1,0 +1,61 @@
+---
+import '../../css/common.css';
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+---
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>รอเปิดนิทรรศการ | Inner Child</title>
+    <link rel="icon" href="/inner-child.png" />
+  </head>
+  <body>
+    <main>
+      <article>
+        <img src="/inner-child.png" width="615" height="615" alt="" />
+        <h1>Inner Child</h1>
+        <p class="subtitle">นิทรรศการศิลปะ ม.6 · ปีการศึกษา 2569</p>
+        <hr />
+        <h2>อีกนิดเดียวก็ได้พบกัน</h2>
+        <p role="status">กรุณารอประธานเปิดนิทรรศการ<br />เมื่อเปิดงานแล้ว หน้านี้จะพาคุณเข้าชมโดยอัตโนมัติ</p>
+        <a href="/">ตรวจสอบอีกครั้ง</a>
+      </article>
+    </main>
+    <script>
+      const status = document.querySelector('[role=status]')!;
+      const original = status.cloneNode(true) as HTMLElement;
+      const link = document.querySelector('article a')!;
+      if (!/^\/waiting\/?$/.test(location.pathname)) {
+        link.setAttribute('href', location.href);
+        async function checkOpening() {
+          try {
+            const res = await fetch('/opening-status', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+            if (!res.ok) throw new Error();
+            if ((await res.json()).open === true) return location.reload();
+            if (status.textContent !== original.textContent) status.replaceChildren(...Array.from(original.childNodes, node => node.cloneNode(true)));
+          } catch {
+            status.textContent = 'กำลังเชื่อมต่ออีกครั้ง กรุณารอสักครู่';
+          }
+          setTimeout(checkOpening, 6000);
+        }
+        void checkOpening();
+      }
+    </script>
+  </body>
+</html>
+<style>
+  main { min-height:100svh; display:grid; place-items:center; padding:1.3rem;
+    background:radial-gradient(ellipse at 10% 10%, #b7c5be80, transparent 54%), radial-gradient(ellipse at 90% 95%, #d1b4a788, transparent 52%); }
+  article { background:#fffaf0; text-align:center; border:1px solid var(--wood); border-radius:36px;
+    width:min(100%, 36rem); padding:clamp(1.4rem,5vw,3.5rem); box-shadow:var(--shadow-card); }
+  img { width:min(40vw, 160px); height:auto; }
+  h1 { font-size:clamp(2rem, 7vw, 3.5rem); letter-spacing:-.05em; }
+  h2 { font-size:clamp(1.2rem,4vw,1.55rem); margin-bottom:.6rem; }
+  hr { border:none; width:4rem; border-top:2px solid var(--rose); margin:1.5rem auto; }
+  p { color:var(--text-secondary); font-size:.95rem; }
+  .subtitle { font-size:.84rem; }
+  a { display:inline-block; margin-top:1.5rem; border:1px solid var(--wood); padding:.6rem 1.4rem; border-radius:2rem; }
+  a:hover { background:var(--bg-card); }
+</style>

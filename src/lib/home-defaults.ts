@@ -9,7 +9,7 @@ const highlights = [
   ...categories.map(({ thTitle, slug }, index) => ({
     title: thTitle, image: '/personality/room-' + 'HTAMPRY'[index] + '.webp', href: '/gallery/' + slug,
   })),
-  { title: 'Personality Test', image: '/personality/act3.webp', href: '/personality' },
+  { title: 'Personality Quiz', image: '/personality/act3.webp', href: '/personality' },
 ];
 
 export const defaultHome: Home = {
@@ -32,6 +32,9 @@ export function withHighlights(home: Home): HomePage {
   return {
     ...home,
     slides: home.slides.map(slide => {
+      if (/^personality test$/i.test(slide.title.trim())) {
+        slide = { ...slide, title: 'Personality Quiz', imageAlt: slide.imageAlt.replace(/personality test/i, 'Personality Quiz') };
+      }
       const match = highlights.find(item => item.title === slide.title);
       return match ? { ...slide, placeholderImage: match.image, href: slide.href || match.href } : slide;
     }),

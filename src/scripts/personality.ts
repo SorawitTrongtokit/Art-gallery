@@ -70,9 +70,7 @@ export function startLittleMuseum(root: HTMLElement) {
   function showStorySlide() {
     const slide = chapter.slides[slideIndex];
     setPalette(actThemes[chapter.actNo]);
-    setImage(storyImage, slide.image, slide.focus);
-    storyImage.style.transformOrigin = slide.focus;
-    storyImage.style.transform = 'scale(' + slide.zoom + ')';
+    setImage(storyImage, motion.matches ? slide.image : slide.image.replace('.gif', '.webp'));
     text('[data-story-act]', chapter.actLabel);
     text('[data-story-page]', (slideIndex + 1) + ' / ' + chapter.slides.length);
     text('#museum-story-heading', slide.caption);
@@ -92,7 +90,7 @@ export function startLittleMuseum(root: HTMLElement) {
     const question = questions[index];
     const theme = actThemes[question.actNo];
     setPalette(theme);
-    setImage(questionImage, theme.image, question.crop);
+    setImage(questionImage, question.image);
     text('[data-question-act]', question.scene);
     text('[data-question-count]', (index + 1) + ' / ' + questions.length);
     text('#museum-question-heading', question.text);

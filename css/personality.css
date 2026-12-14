@@ -79,6 +79,7 @@
   object-fit: cover;
 }
 
+.museum-story-art img, .museum-question-art img { object-fit: contain; }
 .museum-cover-art img { object-position: 58% 50%; }
 
 .museum-actions {
@@ -169,8 +170,8 @@
 
 .museum-story-art {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 360px;
+  aspect-ratio: 4 / 3;
+  max-height: min(42svh, 420px);
 }
 
 .museum-step-copy {
@@ -359,7 +360,7 @@
   .museum-cover-art { order: -1; min-height: 0; aspect-ratio: 16 / 10; }
   .museum-cover-logo { width: 54px; margin-bottom: 0; }
   .museum-result-art img { max-height: 320px; object-fit: contain; }
-  .museum-question-art { aspect-ratio: 16 / 7; max-height: 210px; }
+  .museum-question-art { aspect-ratio: 4 / 3; max-height: 32svh; }
   .museum-question-body { gap: 14px; }
 }
 
