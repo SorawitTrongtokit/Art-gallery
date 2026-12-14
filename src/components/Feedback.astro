@@ -1,0 +1,32 @@
+<section hidden id="feedback" aria-label="ความคิดเห็นต่อผลงาน">
+  <header>
+    <h3>ความคิดเห็น</h3>
+    <button type="button" data-heart aria-pressed="false" disabled>♡ ส่งหัวใจ</button>
+  </header>
+  <form>
+    <textarea aria-label="ความคิดเห็นแบบไม่ระบุชื่อ" maxlength="500" required rows="2"
+      placeholder="ผลงานนี้ทำให้คุณรู้สึกอย่างไร"></textarea>
+    <footer><small>เผยแพร่แบบไม่ระบุชื่อ · สูงสุด 500 ตัวอักษร</small>
+      <button type="submit" disabled>ส่งข้อความ</button>
+    </footer>
+  </form>
+  <p role="status"></p>
+  <button type="button" data-retry hidden>ลองโหลดอีกครั้ง</button>
+  <ul aria-label="ความคิดเห็นล่าสุด 50 ข้อความ"></ul>
+</section>
+<style>
+  section { margin-top: 1.4rem; border-top: 1px solid #0002; padding-top: 1rem; }
+  header, footer { display:flex; gap:.6rem; align-items:center; justify-content:space-between; }
+  h3 { font-size: .95rem; }
+  button, textarea { font: inherit; color: inherit; font-size: .9rem; }
+  button { border: 1px solid #0002; background: transparent; border-radius: 2rem; padding: .45rem .9rem; cursor:pointer; flex-shrink:0; }
+  button:disabled { opacity:.6; cursor:default; }
+  button[type=submit] { background:var(--accent-dark, #534639); color:white; }
+  [data-heart] { color:#9b3548; border-color:#e5bcc4; }
+  [aria-pressed=true] { background:#ffe8ec; }
+  textarea { display:block; width:100%; box-sizing:border-box; margin:.75rem 0 .5rem; border:1px solid #0003; border-radius:12px; padding:.65rem; resize:vertical; }
+  small, p { font-size:.8rem; color:var(--text-secondary); }
+  p:not(:empty) { margin-top:.6rem; }
+  ul { padding:0; list-style:none; max-height:14rem; overflow:auto; margin-top:.5rem; font-size:.92rem; white-space:pre-wrap; }
+  ul :global(li) { padding:.65rem 0; border-top:1px solid #0001; }
+</style>

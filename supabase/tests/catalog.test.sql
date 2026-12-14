@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(13);
+select plan(19);
 
 insert into auth.users (id, email, aud, role) values
   ('00000000-0000-4000-8000-000000000401', 'catalog-admin-test@example.com', 'authenticated', 'authenticated'),
@@ -43,6 +43,12 @@ select is(catalog_save((select jsonb_build_array(jsonb_build_object(
 
 set local role anon;
 set local request.jwt.claim.sub = '';
+select is(artwork_feedback('TEST-SQL-Z', gen_random_uuid(), 'read', null), null::jsonb, 'draft has no feedback');
+select is(artwork_feedback('TEST-SQL-A', '00000000-0000-4000-8000-000000000405', 'like', null)->>'liked', 'true', 'visitor likes artwork');
+select is(artwork_feedback('TEST-SQL-A', '00000000-0000-4000-8000-000000000405', 'like', null)->>'count', '1', 'no duplicate heart');
+select is(artwork_feedback('TEST-SQL-A', '00000000-0000-4000-8000-000000000405', 'unlike', null)->>'count', '0', 'heart removed');
+select is(artwork_feedback('TEST-SQL-A', '00000000-0000-4000-8000-000000000405', 'comment', ' Hello ')->'comments', '["Hello"]'::jsonb, 'only comment text is public');
+select is(artwork_feedback('TEST-SQL-A', '00000000-0000-4000-8000-000000000405', 'comment', 'Again')->>'limited', 'true', 'rapid comments limited');
 select results_eq(
   $$select content->>'title' from catalog_revisions where content->>'title' in ('Published snapshot', 'Private draft')$$,
   array['Published snapshot'], 'only live revision is public');

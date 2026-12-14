@@ -1,4 +1,5 @@
 ---
+import Feedback from "./Feedback.astro";
 import '../../css/art_show.css';
 import { imagePath, type CategoryPage, type Saved, type Artwork } from '../lib/catalog';
 import { categoryVisuals } from '../lib/category-visuals';
@@ -69,12 +70,14 @@ const icon = category.code && categoryVisuals[category.code].icon;
             <div class="meta-item"><span class="meta-label">ขนาด</span><span class="meta-value" id="modalSize"></span></div>
           </div>
           <div class="modal-concept"><h3>แนวคิดผลงาน</h3><p id="modalConcept"></p></div>
+          {!Astro.url.pathname.startsWith("/admin/") && <Feedback />}
         </div>
       </div>
     </div>
   </div>
 </dialog>
 <script>
+  import { openFeedback } from "../scripts/feedback";
   const dialog = document.querySelector<HTMLDialogElement>('#artModal');
   const image = document.querySelector<HTMLImageElement>('#modalImg');
   const portrait = dialog?.querySelector<HTMLImageElement>('#modalPortrait');
@@ -107,6 +110,7 @@ const icon = category.code && categoryVisuals[category.code].icon;
     image.alt = data.alt || '';
     document.body.classList.add('art-dialog-open');
     dialog.showModal();
+    if (data.artwork) openFeedback(data.artwork);
   }
   document.querySelectorAll<HTMLButtonElement>('[data-artwork]').forEach((card) => {
     card.addEventListener('click', () => open(card));
