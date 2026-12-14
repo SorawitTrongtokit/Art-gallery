@@ -415,3 +415,40 @@ test('shared artwork links restore the modal and support fullscreen zoom', async
   await page.goto('/room');
   await expect(page.locator('.hs-1')).toHaveClass(/seen/);
 });
+
+test('quiz keeps answers on cancel and restores completed results until confirmed restart', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/personality');
+  const modal = page.locator('#storyModal');
+  await expect(modal).toBeHidden();
+  await page.evaluate(() => sessionStorage.setItem('little-museum:d744bad', 'D'.repeat(20)));
+  await page.reload();
+  page.once('dialog', dialog => dialog.dismiss());
+  await page.locator('#btnStart').click();
+  await expect(page.locator('#resume')).toHaveText('ทำต่อข้อที่ 21');
+  await page.locator('#resume').click();
+  const ready = () => expect(page.locator('body')).toHaveAttribute('aria-busy', 'false');
+  for (let i = 0; i < 2; i++) {
+    await ready();
+    await page.locator('#storyContent').click();
+  }
+  await ready();
+  const last = page.locator('.choice-btn').last();
+  await expect(last).toBeInViewport({ ratio: 1 });
+  await last.click();
+  await expect(page.locator('#resZoneText')).toHaveText('Zone 02');
+  await page.reload();
+  await expect(page.locator('#resZoneText')).toHaveText('Zone 02');
+  await ready();
+  await page.locator('#btnGenerateStory').click();
+  await expect(page.locator('#btnCloseModal')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(modal).toBeHidden();
+  await expect(page.locator('#btnGenerateStory')).toBeFocused();
+  page.once('dialog', dialog => dialog.accept());
+  await page.locator('#btnRestart').click();
+  await expect(page.locator('#btnStart')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#resume')).toBeHidden();
+  await expect(page.locator('#btnStart')).toBeVisible();
+});

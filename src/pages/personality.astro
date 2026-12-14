@@ -611,6 +611,20 @@ const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gal
       color: #FFFFFF;
     }
 
+    @media (max-width: 599px) {
+      .quiz-inner { padding: 6px 14px max(12px, env(safe-area-inset-bottom)); }
+      .quiz-bar, .q-scene-peek, .q-question { margin-bottom: 8px; }
+      .q-scene-peek { aspect-ratio: auto; height: clamp(72px, 100svh - 530px, 245px); }
+      .choices-list { gap: 7px; }
+      .choice-btn { min-height: 46px; padding: 8px 10px; gap: 8px; align-items: center; }
+    }
+
+    @media (max-width: 599px) and (max-height: 720px) {
+      .q-scene-peek { height: clamp(60px, 100svh - 565px, 145px); }
+      .q-question { font-size: 1rem; line-height: 1.4; }
+      .choice-btn { padding-block: 6px; line-height: 1.42; }
+    }
+
     @keyframes choiceIn {
       from {
         opacity: 0;
@@ -1269,45 +1283,25 @@ const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gal
     }
 
     /* ================= PREVIEW MODAL ================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 2000;
-      background: rgba(81, 59, 50, 0.42);
-      backdrop-filter: blur(5px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
     .modal-box {
-      width: 100%;
-      max-width: 368px;
+      margin: auto;
+      width: min(368px, calc(100% - 32px));
+      max-height: 92svh;
+      overflow-y: auto;
+      color: var(--ink);
       background: var(--bg-main);
       border: 1px solid var(--border-color);
       border-radius: 24px;
       padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 92svh;
       box-shadow: var(--shadow-card);
-      transform: translateY(12px);
-      transition: transform 0.25s var(--ease-out);
     }
 
-    .modal-backdrop.open .modal-box {
-      transform: translateY(0);
+    .modal-box[open] { display: grid; gap: 12px; }
+    .modal-box::backdrop {
+      background: rgba(81, 59, 50, 0.42);
+      backdrop-filter: blur(5px);
     }
+    html:has(#storyModal[open]) { overflow: hidden; }
 
     .modal-top {
       display: flex;
@@ -1564,11 +1558,10 @@ const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gal
   </div>
 
   <!-- ================= หน้าต่างพรีวิวการ์ดสตอรี่ ================= -->
-  <div class="modal-backdrop" id="storyModal">
-    <div class="modal-box">
+  <dialog class="modal-box" id="storyModal" aria-labelledby="storyModalTitle">
       <div class="modal-top">
-        <span class="modal-title">การ์ดความทรงจำของคุณ</span>
-        <button class="modal-close" id="btnCloseModal" type="button" aria-label="ปิดหน้าต่าง">×</button>
+        <span id="storyModalTitle" class="modal-title">การ์ดความทรงจำของคุณ</span>
+        <button class="modal-close" id="btnCloseModal" autofocus type="button" aria-label="ปิดหน้าต่าง">×</button>
       </div>
 
       <div class="modal-preview-wrap">
@@ -1579,8 +1572,7 @@ const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gal
 
       <button class="btn-primary btn-room" id="btnDownloadStory" type="button">บันทึกรูปลงเครื่อง</button>
       <button class="btn-secondary" id="btnShareStory" type="button" style="display: none;">แชร์รูปนี้</button>
-    </div>
-  </div>
+  </dialog>
 
   <script is:inline type="module">
     import { questions, storyChapters, interludeBeforeQIdx, resultForAnswers } from '/personality/quiz.mjs';
@@ -1723,15 +1715,16 @@ const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gal
     function updateProgress(pattern) {
       const pending = pattern.length > 0 && pattern.length < questions.length;
       resume.style.display = pending ? '' : 'none';
+      document.getElementById('btnStart').textContent = pending ? 'เริ่มใหม่' : 'เปิดกล่องความทรงจำ';
       resume.textContent = 'ทำต่อข้อที่ ' + (pattern.length + 1);
       try {
-        if (pending) sessionStorage.setItem(saveKey, pattern);
+        if (pattern.length) sessionStorage.setItem(saveKey, pattern);
         else sessionStorage.removeItem(saveKey);
       } catch {}
     }
     try {
       const saved = sessionStorage.getItem(saveKey);
-      if (saved && saved.length < questions.length && /^[ABCD]+$/.test(saved)) {
+      if (saved && saved.length <= questions.length && /^[ABCD]+$/.test(saved)) {
         [...saved].forEach((letter, i) => userAnswers[i + 1] = letter);
         updateProgress(saved);
       }
@@ -1745,6 +1738,10 @@ const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gal
     });
 
     document.getElementById('btnStart').addEventListener('click', () => {
+      if (document.body.getAttribute('aria-busy') === 'true') return;
+      if (Object.keys(userAnswers).length && !confirm('เริ่มใหม่และลบคำตอบที่ทำไว้หรือไม่?')) return;
+      userAnswers = {};
+      updateProgress('');
       openStoryChapter('act1');
     });
 
@@ -1797,10 +1794,6 @@ const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gal
         }, 160);
       } else {
         currentQIdx = activeStoryChapter.nextQIdx;
-        if (currentQIdx === 0) {
-          userAnswers = {};
-          updateProgress('');
-        }
         switchScreen('quiz', () => renderQuestion('next'));
       }
     });
@@ -1814,6 +1807,7 @@ const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gal
         return;
       }
 
+      window.scrollTo({ top: 0, behavior: 'instant' });
       const q = questions[currentQIdx];
       const total = questions.length;
       const theme = actThemes[q.actNo] || actThemes[1];
@@ -1929,6 +1923,11 @@ const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gal
       resultTimerId = setTimeout(() => {
         resultTimerId = null;
         if (currentScreenName !== 'loading' || !currentResult) return;
+        showResult();
+      }, 1150);
+    }
+
+    function showResult() {
         document.documentElement.style.setProperty('--room-color', currentResult.color);
         document.documentElement.style.setProperty('--room-wash', currentResult.wash);
 
@@ -1953,7 +1952,6 @@ const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gal
           document.getElementById('galleryLink').href = galleryLinks[currentResult.zoneNo] || '/room';
           populateStoryTemplate(currentResult);
         });
-      }, 1150);
     }
 
       function populateStoryTemplate(res) {
@@ -1988,6 +1986,8 @@ const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gal
           return;
         }
         const btn = document.getElementById('btnGenerateStory');
+        const restart = document.getElementById('btnRestart');
+        restart.disabled = true;
         btn.textContent = 'กำลังจัดทำการ์ด...';
         btn.disabled = true;
 
@@ -2027,13 +2027,14 @@ const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gal
             btnShareStory.style.display = 'none';
           }
 
-          storyModal.classList.add('open');
+          storyModal.showModal();
         } catch (err) {
           alert('ยังสร้างรูปไม่สำเร็จ ลองกดใหม่อีกครั้งนะครับ');
           console.error(err);
         } finally {
           btn.textContent = 'บันทึกการ์ดลงสตอรี่';
           btn.disabled = false;
+          restart.disabled = false;
         }
       });
 
@@ -2061,14 +2062,29 @@ const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gal
         } catch (e) { }
       });
 
+      storyModal.addEventListener('close', () => {
+        document.getElementById('btnGenerateStory').focus({ preventScroll: true });
+      });
       document.getElementById('btnCloseModal').addEventListener('click', () => {
-        storyModal.classList.remove('open');
+        storyModal.close();
       });
       storyModal.addEventListener('click', (e) => {
-        if (e.target === storyModal) storyModal.classList.remove('open');
+        if (e.target !== storyModal) return;
+        const box = storyModal.getBoundingClientRect();
+        if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) {
+          storyModal.close();
+        }
       });
 
+      if (Object.keys(userAnswers).length === questions.length) {
+        currentResult = resultForAnswers(userAnswers);
+        showResult();
+      }
+
       document.getElementById('btnRestart').addEventListener('click', () => {
+        if (document.body.getAttribute('aria-busy') === 'true') return;
+        if (!confirm('เริ่มเล่นใหม่และลบผลลัพธ์นี้หรือไม่?')) return;
+        updateProgress('');
         if (resultTimerId) {
           clearTimeout(resultTimerId);
           resultTimerId = null;
