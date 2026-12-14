@@ -4,6 +4,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   const stage = root.querySelector<HTMLElement>('[data-stage]');
   const pause = root.querySelector<HTMLButtonElement>('[data-pause]');
   const caption = root.querySelector('[data-caption]');
+  const expand = root.querySelector<HTMLAnchorElement>('[data-expand-link]');
   let active = 0;
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer: number | undefined;
@@ -12,6 +13,10 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
 
   function render() {
     if (caption) caption.textContent = cards[active].dataset.title || '';
+    if (expand) {
+      expand.hidden = !cards[active].dataset.expand;
+      expand.href = cards[active].querySelector('a')?.href || '';
+    }
     const width = window.innerWidth;
     const near = width <= 600 ? 195 : width <= 1024 ? 310 : 390;
     const far = width <= 600 ? 330 : width <= 1024 ? 540 : 690;
@@ -47,9 +52,9 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   function restart() {
     window.clearInterval(timer);
     root.removeAttribute('data-playing');
-    if (!paused && cards.length > 1 && !root.querySelector('.banner-link:focus') && !document.hidden && startX === undefined) {
+    if (!paused && cards.length > 1 && !root.querySelector('a:focus') && !document.hidden && startX === undefined) {
       root.setAttribute('data-playing', '');
-      timer = window.setInterval(() => select(active + 1), 4000);
+      timer = window.setInterval(() => select(active + 1), 6500);
     }
   }
   function go(index: number) { select(index); restart(); }

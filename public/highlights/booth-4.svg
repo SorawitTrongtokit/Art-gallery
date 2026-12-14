@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1999 769" width="1999" height="769">
+  <defs>
+    <pattern id="paper" width="44" height="44" patternUnits="userSpaceOnUse">
+      <rect width="44" height="44" fill="#fff7e8"/>
+      <path d="M44 0H0V44" fill="none" stroke="#e6d9c6" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="1999" height="769" fill="url(#paper)"/>
+  <rect x="88" y="86" width="1823" height="597" rx="54" fill="#fffdf6" stroke="#b79c7e" stroke-width="6" stroke-dasharray="18 16"/>
+  <path fill="#a9cabf" opacity=".85" d="M30 197L360 14L404 97L74 280Z"/>
+  <path fill="#e8b3a4" opacity=".85" d="M1600 680L1910 508L1960 590L1650 762Z"/>
+  <text x="1000" y="445" text-anchor="middle" font-family="Tahoma,sans-serif" font-weight="bold" font-size="180" fill="#755647">บูธ 4</text>
+</svg>

@@ -1,4 +1,4 @@
-import { categories, type Home } from './catalog';
+import type { Home } from './catalog';
 
 export type HomePage = Omit<Home, 'slides'> & {
   slides: (Home['slides'][number] & { placeholderImage?: string; href?: string })[];
@@ -6,10 +6,18 @@ export type HomePage = Omit<Home, 'slides'> & {
 
 const highlights = [
   { title: 'Inner Child 2569', image: '/exhibition-banner.webp', href: '/room' },
-  ...categories.map(({ thTitle, slug }, index) => ({
-    title: thTitle, image: '/personality/room-' + 'HTAMPRY'[index] + '.webp', href: '/gallery/' + slug,
-  })),
-  { title: 'Personality Quiz', image: '/personality/act3.webp', href: '/personality' },
+  { title: 'รายละเอียดงาน', image: '/highlights/details.webp' },
+  { title: '33 ผลงานนักเรียน', image: '/highlights/artworks.webp' },
+  { title: 'Facebook และ Instagram', image: '/highlights/social.webp', href: '#contact' },
+  {
+    title: 'ของที่ระลึกและแบบฟอร์มสั่งซื้อ', image: '/highlights/souvenirs.webp',
+    href: 'https://docs.google.com/forms/d/e/1FAIpQLSfNS3SP5wrRTtPW98l33C3mB2f2ztGhf_A_3iD8eFEmX6A8sg/viewform',
+  },
+  { title: 'บูธ 1 · Toon Tone', image: '/highlights/toon-tone.webp' },
+  { title: 'บูธ 2 · เสกสีสัน ปั้นจินตนาการ', image: '/highlights/color.webp' },
+  { title: 'บูธ 3 · สาดทรายสร้างสรรค์', image: '/highlights/sand.webp' },
+  { title: 'บูธ 4', image: '/highlights/booth-4.svg' },
+  { title: 'Personality Quiz', image: '/highlights/quiz.webp', href: '/personality' },
 ];
 
 export const defaultHome: Home = {

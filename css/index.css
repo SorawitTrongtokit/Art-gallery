@@ -48,7 +48,7 @@
 .carousel-card img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   pointer-events: none;
 }
@@ -387,8 +387,22 @@
 
   [data-playing] .carousel-dot.active::before {
     content:''; position:absolute; inset:0; border-radius:inherit; background:var(--wood);
-    transform-origin:right; animation:slide-time 4s linear forwards;
+    transform-origin:right; animation:slide-time 6.5s linear forwards;
   }
 
   @keyframes slide-time { from { transform:scaleX(.8); } to { transform:scaleX(0); } }
+}
+
+.slide-caption [data-expand-link] {
+  font-size:.8rem; white-space:nowrap; margin-inline-start:.6em;
+  text-decoration:underline; text-underline-offset:3px;
+}
+#contact { scroll-margin-top:calc(var(--header-pc-height) + 1rem); }
+.carousel-card[data-expand] a { cursor:zoom-in; }
+@media (max-width:600px) {
+  .slide-caption { font-size:.86rem; }
+  .carousel-card { border-radius:12px; }
+  .carousel-stage { width:calc(100% + 28px); margin-inline:-14px; }
+  .carousel-nav.prev { left:1px; }
+  .carousel-nav.next { right:1px; }
 }

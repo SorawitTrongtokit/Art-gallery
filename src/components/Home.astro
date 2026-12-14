@@ -15,16 +15,20 @@ const home = withHighlights(source);
         <div class="carousel-track">
           {home.slides.map((slide, index) => {
             const image = slide.imageId ? imagePath(slide.imageId, 'display', preview) : slide.placeholderImage;
-            return <article class="carousel-card" data-card data-title={slide.title || slide.imageAlt} style={index ? 'opacity:0' : 'opacity:1'}>
+            const href = slide.href || image;
+            return <article class="carousel-card" data-expand={!slide.href && image ? 'true' : undefined} data-card data-title={slide.title || slide.imageAlt} style={index ? 'opacity:0' : 'opacity:1'}>
               {image && <img src={image} alt={slide.imageAlt || slide.title}
                 loading={index ? 'lazy' : 'eager'} decoding="async" draggable="false" />}
-              {slide.href && <a class="banner-link" href={slide.href} aria-label={slide.title || slide.imageAlt || "เปิดสไลด์"} tabindex={index ? -1 : 0}></a>}
+              {href && <a class="banner-link" href={href} aria-label={slide.title || slide.imageAlt || "เปิดสไลด์"} tabindex={index ? -1 : 0}></a>}
             </article>;
           })}
         </div>
         {home.slides.length > 1 && <button type="button" class="carousel-nav next" data-next aria-label="ถัดไป">❯</button>}
       </div>
-      <p class="slide-caption" data-caption>{home.slides[0].title || home.slides[0].imageAlt}</p>
+      <p class="slide-caption">
+        <span data-caption>{home.slides[0].title || home.slides[0].imageAlt}</span>
+        <a data-expand-link hidden>ดูภาพเต็ม ↗</a>
+      </p>
       {home.slides.length > 1 && <div class="carousel-dots">
         {home.slides.map((_, index) => <button type="button" data-dot class:list={['carousel-dot', {active: index === 0}]} aria-label={'สไลด์ที่ ' + (index + 1)} />)}
         <button type="button" class="carousel-pause" data-pause aria-label="หยุดสไลด์อัตโนมัติ" aria-pressed="false"></button>
@@ -42,7 +46,7 @@ const home = withHighlights(source);
   {(home.storyTitle || home.storyIntro || home.steps.length > 0 || home.contactTitle || home.contactText || home.contacts.length > 0) &&
     <section class="story-section">
       {(home.storyTitle || home.storyIntro || home.steps.length > 0) && <StoryBook home={home} />}
-      {(home.contactTitle || home.contactText || home.contacts.length > 0) && <footer class="contact-card">
+      {(home.contactTitle || home.contactText || home.contacts.length > 0) && <footer class="contact-card" id="contact">
         <div><h3>{home.contactTitle}</h3><p>{home.contactText}</p></div>
         <div class="contact-links">
           {home.contacts.map(({ label, url }) => {
