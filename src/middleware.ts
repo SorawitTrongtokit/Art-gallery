@@ -1,4 +1,6 @@
 import { defineMiddleware } from 'astro:middleware';
+import { availableBeforeOpening } from './lib/access';
+import { publicHome } from './lib/server/catalog';
 import { exhibitionOpen } from './lib/server/opening';
 import { readAdmin } from './lib/server/auth';
 
@@ -11,9 +13,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const path = context.url.pathname.replace(/\/$/, '');
   const adminPath = path === '/admin' || path.startsWith('/admin/');
   if (!adminPath) {
-    if (path === '/opening-status' || path === '/waiting') return next();
+    if (availableBeforeOpening(context.url.pathname) || path === '/opening-status' || path === '/waiting') return next();
     const open = await exhibitionOpen();
     if (open) return next();
+    if (path.startsWith('/media/')) {
+      const home = await publicHome().catch(() => null);
+      if (home?.slides.some(({ imageId }) => imageId && path === '/media/' + imageId + '/display')) return next();
+    }
     const status = open === null ? 503 : 423;
     if (!['GET', 'HEAD'].includes(context.request.method) || path.startsWith('/media/') || path === '/feedback') {
       return Response.json({ open }, { status, headers: privateHeaders });

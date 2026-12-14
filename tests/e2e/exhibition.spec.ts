@@ -341,7 +341,7 @@ test('an exhibition-sized CSV uploads and publishes 144 individually matched ima
   await expect(page.getByText('ยังไม่มีผลงานตรงกับตัวกรอง')).toBeVisible();
 });
 
-test('admin can lock the exhibition and release visitors back to their quiz', async ({ page, browser, baseURL }) => {
+test('admin can lock the exhibition and keep the quiz public and release visitors into the room', async ({ page, browser, baseURL }) => {
   await signIn(page);
   await page.goto('/admin');
   page.on('dialog', dialog => dialog.accept());
@@ -350,14 +350,18 @@ test('admin can lock the exhibition and release visitors back to their quiz', as
   try {
     await page.getByRole('button', { name: 'ล็อกเว็บไซต์' }).click();
     await expect(page.getByRole('button', { name: 'เปิดเว็บไซต์' })).toBeVisible();
+    await visitor.goto('/');
+    await expect(visitor.locator('.start-btn')).toBeVisible();
     await visitor.goto('/personality');
+    await expect(visitor.locator('[data-start]')).toBeEnabled();
+    await visitor.goto('/room');
     await expect(visitor.getByText('อีกนิดเดียวก็ได้พบกัน')).toBeVisible();
     await expect(visitor.locator('[data-start]')).toHaveCount(0);
     expect((await visitor.request.get('/media/anything/display')).status()).toBe(423);
     expect((await visitor.request.post('/feedback', { data: {} })).status()).toBe(423);
     await page.getByRole('button', { name: 'เปิดเว็บไซต์' }).click();
-    await expect(visitor.locator('[data-start]')).toBeEnabled({ timeout: 16000 });
-    await expect(visitor).toHaveURL(/\/personality$/);
+    await expect(visitor.locator('body[data-category="room"]')).toBeVisible({ timeout: 16000 });
+    await expect(visitor).toHaveURL(/\/room$/);
   } finally {
     await visitor.close();
     await page.goto('/admin');

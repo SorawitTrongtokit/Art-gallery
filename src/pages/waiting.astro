@@ -20,13 +20,14 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
         <hr />
         <h2>อีกนิดเดียวก็ได้พบกัน</h2>
         <p role="status">กรุณารอประธานเปิดนิทรรศการ<br />เมื่อเปิดงานแล้ว หน้านี้จะพาคุณเข้าชมโดยอัตโนมัติ</p>
-        <a href="/">ตรวจสอบอีกครั้ง</a>
+        <a href="/" data-retry>ตรวจสอบอีกครั้ง</a>
+        <nav aria-label="ระหว่างรอ"><a href="/">About Us</a> <a href="/personality">Personality Quiz</a></nav>
       </article>
     </main>
     <script>
       const status = document.querySelector('[role=status]')!;
       const original = status.cloneNode(true) as HTMLElement;
-      const link = document.querySelector('article a')!;
+      const link = document.querySelector('[data-retry]')!;
       if (!/^\/waiting\/?$/.test(location.pathname)) {
         link.setAttribute('href', location.href);
         async function checkOpening() {

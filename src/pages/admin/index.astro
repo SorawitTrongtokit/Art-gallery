@@ -39,7 +39,7 @@ const stats = [
   <section class="panel opening-panel">
     <div>
       <h2>การเข้าชมเว็บไซต์</h2>
-      <p role="status">{!access ? 'อ่านสถานะไม่ได้' : access.is_open ? 'เปิดให้เข้าชมอยู่' : 'ล็อกอยู่ · ผู้ชมจะเห็นหน้ารอจนกว่าจะกดเปิด'}</p>
+      <p role="status">{!access ? 'อ่านสถานะไม่ได้' : access.is_open ? 'เปิดให้เข้าชมอยู่' : 'ล็อกอยู่ · เข้าชมได้เฉพาะ About Us และ Personality Quiz'}</p>
       {accessError && <p role="alert">{accessError}</p>}
     </div>
     <div class="button-group">
@@ -83,7 +83,7 @@ const stats = [
   document.querySelector<HTMLFormElement>('#opening-form')?.addEventListener('submit', event => {
     const form = event.currentTarget as HTMLFormElement;
     const lock = new FormData(form).get('action') === 'lock';
-    if (!confirm(lock ? 'ล็อกเว็บไซต์และแสดงหน้ารอให้ผู้ชมทุกคนใช่ไหม' : 'เปิดนิทรรศการให้ทุกคนเข้าชมตอนนี้ใช่ไหม')) {
+    if (!confirm(lock ? 'ล็อกทุกหน้ายกเว้น About Us และ Personality Quiz ใช่ไหม' : 'เปิดนิทรรศการให้ทุกคนเข้าชมตอนนี้ใช่ไหม')) {
       event.preventDefault();
     }
   });
