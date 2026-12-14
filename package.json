@@ -17,6 +17,8 @@
   },
   "dependencies": {
     "@astrojs/vercel": "11.0.22",
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "@fontsource/mali": "^5.3.1",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.119.2",
     "astro": "^7.4.13",

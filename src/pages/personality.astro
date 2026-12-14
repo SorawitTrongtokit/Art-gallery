@@ -1,46 +1,15 @@
-<!DOCTYPE html>
-<html lang="th">
+---
+import PublicLayout from '../components/PublicLayout.astro';
+import { categoryPages } from '../lib/catalog';
+import { publicCategories } from '../lib/server/catalog';
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f3f0dd" />
-  <title>Personality Quiz คุณคือความทรงจำวัยเด็กแบบไหน — INNER CHILD 29</title>
-
-  <!-- ฟอนต์ลายมือเด็กตัวกลม: Fredoka + Mali -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
-
-  <script src="/personality/html2canvas.min.js"></script>
-
-  <style>
-    /* =====================================================
-       INNER CHILD 29 — MOBILE-FIRST EXHIBITION ZINE
-       ออกแบบให้เรียบ จริงใจ สัมผัสกระดาษ และตรงโทนสีโลโก้จริง
-    ===================================================== */
+const categories = await publicCategories().catch(() => categoryPages([]));
+const links = Object.fromEntries(categories.map(({ code, slug }) => [code, '/gallery/' + slug]));
+---
+<PublicLayout title="Personality Quiz คุณคือความทรงจำวัยเด็กแบบไหน — INNER CHILD 29" categories={categories} active="personality">
+  <script is:inline src="/personality/html2canvas.min.js" defer></script>
+  <style is:global>
     :root {
-      /* ธีมสีตรงกับเว็บหลัก art-gallery-pcshspl.vercel.app */
-      --wood: #bd9c7a;
-      --sage: #b7c5be;
-      --rose: #d1b4a7;
-      --bg-main: #f3f0dd;
-      --bg-card: #f0e5da;
-      --bg-muted: #ebdebe;
-      --text-primary: #7d6358;
-      --text-secondary: #654d43;
-      --border-color: #bd9c7a;
-      --accent-dark: #7d6358;
-      --accent-hover: #513b32;
-      --radius-sm: 12px;
-      --radius-md: 20px;
-      --radius-lg: 28px;
-      --radius-pill: 9999px;
-      --shadow-soft: 0 8px 24px rgba(83, 56, 43, 0.06);
-      --shadow-card: 0 12px 32px rgba(83, 56, 43, 0.1);
-
       /* Semantic aliases */
       --paper: var(--bg-main);
       --paper-desk: var(--bg-muted);
@@ -74,39 +43,16 @@
       --room-wash: rgba(214, 40, 40, 0.14);
 
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-display: 'Fredoka', 'Mali', cursive, sans-serif;
-      --font-sans: 'Mali', cursive, sans-serif;
-      --font-hand: 'Mali', cursive, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    .app-viewport, #storyExportNode, #storyModal {
+      color: var(--ink);
+      line-height: normal;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      background: var(--paper);
-      scroll-behavior: smooth;
-      overflow-y: scroll;
-      scrollbar-gutter: stable;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--paper);
-      color: var(--ink);
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
     /* เนื้อกระดาษบาง ๆ แบบสมุดวาดเขียน (แทบไม่รบกวนสายตา) */
-    body::before {
+    .app-viewport::before {
       content: '';
       position: fixed;
       inset: 0;
@@ -127,7 +73,7 @@
 
     .zine-sheet {
       width: 100%;
-      min-height: 100svh;
+      min-height: calc(100svh - var(--header-mobile-height));
       background: var(--paper);
       display: flex;
       flex-direction: column;
@@ -136,25 +82,18 @@
     }
 
     @media (min-width: 600px) {
-      html {
-        background: var(--bg-muted);
-      }
-
-      body {
+      .app-viewport {
         background-color: var(--bg-muted);
         background-image:
           radial-gradient(circle at 14% 16%, rgba(183, 197, 190, 0.28) 0%, transparent 42%),
           radial-gradient(circle at 86% 84%, rgba(209, 180, 167, 0.28) 0%, transparent 44%);
-      }
-
-      .app-viewport {
         justify-content: flex-start;
         padding: 28px 18px 40px;
       }
 
       .zine-sheet {
         max-width: 468px;
-        min-height: 820px;
+        min-height: clamp(540px, calc(100svh - var(--header-mobile-height) - 68px), 820px);
         border-radius: var(--radius-lg);
         border: 1px solid var(--border-color);
         box-shadow: var(--shadow-card);
@@ -162,110 +101,10 @@
       }
     }
 
-    /* ================= MINIMAL HEADER (ตรงกับแถบบนเว็บหลัก) ================= */
-    .site-header {
-      position: relative;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 20px;
-      padding-top: max(12px, env(safe-area-inset-top));
-      border-bottom: 1px solid var(--border-color);
-      background: rgba(243, 240, 221, 0.94);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      flex-shrink: 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-
-    .brand img {
-      width: 30px;
-      height: 30px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .brand-name {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .brand-name span {
-      color: var(--orange);
-      margin-left: 2px;
-    }
-
-    .header-menu-btn {
-      background: var(--bg-main);
-      border: 1px solid var(--border-color);
-      font-family: var(--font-sans);
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      padding: 6px 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border-radius: var(--radius-sm);
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .header-menu-btn:active {
-      background: var(--accent-dark);
-      color: var(--bg-main);
-      border-color: var(--accent-dark);
-    }
-
-    .nav-drawer {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: var(--bg-main);
-      border-bottom: 1px solid var(--border-color);
-      border-radius: 0 0 24px 24px;
-      padding: 12px 18px 18px;
-      flex-direction: column;
-      gap: 6px;
-      box-shadow: var(--shadow-card);
-      z-index: 60;
-    }
-
-    .nav-drawer.open {
-      display: flex;
-      animation: pageIn 0.2s var(--ease-out) both;
-    }
-
-    .nav-drawer a {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: background-color 0.18s ease, color 0.18s ease;
-    }
-
-    .nav-drawer a.active {
-      background: var(--accent-dark);
-      color: var(--bg-main);
-      font-weight: 600;
+    @media (min-width: 1025px) {
+      .zine-sheet {
+        min-height: clamp(540px, calc(100svh - var(--header-pc-height) - 68px), 820px);
+      }
     }
 
     /* ================= SCREENS & TRANSITIONS ================= */
@@ -1113,22 +952,6 @@
 
     /* Desktop hover (ไม่ค้างบนหน้าจอสัมผัส) */
     @media (hover: hover) and (pointer: fine) {
-      .header-menu-btn:hover {
-        background: var(--accent-dark);
-        color: var(--bg-main);
-        border-color: var(--accent-dark);
-      }
-
-      .nav-drawer a:hover {
-        background: var(--bg-muted);
-        color: var(--accent-hover);
-      }
-
-      .nav-drawer a.active:hover {
-        background: var(--accent-hover);
-        color: var(--bg-main);
-      }
-
       .cover-sublink:hover {
         color: var(--accent-hover);
         opacity: 0.85;
@@ -1449,7 +1272,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 999;
+      z-index: 2000;
       background: rgba(81, 59, 50, 0.42);
       backdrop-filter: blur(5px);
       display: flex;
@@ -1540,35 +1363,6 @@
       line-height: 1.5;
     }
 
-    .soon-modal-box {
-      max-width: 320px;
-      text-align: center;
-      align-items: center;
-      padding: 24px 22px 20px;
-      gap: 10px;
-    }
-
-    .soon-modal-logo {
-      width: 68px;
-      height: 68px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .soon-modal-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.4;
-    }
-
-    .soon-modal-desc {
-      font-size: 0.94rem;
-      font-weight: 500;
-      color: var(--orange);
-      margin-bottom: 6px;
-    }
-
     @media (prefers-reduced-motion: reduce) {
 
       *,
@@ -1580,30 +1374,9 @@
       }
     }
   </style>
-</head>
 
-<body>
-
-  <div class="app-viewport">
+  <main class="app-viewport" data-links={JSON.stringify(links)}>
     <div class="zine-sheet">
-
-      <!-- ================= HEADER ================= -->
-      <header class="site-header">
-        <a href="#" class="brand" id="brandHome" aria-label="กลับหน้าแรก">
-          <img src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.src='/personality/logo.jpg';" />
-          <span class="brand-name">INNER CHILD<span>29</span></span>
-        </a>
-
-        <button class="header-menu-btn" id="menuToggle" type="button" aria-label="เปิดเมนูนิทรรศการ">
-          <span>เมนู</span>
-          <span aria-hidden="true">▾</span>
-        </button>
-
-        <nav class="nav-drawer" id="navLinks">
-          <a href="/">นิทรรศการ</a>
-          <a href="#" class="active" id="navCurrentQuiz">แบบทดสอบบุคลิกภาพ</a>
-        </nav>
-      </header>
 
       <!-- ================= 1. หน้าเริ่มต้น ================= -->
       <section class="screen cover-screen active" id="screen-cover">
@@ -1611,7 +1384,7 @@
 
         <div class="cover-hero">
           <div class="cover-halftone" aria-hidden="true"></div>
-          <img class="cover-logo" src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.src='/personality/logo.jpg';" />
+          <img class="cover-logo" src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.removeAttribute('onerror');this.setAttribute('src','/personality/logo.jpg');" />
         </div>
 
         <div class="cover-copy">
@@ -1681,7 +1454,7 @@
 
       <!-- ================= 4. หน้ากำลังเปิดประตูห้อง ================= -->
       <section class="screen loading-screen" id="screen-loading">
-        <img class="loading-logo" src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.src='/personality/logo.jpg';" />
+        <img class="loading-logo" src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.removeAttribute('onerror');this.setAttribute('src','/personality/logo.jpg');" />
         <h2 class="loading-title">กำลังหาห้องของคุณ</h2>
         <p class="loading-sub">กำลังรวมคำตอบทั้ง 21 ข้อ</p>
         <div class="loading-bar" aria-hidden="true"></div>
@@ -1718,7 +1491,7 @@
 
           <div class="keepsake-signoff">
             <div class="keepsake-signoff-left">
-              <img src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.src='/personality/logo.jpg';" />
+              <img src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.removeAttribute('onerror');this.setAttribute('src','/personality/logo.jpg');" />
               <span>INNER CHILD 29</span>
             </div>
             <small>นิทรรศการศิลปะ ม.6/2569</small>
@@ -1735,7 +1508,7 @@
       </section>
 
     </div>
-  </div>
+  </main>
 
   <!-- ================= การ์ดส่งออกลง IG STORY 9:16 (ซ่อนนอกจอ) ================= -->
   <div class="story-export-stage" id="storyExportNode" aria-hidden="true">
@@ -1809,40 +1582,9 @@
     </div>
   </div>
 
-  <!-- ================= หน้าต่างแจ้งเตือนนิทรรศการยังไม่เปิด ================= -->
-  <div class="modal-backdrop" id="exhibitionModal">
-    <div class="modal-box soon-modal-box">
-      <img class="soon-modal-logo" src="/personality/logo.png" alt="INNER CHILD 29" onerror="this.src='/personality/logo.jpg';" />
-      <p class="soon-modal-title">นิทรรศการยังไม่เปิด</p>
-      <p class="soon-modal-desc">อดใจรอก่อนนะ</p>
-      <button class="btn-primary" id="btnCloseSoonModal" type="button">ตกลง</button>
-    </div>
-  </div>
-
-  <script type="module">
+  <script is:inline type="module">
     import { questions, storyChapters, interludeBeforeQIdx, resultForAnswers } from '/personality/quiz.mjs';
-    /* =====================================================
-       HEADER MENU DRAWER
-    ===================================================== */
-    const galleryLinks = __GALLERY_LINKS__;
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-
-    menuToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      navLinks.classList.toggle('open');
-    });
-
-    document.getElementById('navCurrentQuiz').addEventListener('click', (e) => {
-      e.preventDefault();
-      navLinks.classList.remove('open');
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!navLinks.contains(e.target) && e.target !== menuToggle) {
-        navLinks.classList.remove('open');
-      }
-    });
+    const galleryLinks = JSON.parse(document.querySelector('.app-viewport').dataset.links);
 
     function replayAnim(el, cls) {
       el.classList.remove(cls);
@@ -1948,7 +1690,6 @@
     function switchScreen(nextName, onBeforeEnter) {
       if (document.body.getAttribute('aria-busy') === 'true' || currentScreenName === nextName) return;
       setTransitioning(true);
-      navLinks.classList.remove('open');
       clearFocus();
 
       const prevEl = screens[currentScreenName];
@@ -2327,38 +2068,6 @@
         if (e.target === storyModal) storyModal.classList.remove('open');
       });
 
-      const exhibitionModal = document.getElementById('exhibitionModal');
-      document.querySelectorAll('[data-exhibition-soon]').forEach((el) => {
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          navLinks.classList.remove('open');
-          exhibitionModal.classList.add('open');
-        });
-      });
-      document.getElementById('btnCloseSoonModal').addEventListener('click', () => {
-        exhibitionModal.classList.remove('open');
-      });
-      exhibitionModal.addEventListener('click', (e) => {
-        if (e.target === exhibitionModal) exhibitionModal.classList.remove('open');
-      });
-
-      document.getElementById('brandHome').addEventListener('click', (e) => {
-        e.preventDefault();
-        if (resultTimerId) {
-          clearTimeout(resultTimerId);
-          resultTimerId = null;
-        }
-        navLinks.classList.remove('open');
-        storyModal.classList.remove('open');
-        exhibitionModal.classList.remove('open');
-        applyActTheme(1);
-        if (currentScreenName === 'cover') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          switchScreen('cover');
-        }
-      });
-
       document.getElementById('btnRestart').addEventListener('click', () => {
         if (resultTimerId) {
           clearTimeout(resultTimerId);
@@ -2373,6 +2082,4 @@
         switchScreen('cover');
       });
   </script>
-</body>
-
-</html>
+</PublicLayout>

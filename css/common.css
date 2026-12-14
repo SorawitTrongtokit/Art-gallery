@@ -1,7 +1,14 @@
 /* css/common.css */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+@import '@fontsource-variable/fredoka';
+@import '@fontsource/mali/400.css';
+@import '@fontsource/mali/500.css';
+@import '@fontsource/mali/600.css';
+@import '@fontsource/mali/700.css';
 
 :root {
+  --font-sans: 'Mali', sans-serif;
+  --font-display: 'Fredoka Variable', var(--font-sans);
+  --font-hand: var(--font-sans);
   --wood: #BD9C7A;
   --sage: #B7C5BE;
   --rose: #D1B4A7;
@@ -30,12 +37,20 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--bg-main);
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+:where(h1, h2, h3, h4, [lang="en"], .brand-group, .start-btn, .quiz-link) {
+  font-family: var(--font-display);
+}
+
+:where(button, input, select, textarea) {
+  font-family: inherit;
 }
 
 a {
