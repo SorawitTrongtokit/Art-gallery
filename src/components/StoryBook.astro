@@ -7,7 +7,7 @@ const { home } = Astro.props as { home: HomePage };
 const chapters = [{ title: home.storyTitle, text: home.storyIntro }, ...home.steps]
   .map(({ title, text }) => ({ ...storyHeading(title), paragraphs: storyParagraphs(text).map(highlightedCopy) }))
   .filter(chapter => chapter.title || chapter.paragraphs.length);
-const pictures = ['act1', 'act3', 'act2'];
+const pictures = ['bear-bedroom', 'bear-treasure'];
 const sketches = [3, 7, 18];
 ---
 <div class="scrapbook">
@@ -32,7 +32,7 @@ const sketches = [3, 7, 18];
       </header>
       <figure class="story-beat keepsake" aria-hidden="true">
         <div class="print">
-          <img src={'/personality/' + pictures[i % pictures.length] + '.webp'} width="1200" height="896" loading="lazy" alt="" />
+          <img src={'/highlights/' + pictures[i % pictures.length] + '.webp'} width="1600" height="1200" loading="lazy" alt="" />
         </div>
         <img class="sketch" src={'/personality/questions/q-' + sketches[i % sketches.length] + '.webp'} width="300" height="225" loading="lazy" alt="" />
         <svg viewBox="0 0 85 72" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
