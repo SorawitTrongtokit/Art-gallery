@@ -1,4 +1,5 @@
 ---
+import { categoryVisuals } from '../lib/category-visuals';
 import type { HomePage } from '../lib/home-defaults';
 import { highlightedCopy, storyHeading, storyParagraphs } from '../lib/story';
 
@@ -16,7 +17,7 @@ const sketches = [3, 7, 18];
       <dd>The inner child is a psychological and everyday metaphor for the childlike part of a person that carries early memories, feelings, and reactions into adulthood.</dd>
     </dl>
     <div class="snapshots" aria-hidden="true">
-      {['H','A','Y'].map(code => <span><img src={'/personality/room-' + code + '.webp'} width="180" height="180" alt="" loading="lazy" /></span>)}
+      {(['01','03','07'] as const).map(code => <span><img src={categoryVisuals[code].icon.src} width="180" height="180" alt="" loading="lazy" /></span>)}
     </div>
   </div>
   {chapters.map(({ title, english, paragraphs }, i) => {
