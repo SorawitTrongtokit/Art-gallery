@@ -1,0 +1,154 @@
+---
+import '../../css/common.css';
+import Opening from '../components/Opening.astro';
+import { publicClient } from '../lib/server/supabase';
+import { sameOrigin } from '../lib/server/auth';
+
+const cookie = 'ceremony-pass';
+const options = { path: '/ceremony', secure: Astro.url.protocol === 'https:', httpOnly: true, sameSite: 'strict' as const };
+const token = Astro.cookies.get(cookie)?.value;
+const post = Astro.request.method === 'POST';
+if (post && !sameOrigin(Astro.request, Astro.url)) return new Response(null, { status: 403 });
+const form = post ? await Astro.request.formData() : null;
+const action = form?.get('action');
+const code = String(form?.get('code') ?? '').trim().toLowerCase();
+let ready = false;
+let message = '';
+async function run(operation: string, secret: string) {
+  const { data, error } = await publicClient().rpc('ceremony_action', { operation, secret });
+  if (error) throw error;
+  return data;
+}
+if (action === 'open') {
+  try {
+    if (token && await run('open', token) === 'opened') {
+      Astro.cookies.delete(cookie, options);
+      return Response.json({ opened: true });
+    }
+    return Response.json({ opened: false }, { status: 403 });
+  } catch {
+    return Response.json({ opened: false }, { status: 503 });
+  }
+}
+try {
+  if (action === 'redeem') {
+    const pass = /^[a-f0-9]{24}$/.test(code) && await run('redeem', code);
+    if (pass) {
+      Astro.cookies.set(cookie, pass, { ...options, maxAge: 7200 });
+      return Astro.redirect('/ceremony', 303);
+    }
+    message = 'รหัสไม่ถูกต้อง หมดอายุ หรือถูกใช้แล้ว';
+  } else if (token) {
+    ready = await run('check', token) === 'ready';
+    if (!ready) message = 'สิทธิ์หมดอายุหรือสถานะเว็บไซต์เปลี่ยนแล้ว';
+  }
+} catch {
+  message = 'เชื่อมต่อไม่ได้ กรุณาลองอีกครั้ง';
+}
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>พิธีเปิดนิทรรศการ | Inner Child</title>
+  <link rel="icon" href="/inner-child.png" />
+</head>
+<body>
+  <main>
+    <section>
+      <p class="eyebrow" lang="en">✦　OPENING CEREMONY　✦</p>
+      <img src="/inner-child.png" width="615" height="615" alt="" />
+      <h1>Inner Child</h1>
+      <h2>พิธีเปิดนิทรรศการศิลปะ</h2>
+      <p>ชั้นมัธยมศึกษาปีที่ 6 · ปีการศึกษา 2569</p>
+      {ready ? <div>
+        <form id="launch" method="post">
+          <button class="gold" type="submit" name="action" value="open">✦　เปิดนิทรรศการ　✦</button>
+        </form>
+        <p id="status" role="status">กดเพื่อเปิดให้ทุกคนเข้าชมทันที</p>
+        <a id="retry" hidden href="/ceremony">ตรวจสอบสิทธิ์อีกครั้ง</a>
+      </div> : <form method="post">
+        <label for="code">รหัสพิธีเปิดจากผู้ดูแล</label>
+        <input id="code" name="code" type="password" required autocomplete="off" maxlength="32" />
+        <button class="gold" name="action" value="redeem">เตรียมพิธีเปิด</button>
+        {message && <p role="alert">{message}</p>}
+      </form>}
+    </section>
+    {ready && <aside>
+      <button id="rehearse">ซ้อมเปิดม่าน</button>
+      <button id="fullscreen">เต็มจอ</button>
+    </aside>}
+  </main>
+  {ready && <Opening />}
+  <script>
+    const form = document.querySelector<HTMLFormElement>('#launch');
+    if (form) {
+      const dialog = document.querySelector<HTMLDialogElement>('#ceremony')!;
+      const status = document.querySelector<HTMLElement>('#status')!;
+      const full = document.querySelector<HTMLButtonElement>('#fullscreen')!;
+      const controls = document.querySelectorAll<HTMLButtonElement>('main button');
+      if (!document.fullscreenEnabled) full.hidden = true;
+      full.onclick = async () => {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      };
+      document.onfullscreenchange = () => full.textContent = document.fullscreenElement ? 'ออกจากเต็มจอ' : 'เต็มจอ';
+      function celebrate(live: boolean) {
+        dialog.showModal();
+        const timer = setTimeout(() => dialog.close(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 3000 : 6800);
+        dialog.onclose = () => {
+          clearTimeout(timer);
+          if (live) location.replace('/room');
+        };
+      }
+      document.querySelector<HTMLButtonElement>('#rehearse')!.onclick = () => celebrate(false);
+      form.onsubmit = async event => {
+        event.preventDefault();
+        controls.forEach(button => button.disabled = true);
+        status.textContent = 'กำลังเปิดนิทรรศการ…';
+        try {
+          const res = await fetch('/ceremony', { method: 'POST', body: new URLSearchParams({ action: 'open' }), signal: AbortSignal.timeout(12000) });
+          if (res.status === 403) {
+            status.textContent = 'สิทธิ์หมดอายุหรือสถานะเว็บเปลี่ยนแล้ว';
+            document.getElementById('retry')!.hidden = false;
+            return;
+          }
+          if (!res.ok || !(await res.json()).opened) throw new Error();
+          status.textContent = 'เปิดนิทรรศการแล้ว';
+          celebrate(true);
+        } catch {
+          status.textContent = 'ยังยืนยันการเปิดงานไม่ได้ โปรดตรวจสอบสถานะหรือลองอีกครั้ง';
+          controls.forEach(button => button.disabled = false);
+        }
+      };
+    }
+  </script>
+</body>
+</html>
+<style>
+  main {
+    min-height:100svh; display:grid; place-items:center; text-align:center; padding:1.25rem 1rem 4rem;
+    isolation:isolate; position:relative; overflow:hidden; color:#fff0cf;
+    background:radial-gradient(ellipse at 50% 25%,#954434,#67202a 62%,#340f20);
+  }
+  main::before,main::after {
+    content:''; position:absolute; inset:0 auto 0 0; width:17%; z-index:-1;
+    background:repeating-linear-gradient(90deg,#410d21,#a73e3a 35%,#702132 66%,#410d21 100%) 0 0/33% 100%;
+    border-right:4px double #f7ce80; border-radius:0 0 100% 0; box-shadow:6px 0 40px #28061288;
+  }
+  main::after { transform:scaleX(-1); left:auto; right:0; }
+  section { width:min(100%,46rem); }
+  img { display:block; margin:1rem auto; width:min(45vw,27svh,290px); height:auto; filter:drop-shadow(0 10px 28px #ffcd7355); }
+  .eyebrow { letter-spacing:.22em; font-size:clamp(.65rem,1.4vw,1rem); color:#ffda93; }
+  h1 { font-size:clamp(2.8rem,min(8vw,12svh),7.75rem); line-height:1.05; color:#fff1cf; text-shadow:0 5px 0 #531522; }
+  h2 { margin:.6rem auto .25rem; font-size:clamp(1.25rem,2.5vw,2rem); }
+  form { display:grid; justify-items:center; gap:.6rem; margin:1.5rem auto .7rem; }
+  button,input { font:inherit; border-radius:3rem; padding:.7rem 1.2rem; color:inherit; border:1px solid #ffd69280; background:#370d2066; }
+  button { cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .gold { font-size:clamp(1.15rem,min(2.4vw,4svh),2rem); font-weight:bold; color:#56202a; background:linear-gradient(#fff3bf,#f4bc57); padding:.8em 1.6em; box-shadow:0 5px #b36b26,0 10px 24px #38051188; }
+  .gold:hover { filter:brightness(1.1); }
+  aside { position:absolute; right:1rem; bottom:.8rem; display:flex; gap:.5rem; font-size:.85rem; }
+  @media(max-width:650px) { main::after,main::before { width:7%; } }
+</style>

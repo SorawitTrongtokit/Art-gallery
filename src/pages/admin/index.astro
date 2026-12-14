@@ -6,17 +6,24 @@ import { sameOrigin } from '../../lib/server/auth';
 import { z } from 'zod';
 const admin = Astro.locals.admin!;
 let accessError = '';
+let ceremonyCode = '';
 if (Astro.request.method === 'POST') {
   if (!sameOrigin(Astro.request, Astro.url)) return new Response(null, { status: 403 });
   const form = await Astro.request.formData();
   const revision = z.uuid().safeParse(form.get('revision'));
   const action = form.get('action');
-  if (!revision.success || (action !== 'open' && action !== 'lock')) return new Response(null, { status: 400 });
-  const { data, error } = await admin.client.from('exhibition_access')
-    .update({ is_open: action === 'open', revision: crypto.randomUUID() })
-    .eq('revision', revision.data).select('is_open').maybeSingle();
-  if (data && !error) return Astro.redirect('/admin', 303);
-  accessError = error ? 'บันทึกไม่สำเร็จ กรุณาลองใหม่' : 'สถานะเปลี่ยนไปแล้ว โปรดตรวจสอบอีกครั้ง';
+  if (action === 'issue') {
+    const { data, error } = await admin.client.rpc('issue_ceremony_code');
+    if (error || !data) accessError = 'ออกรหัสไม่ได้ กรุณาตรวจสอบว่าเว็บไซต์ล็อกอยู่';
+    else ceremonyCode = data;
+  } else {
+    if (!revision.success || (action !== 'open' && action !== 'lock')) return new Response(null, { status: 400 });
+    const { data, error } = await admin.client.from('exhibition_access')
+      .update({ is_open: action === 'open', revision: crypto.randomUUID() })
+      .eq('revision', revision.data).select('is_open').maybeSingle();
+    if (data && !error) return Astro.redirect('/admin', 303);
+    accessError = error ? 'บันทึกไม่สำเร็จ กรุณาลองใหม่' : 'สถานะเปลี่ยนไปแล้ว โปรดตรวจสอบอีกครั้ง';
+  }
 }
 const [records, categories, { data: access }] = await Promise.all([
   entries(admin.client, 'artwork'), publicCategories(),
@@ -51,6 +58,20 @@ const stats = [
       </form>}
     </div>
   </section>
+  <section class="panel opening-panel">
+    <div>
+      <h2>พิธีเปิดโดยผู้อำนวยการ</h2>
+      <p>ล็อกเว็บก่อนสร้างรหัส · ใช้ครั้งเดียวภายใน 30 นาที · เมื่อยืนยันแล้วพร้อมเปิดงาน 2 ชั่วโมง</p>
+      <p>สร้างรหัสใหม่จะยกเลิกรหัสและหน้าพิธีเดิมทันที เตรียมให้เรียบร้อยก่อนต่อจอฉาย</p>
+      {ceremonyCode && <p role="status">รหัสพิธีเปิด <code id="ceremony-code">{ceremonyCode}</code> <button class="button secondary" id="copy-code" type="button">คัดลอก</button></p>}
+    </div>
+    <div class="button-group">
+      {access?.is_open === false && <form method="post" id="issue-code">
+        <button class="button" name="action" value="issue">สร้างรหัสพิธีเปิด</button>
+      </form>}
+      <a class="button secondary" href="/ceremony" target="_blank" rel="noopener">ไปหน้าพิธีเปิด</a>
+    </div>
+  </section>
   <div class="card-grid">
     {stats.map(({ label, count }) => <section class="panel"><span class="muted">{label}</span><strong class="stat-value">{count}</strong></section>)}
   </div>
@@ -80,6 +101,18 @@ const stats = [
   .opening-panel { display:flex; align-items:center; gap:1rem; justify-content:space-between; flex-wrap:wrap; }
 </style>
 <script>
+  const copy = document.querySelector<HTMLButtonElement>('#copy-code');
+  if (copy) copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(document.querySelector('#ceremony-code')!.textContent!);
+      copy.textContent = 'คัดลอกแล้ว';
+    } catch {
+      copy.textContent = 'กรุณาเลือกรหัสแล้วคัดลอกเอง';
+    }
+  };
+  document.querySelector('#issue-code')?.addEventListener('submit', event => {
+    if (!confirm('สร้างรหัสพิธีเปิดใหม่และยกเลิกสิทธิ์พิธีเดิมทั้งหมดใช่ไหม')) event.preventDefault();
+  });
   document.querySelector<HTMLFormElement>('#opening-form')?.addEventListener('submit', event => {
     const form = event.currentTarget as HTMLFormElement;
     const lock = new FormData(form).get('action') === 'lock';

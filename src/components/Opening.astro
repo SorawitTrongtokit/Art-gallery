@@ -10,6 +10,11 @@
   <div class="confetti" aria-hidden="true">
     {Array.from({length:46}, (_,i) => <i style={`left:${i*37%100}%;animation-delay:${1.75 + (i%9)*.1}s;--drift:${(i*47%24)-12}vw;`}></i>)}
   </div>
+  <div class="fireworks" aria-hidden="true">
+    {Array.from({length: 4}, (_, i) => <div style={`--delay:${2.7+i*.47}s`}>
+      {Array.from({length: 16}, (_, j) => <b style={`--angle:${j*22.5}deg`}></b>)}
+    </div>)}
+  </div>
   <form method="dialog"><button autofocus>ข้าม →</button></form>
 </dialog>
 <style>
@@ -40,6 +45,19 @@
     i:nth-child(3n) { background:#84aa9d; border-radius:50%; }
     i:nth-child(3n+1) { background:#e7b450; }
     dialog[open] :is(p,strong,span) { animation:greet .75s 2.55s both; }
+    .fireworks { pointer-events:none; position:absolute; inset:0; }
+    .fireworks div { position:absolute; left:18%; top:26%; color:#c88831; }
+    .fireworks div:nth-child(even) { left:82%; color:#bc6556; }
+    .fireworks div:nth-child(n+3) { top:66%; color:#56887d; }
+    dialog[open] .fireworks b {
+      position:absolute; width:4px; height:16px; border-radius:100%; background:currentColor;
+      animation:burst 1.25s var(--delay) ease-out both;
+    }
+    @keyframes burst {
+      from { opacity:0; transform:rotate(var(--angle)) translateY(0) scale(0); }
+      28% { opacity:1; }
+      to { opacity:0; transform:rotate(var(--angle)) translateY(-15vmin) scale(.65); }
+    }
     @keyframes rise {
       0% { transform:translateY(80%) scale(.55); opacity:0; }
       36%,68% { transform:translateY(27%) scale(1.1); opacity:1; }

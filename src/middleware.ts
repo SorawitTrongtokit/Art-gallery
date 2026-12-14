@@ -11,6 +11,13 @@ const privateHeaders = {
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const path = context.url.pathname.replace(/\/$/, '');
+  // The ceremony route checks its own one-time credential even while locked.
+  if (path === '/ceremony') {
+    const response = await next();
+    for (const [name, value] of Object.entries(privateHeaders)) response.headers.set(name, value);
+    response.headers.set('Content-Security-Policy', "frame-ancestors 'none'");
+    return response;
+  }
   const adminPath = path === '/admin' || path.startsWith('/admin/');
   if (!adminPath) {
     if (availableBeforeOpening(context.url.pathname) || path === '/opening-status' || path === '/waiting') return next();
