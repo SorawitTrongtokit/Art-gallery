@@ -34,7 +34,7 @@ try {
   if (action === 'redeem') {
     const pass = /^[a-f0-9]{24}$/.test(code) && await run('redeem', code);
     if (pass) {
-      Astro.cookies.set(cookie, pass, { ...options, maxAge: 7200 });
+      Astro.cookies.set(cookie, pass, { ...options, maxAge: 5 * 60 * 60 });
       return Astro.redirect('/ceremony', 303);
     }
     message = 'รหัสไม่ถูกต้อง หมดอายุ หรือถูกใช้แล้ว';
