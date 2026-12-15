@@ -5,7 +5,7 @@ import { publicClient } from '../lib/server/supabase';
 import { sameOrigin } from '../lib/server/auth';
 
 const cookie = 'ceremony-pass';
-const options = { path: '/ceremony', secure: Astro.url.protocol === 'https:', httpOnly: true, sameSite: 'strict' as const };
+const options = { path: '/ceremony', secure: Astro.url.protocol === 'https:', httpOnly: true, sameSite: 'lax' as const };
 const token = Astro.cookies.get(cookie)?.value;
 const post = Astro.request.method === 'POST';
 if (post && !sameOrigin(Astro.request, Astro.url)) return new Response(null, { status: 403 });
@@ -80,11 +80,12 @@ try {
       <button id="fullscreen">เต็มจอ</button>
     </aside>}
   </main>
-  {ready && <Opening />}
+  {ready && <Opening skippable={false} />}
   <script>
     const form = document.querySelector<HTMLFormElement>('#launch');
     if (form) {
       const dialog = document.querySelector<HTMLDialogElement>('#ceremony')!;
+      dialog.addEventListener('cancel', event => event.preventDefault());
       const status = document.querySelector<HTMLElement>('#status')!;
       const full = document.querySelector<HTMLButtonElement>('#fullscreen')!;
       const controls = document.querySelectorAll<HTMLButtonElement>('main button');
