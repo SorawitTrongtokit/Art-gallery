@@ -6,6 +6,7 @@ import { imagePath } from '../lib/catalog';
 import { withHighlights, type HomePage } from '../lib/home-defaults';
 const { home: source, preview = false } = Astro.props as { home: HomePage; preview?: boolean };
 const home = withHighlights(source);
+const recap = 'https://drive.google.com/file/d/1qYpvoSebjZP0Ttx6V0KfeQg7leReHM2R';
 ---
 <main class="index-main">
   {home.slides.length > 0 && (
@@ -43,9 +44,16 @@ const home = withHighlights(source);
       </svg>Personality Quiz
     </a>
   </section>
-  {(home.storyTitle || home.storyIntro || home.steps.length > 0 || home.contactTitle || home.contactText || home.contacts.length > 0) &&
     <section class="story-section">
       {(home.storyTitle || home.storyIntro || home.steps.length > 0) && <StoryBook home={home} />}
+      <section class="recap" aria-labelledby="recap-title">
+        <div>
+          <h2 id="recap-title">วิดีโอสรุปงาน Inner Child</h2>
+          <a href={recap + '/view'} target="_blank" rel="noopener noreferrer">เปิดใน Google Drive ↗</a>
+        </div>
+        <iframe src={recap + '/preview'} title="วิดีโอสรุปงานนิทรรศการศิลปะออนไลน์ Inner Child"
+          loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </section>
       {(home.contactTitle || home.contactText || home.contacts.length > 0) && <footer class="contact-card" id="contact">
         <div><h3>{home.contactTitle}</h3><p>{home.contactText}</p></div>
         <div class="contact-links">
@@ -76,7 +84,6 @@ const home = withHighlights(source);
         </div>
       </footer>}
     </section>
-  }
 </main>
 <script>
   import '../scripts/carousel';
@@ -94,5 +101,16 @@ const home = withHighlights(source);
   }
 </script>
 <style>
+  .recap {
+    background: #fffaf0;
+    padding: clamp(14px, 3vw, 32px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  .recap div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-bottom: 14px; }
+  .recap h2 { font-size: clamp(1.08rem, 3vw, 1.65rem); }
+  .recap a { font-size: .875rem; color: var(--text-secondary); text-decoration: underline; text-underline-offset: .25em; }
+  .recap iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-sm); background: #201b18; }
   .contact-card p { white-space: pre-line; }
 </style>
